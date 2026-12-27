@@ -1,0 +1,483 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bb1955931ec0a6478558d816ff13823, type: 3}
+  m_Name: RepairCatalog
+  m_EditorClassIdentifier: SevenDays.Data::SevenDays.Data.RepairCatalog
+  tasks:
+  - id: R01
+    module: M01
+    level: 2
+    weightUnits: 375
+    title: "\u0110\u1EB7t t\u1EA5m k\u1EBFt c\u1EA5u"
+    manual: "\u0110\u1EB7t t\u1EA5m theo khu\xF4n, c\u1ED1 \u0111\u1ECBnh; sai l\u1EC7ch
+      v\u1ECB tr\xED \u22645 cm (t\u1EA5m gia c\xF4ng k\u1EF9 \u226410 cm)."
+    prerequisites:
+    - R02
+    items:
+    - item: CRA01
+      variant: 
+      amount: 1
+      consumed: 1
+    books:
+    - BOOK01
+    preInstalled: 0
+    output: 
+    hintRule: "T\u1EA5m ph\u1EA3i kh\u1EDBp khung, l\u1EC7ch kh\xF4ng qu\xE1 5 \u0111i\u1EC3m,
+      r\u1ED3i si\u1EBFt \u0111\u1EE7 b\u1ED1n \u1ED1c."
+    hintSpot: "K\xE9o t\u1EA5m v\xE0o gi\u1EEFa khung xanh; b\u1EA5m b\u1ED1n \u1ED1c
+      \u1EDF b\u1ED1n g\xF3c."
+  - id: R02
+    module: M01
+    level: 2
+    weightUnits: 375
+    title: "H\xE0n t\u1EA5m n\u1EE9t"
+    manual: "Gh\xE9p m\u1EA3nh c\u0169, h\xE0n d\u1ECDc \u0111\u01B0\u1EDDng n\u1EE9t;
+      ki\u1EC3m tra \u0111\u1ED9 ph\u1EE7."
+    prerequisites: []
+    items:
+    - item: CON01
+      variant: 
+      amount: 1
+      consumed: 1
+    books:
+    - BOOK01
+    preInstalled: 0
+    output: 
+    hintRule: "M\u1ED1i h\xE0n ph\u1EA3i ph\u1EE7 k\xEDn \u0111\u01B0\u1EDDng n\u1EE9t."
+    hintSpot: "Gh\xE9p hai m\u1EA3nh v\xE0o gi\u1EEFa, r\u1ED3i gi\u1EEF chu\u1ED9t
+      r\xE0 ch\u1EADm qua t\u1EEBng \u0111o\u1EA1n n\u1EE9t c\xF2n m\xE0u v\xE0ng."
+  - id: R03
+    module: M01
+    level: 1
+    weightUnits: 375
+    title: "L\u1EAFp b\xE1nh r\u0103ng"
+    manual: "Xoay b\xE1nh r\u0103ng, l\u1EAFp \u0111\xFAng tr\u1EE5c; sai g\xF3c
+      \u22645\xB0 (k\u1EF9 \u226410\xB0)."
+    prerequisites: []
+    items:
+    - item: CRA02
+      variant: 
+      amount: 1
+      consumed: 1
+    books:
+    - BOOK01
+    preInstalled: 0
+    output: 
+    hintRule: "B\xE1nh r\u0103ng ph\u1EA3i n\u1EB1m tr\xEAn tr\u1EE5c v\xE0 l\u1EC7ch
+      g\xF3c kh\xF4ng qu\xE1 5\xB0."
+    hintSpot: "K\xE9o b\xE1nh r\u0103ng v\xE0o tr\u1EE5c gi\u1EEFa b\u1EA3ng, gi\u1EEF
+      chu\u1ED9t tr\xEAn n\xF3 v\xE0 xoay cho v\u1EA1ch cam tr\xF9ng v\u1EA1ch xanh."
+  - id: R04
+    module: M01
+    level: 1
+    weightUnits: 375
+    title: "B\xF4i tr\u01A1n v\xF2ng quay"
+    manual: "B\xF4i tr\u01A1n \u0111\xFAng \u0111i\u1EC3m, ch\u1EC9nh chi\u1EC1u
+      quay, ch\u1EA1y th\u1EED."
+    prerequisites:
+    - R01
+    - R02
+    - R03
+    - R20
+    items:
+    - item: CON02
+      variant: 
+      amount: 1
+      consumed: 1
+    books: []
+    preInstalled: 0
+    output: 
+    hintRule: "Ch\u1EC9 tra d\u1EA7u ch\u1ED7 c\xF3 chuy\u1EC3n \u0111\u1ED9ng quay;
+      \u1EDF \u0111\xE2y kim ch\u1EA1y ng\u01B0\u1EE3c n\xEAn ch\u1ECDn quay ng\u01B0\u1EE3c."
+    hintSpot: "Tra hai tr\u1EE5c b\xE1nh r\u0103ng v\xE0 \u1ED5 tr\u1EE5c v\xF2ng
+      quay, b\u1ECF qua t\u1EA5m v\u1ECF v\xE0 bu l\xF4ng; g\u1EA1t c\u1EA7n sang
+      QUAY NG\u01AF\u1EE2C."
+  - id: R05
+    module: M02
+    level: 1
+    weightUnits: 625
+    title: "Th\xE1o l\xF5i c\u0169"
+    manual: "M\u1EDF ch\u1ED1t b\u1EA3o v\u1EC7 theo tr\xECnh t\u1EF1, th\xE1o l\xF5i
+      c\u0169."
+    prerequisites: []
+    items: []
+    books: []
+    preInstalled: 0
+    output: 
+    hintRule: "Th\xE1o theo th\u1EE9 t\u1EF1 I \u2192 II \u2192 III, ch\u1ED1t m\u1EDF
+      h\u1EBFt m\u1EDBi k\xE9o \u0111\u01B0\u1EE3c l\xF5i."
+    hintSpot: "B\u1EAFt \u0111\u1EA7u t\u1EEB ch\u1ED1t I \u1EDF tr\xEAn c\xF9ng,
+      r\u1ED3i hai ch\u1ED1t d\u01B0\u1EDBi; sau \u0111\xF3 k\xE9o l\xF5i sang khay
+      b\xEAn ph\u1EA3i."
+  - id: R06
+    module: M02
+    level: 2
+    weightUnits: 625
+    title: "M\xE0i l\xF5i m\u1EDBi"
+    manual: "Qu\xE9t, ch\u1ECDn \u0111\xE1 theo ng\u01B0\u1EE1ng, m\xE0i th\xE0nh
+      l\xF5i m\u1EDBi; x\xE1c nh\u1EADn ch\u1EA5t l\u01B0\u1EE3ng."
+    prerequisites:
+    - R04
+    items:
+    - item: MAT04
+      variant: 
+      amount: 1
+      consumed: 1
+    books:
+    - BOOK03
+    preInstalled: 0
+    output: CRA05
+    hintRule: "N\u0103ng l\u01B0\u1EE3ng 70\u201390 v\xE0 \u1ED5n \u0111\u1ECBnh
+      t\u1EEB 80 tr\u1EDF l\xEAn."
+    hintSpot: "Ch\u1EC9 m\u1EABu B ho\u1EB7c m\u1EABu E \u0111\u1EA1t; r\u1ED3i r\xE0
+      qua ba m\u1EB7t \u0111\xE1."
+  - id: R07
+    module: M02
+    level: 2
+    weightUnits: 625
+    title: "L\u1EAFp l\xF5i n\u0103ng l\u01B0\u1EE3ng"
+    manual: "L\u1EAFp tinh th\u1EC3 v\xE0o v\u1ECF l\xF5i, kh\xF3a ch\u1ED1t."
+    prerequisites:
+    - R05
+    - R06
+    items:
+    - item: CRA05
+      variant: 
+      amount: 1
+      consumed: 1
+    books: []
+    preInstalled: 0
+    output: 
+    hintRule: "L\u1EAFp theo th\u1EE9 t\u1EF1 ng\u01B0\u1EE3c l\u1EA1i l\xFAc th\xE1o."
+    hintSpot: "\u0110\u1EB7t l\xF5i v\xE0o v\u1ECF, r\u1ED3i kh\xF3a ch\u1ED1t III,
+      II, I."
+  - id: R08
+    module: M02
+    level: 3
+    weightUnits: 625
+    title: "Hi\u1EC7u ch\u1EC9nh l\xF5i"
+    manual: "Ch\u1ECDn c\xF4ng su\u1EA5t P v\xE0 \u0111i\u1EC1u ti\u1EBFt K; d\u1EF1
+      \u0111o\xE1n nhi\u1EC7t/\u1ED5n \u0111\u1ECBnh, ch\u1EA1y th\u1EED 5 gi\xE2y,
+      c\xE2n b\u1EB1ng ba \u0111i\u1EC1u ki\u1EC7n."
+    prerequisites:
+    - R07
+    items: []
+    books:
+    - BOOK03
+    preInstalled: 0
+    output: 
+    hintRule: "P t\u1EEB 75, nhi\u1EC7t 46\u201352, \u1ED5n \u0111\u1ECBnh t\u1EEB 85. Qu\xE1 n\xF3ng th\xEC t\u0103ng K. Nhi\u1EC7t \u0111\xE3 \u0111\u1EA1t m\xE0 \u1ED5n \u0111\u1ECBnh c\xF2n th\u1EA5p th\xEC h\u1EA1 K."
+    hintSpot: "Th\u1EED P 80 v\xE0 K 80."
+  - id: R09
+    module: M03
+    level: 2
+    weightUnits: 375
+    title: "Nh\xE1nh c\xF4ng su\u1EA5t cao"
+    manual: "Kh\xF4i ph\u1EE5c nh\xE1nh c\xF4ng su\u1EA5t cao: c\u1EAFt, n\u1ED1i
+      d\xE2y H, h\xE0n v\xE0 b\u1ECDc \u0111\xFAng tuy\u1EBFn; sai l\u1EC7ch v\u1ECB
+      tr\xED \u22645 \u0111i\u1EC3m (k\u1EF9 \u226410)."
+    prerequisites: []
+    items:
+    - item: CRA03
+      variant: H
+      amount: 1
+      consumed: 1
+    - item: CON01
+      variant: 
+      amount: 1
+      consumed: 1
+    books:
+    - BOOK02
+    preInstalled: 1
+    output: 
+    hintRule: 
+    hintSpot: 
+  - id: R10
+    module: M03
+    level: 1
+    weightUnits: 375
+    title: "\u0110\u01B0\u1EDDng \u0111i\u1EC7n c\u01A1 b\u1EA3n"
+    manual: "Kh\xF4i ph\u1EE5c \u0111\u01B0\u1EDDng \u0111i\u1EC7n c\u01A1 b\u1EA3n:
+      th\xE1o d\xE2y ch\xE1y, l\u1EAFp d\xE2y N \u0111\xFAng hai c\u1ED5ng; sai l\u1EC7ch
+      \u22645 \u0111i\u1EC3m (k\u1EF9 \u226410)."
+    prerequisites: []
+    items:
+    - item: CRA03
+      variant: N
+      amount: 1
+      consumed: 1
+    books:
+    - BOOK01
+    preInstalled: 1
+    output: 
+    hintRule: 
+    hintSpot: 
+  - id: R11
+    module: M03
+    level: 2
+    weightUnits: 375
+    title: "N\u1ED1i c\u1ED5ng theo k\xFD hi\u1EC7u"
+    manual: "N\u1ED1i c\u1ED5ng theo k\xFD hi\u1EC7u v\xE0 quy t\u1EAFc kh\xF4ng
+      giao \u0111\u01B0\u1EDDng; th\u1EED \u0111\u01B0\u1EDDng ch\xEDnh/ph\u1EE5."
+    prerequisites: []
+    items: []
+    books:
+    - BOOK02
+    preInstalled: 1
+    output: 
+    hintRule: 
+    hintSpot: 
+  - id: R12
+    module: M03
+    level: 2
+    weightUnits: 375
+    title: "Thay c\u1EA7u ch\xEC"
+    manual: "Ki\u1EC3m tra c\u1EA7u ch\xEC, ch\u1ECDn lo\u1EA1i t\u01B0\u01A1ng th\xEDch,
+      l\u1EAFp v\xE0 th\u1EED m\u1EA1ch."
+    prerequisites: []
+    items:
+    - item: COM01
+      variant: 
+      amount: 1
+      consumed: 1
+    books:
+    - BOOK02
+    preInstalled: 1
+    output: 
+    hintRule: 
+    hintSpot: 
+  - id: R13
+    module: M04
+    level: 1
+    weightUnits: 250
+    title: "X\u1EA3 v\xE0 v\u1EC7 sinh b\xECnh"
+    manual: "X\u1EA3 dung d\u1ECBch c\u0169, lau v\xE0 lo\u1EA1i c\u1EB7n trong b\xECnh."
+    prerequisites: []
+    items:
+    - item: TOOL06
+      variant: 
+      amount: 1
+      consumed: 0
+    books: []
+    preInstalled: 1
+    output: 
+    hintRule: 
+    hintSpot: 
+  - id: R14
+    module: M04
+    level: 1
+    weightUnits: 250
+    title: "\u0110\u1EB7t gio\u0103ng"
+    manual: "Th\xE1o kh\u1EDBp, \u0111\u1EB7t gio\u0103ng \u0111\xFAng chi\u1EC1u;
+      sai l\u1EC7ch \u22645 \u0111i\u1EC3m (k\u1EF9 \u226410)."
+    prerequisites: []
+    items:
+    - item: CRA04
+      variant: 
+      amount: 1
+      consumed: 1
+    books:
+    - BOOK01
+    preInstalled: 1
+    output: 
+    hintRule: 
+    hintSpot: 
+  - id: R15
+    module: M04
+    level: 1
+    weightUnits: 250
+    title: "L\u1EAFp b\u01A1m tu\u1EA7n ho\xE0n"
+    manual: "Th\xE1o b\u01A1m h\u1ECFng, l\u1EAFp b\u01A1m tu\u1EA7n ho\xE0n."
+    prerequisites: []
+    items:
+    - item: COM02
+      variant: 
+      amount: 1
+      consumed: 1
+    books:
+    - BOOK02
+    preInstalled: 1
+    output: 
+    hintRule: 
+    hintSpot: 
+  - id: R16
+    module: M04
+    level: 3
+    weightUnits: 250
+    title: "N\u1EA1p dung d\u1ECBch l\xE0m m\xE1t"
+    manual: "N\u1EA1p dung d\u1ECBch, \u0111i\u1EC1u khi\u1EC3n hai van n\u1EA1p/x\u1EA3;
+      m\u1EE9c v\xE0 l\u01B0u l\u01B0\u1EE3ng ph\u1EA3n h\u1ED3i tr\u1EC5."
+    prerequisites:
+    - R13
+    - R14
+    - R15
+    items:
+    - item: CON03
+      variant: 
+      amount: 2
+      consumed: 1
+    books:
+    - BOOK02
+    preInstalled: 1
+    output: 
+    hintRule: 
+    hintSpot: 
+  - id: R17
+    module: M05
+    level: 1
+    weightUnits: 375
+    title: "Thay hai c\xF4ng t\u1EAFc"
+    manual: "Th\xE1o v\xE0 thay hai c\xF4ng t\u1EAFc h\u1ECFng."
+    prerequisites: []
+    items:
+    - item: COM03
+      variant: 
+      amount: 2
+      consumed: 1
+    books: []
+    preInstalled: 0
+    output: 
+    hintRule: "Th\xE1o c\xF4ng t\u1EAFc h\u1ECFng tr\u01B0\u1EDBc, r\u1ED3i m\u1EDBi
+      l\u1EAFp c\xF4ng t\u1EAFc m\u1EDBi v\xE0o \u0111\xFAng ch\u1ED7 tr\u1ED1ng."
+    hintSpot: "Hai c\xF4ng t\u1EAFc ch\xE1y s\xE9m l\xE0 hai c\xE1i m\xE0u \u0111\u1EA5t
+      nung; k\xE9o c\xF4ng t\u1EAFc m\u1EDBi v\xE0o hai \u0111\u1EBF \u0111\xF3."
+  - id: R18
+    module: M05
+    level: 1
+    weightUnits: 375
+    title: Thay chip
+    manual: "M\u1EDF khe, thay chip \u0111\xFAng lo\u1EA1i v\xE0 h\u01B0\u1EDBng."
+    prerequisites: []
+    items:
+    - item: COM04
+      variant: 
+      amount: 1
+      consumed: 1
+    books:
+    - BOOK02
+    preInstalled: 0
+    output: 
+    hintRule: "Chip \u0111\xFAng giao th\u1EE9c C2, kh\xF4ng ch\xE1y, ch\u1EA5m ch\xE2n
+      s\u1ED1 1 kh\u1EDBp ch\u1EA5m tr\xEAn \u0111\u1EBF."
+    hintSpot: "M\u1EDF n\u1EAFp, g\u1EE1 chip ph\u1ED3ng, ch\u1ECDn chip C2 c\xF2n
+      t\u1ED1t, xoay t\u1EDBi khi ch\u1EA5m tr\xF9ng g\xF3c tr\xEAn tr\xE1i r\u1ED3i
+      k\xE9o v\xE0o \u0111\u1EBF."
+  - id: R19
+    module: M05
+    level: 3
+    weightUnits: 375
+    title: "C\u1EA5u h\xECnh c\xF4ng t\u1EAFc"
+    manual: "G\u1EA1t c\xF4ng t\u1EAFc theo b\u1ED9 quy t\u1EAFc logic."
+    prerequisites:
+    - R17
+    - R18
+    items: []
+    books:
+    - BOOK02
+    preInstalled: 0
+    output: 
+    hintRule: "N\u0103m lu\u1EADt trong s\u1ED5 tay b\u1EA3ng \u0111i\u1EC1u khi\u1EC3n;
+      c\xF4ng t\u1EAFc E b\u1ECB ch\u1EADp n\xEAn ph\u1EA3i \u0111\u1EC3 t\u1EAFt."
+    hintSpot: "B\u1EADt A, B, D, F; \u0111\u1EC3 C v\xE0 E t\u1EAFt."
+  - id: R20
+    module: M05
+    level: 3
+    weightUnits: 375
+    title: "Hi\u1EC7u ch\u1EC9nh v\xE0 k\xFD hi\u1EC7u"
+    manual: "Xoay n\xFAm t\u1EDBi 50\xB15 (chip lo\u1EA1i B: \xB110), nh\u1EADp chu\u1ED7i
+      k\xFD hi\u1EC7u theo quy t\u1EAFc: \u25CB sau \u25B3, \u25A1 sau \u25CB. T\u1EF1
+      suy ra th\u1EE9 t\u1EF1, th\u1EED 5 gi\xE2y."
+    prerequisites:
+    - R19
+    items: []
+    books:
+    - BOOK02
+    preInstalled: 0
+    output: 
+    hintRule: "N\xFAm trong kho\u1EA3ng 45\u201355; \u25CB \u0111i sau \u25B3, \u25A1
+      \u0111i sau \u25CB."
+    hintSpot: "V\u1EB7n n\xFAm v\u1EC1 50, b\u1EA5m \u25B3 r\u1ED3i \u25CB r\u1ED3i
+      \u25A1, Enter."
+  - id: R21
+    module: M06
+    level: 1
+    weightUnits: 300
+    title: "Thay c\u1EA3m bi\u1EBFn"
+    manual: "Thay c\u1EA3m bi\u1EBFn c\u1ED9ng h\u01B0\u1EDFng."
+    prerequisites: []
+    items:
+    - item: COM05
+      variant: 
+      amount: 1
+      consumed: 1
+    books:
+    - BOOK03
+    preInstalled: 1
+    output: 
+    hintRule: 
+    hintSpot: 
+  - id: R22
+    module: M06
+    level: 2
+    weightUnits: 300
+    title: "L\u1EAFp th\u1EA5u k\xEDnh"
+    manual: "C\u1EAFt, \u0111\xE1nh b\xF3ng v\xE0 l\u1EAFp th\u1EA5u k\xEDnh."
+    prerequisites: []
+    items:
+    - item: CRA06
+      variant: 
+      amount: 1
+      consumed: 1
+    books:
+    - BOOK02
+    - BOOK03
+    preInstalled: 1
+    output: 
+    hintRule: 
+    hintSpot: 
+  - id: R23
+    module: M06
+    level: 3
+    weightUnits: 600
+    title: "C\u0103n ch\u1EC9nh v\xE0 l\u1EA5y n\xE9t"
+    manual: "C\u0103n ngang/d\u1ECDc, l\u1EA5y n\xE9t; sai l\u1EC7ch l\u1EA5y n\xE9t
+      \u22645 \u0111i\u1EC3m (k\u1EF9 \u226410)."
+    prerequisites:
+    - R21
+    - R22
+    items: []
+    books:
+    - BOOK03
+    preInstalled: 1
+    output: 
+    hintRule: 
+    hintSpot: 
+  - id: R24
+    module: M06
+    level: 3
+    weightUnits: 800
+    title: "\u0110\u1ED3ng b\u1ED9 t\u1ECDa \u0111\u1ED9"
+    manual: "K\u1EBFt n\u1ED1i \u0111\u1ED3ng h\u1ED3, kh\u1EDBp t\u1EA7n s\u1ED1
+      v\xE0 pha v\u1EDBi t\xEDn hi\u1EC7u g\u1ED1c."
+    prerequisites:
+    - R23
+    items:
+    - item: TOOL01
+      variant: 
+      amount: 1
+      consumed: 0
+    books:
+    - BOOK03
+    preInstalled: 1
+    output: 
+    hintRule: 
+    hintSpot: 

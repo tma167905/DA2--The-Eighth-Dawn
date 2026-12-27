@@ -1,0 +1,3 @@
+9 model xuất từ Prop Foundry 1.1.0 (https://propfoundry.app/), Pinwheel Studio: Rock, Boulder, RockCluster, Cliff, Bush, Grass, Daisy, Tulip, Mushroom.
+Ngày tải: 18/12/2026. Điều khoản ghi trên trang lúc tải: "Free, commercial use included".
+Chỉnh sửa: không sửa mesh; gán lại material URP trong Unity.

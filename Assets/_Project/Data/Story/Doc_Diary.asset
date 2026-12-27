@@ -1,0 +1,101 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa468011e7e94f54194430c8e5b12bd4, type: 3}
+  m_Name: Doc_Diary
+  m_EditorClassIdentifier: SevenDays.Data::SevenDays.Data.DocumentDefinition
+  id: DOC_DIARY
+  designNote: 
+  title: "nh\u1EADt k\xFD"
+  readFlag: DiaryRead
+  closingLine: 
+  pages:
+  - heading: 12/3
+    body: "M\xECnh v\u1EEBa mua \u0111\u01B0\u1EE3c m\u1ED9t c\u1ED7 m\xE1y c\xF3
+      th\u1EC3 d\u1ECBch chuy\u1EC3n qua c\xE1c \u0111\u1ECBa \u0111i\u1EC3m! Ng\u01B0\u1EDDi
+      b\xE1n b\u1EA3o n\xF3 l\xE0 s\u1EAFt v\u1EE5n. Hay qu\xE1, kh\xF4ng bi\u1EBFt
+      n\xF3 c\xF3 ch\u1EA1y \u0111\u01B0\u1EE3c kh\xF4ng."
+    requiredFlag: 
+    torn: 0
+  - heading: 20/3
+    body: "Th\u1EED l\u1EA7n \u0111\u1EA7u: ng\u1ECDn \u0111\u1ED3i sau th\u1ECB
+      tr\u1EA5n, ch\u1ED7 m\xECnh thu\u1ED9c t\u1EEBng g\u1ED1c c\xE2y. \u0110\u1EBFn
+      \u0111\u01B0\u1EE3c th\u1EADt. Ch\xE2n v\u1EABn c\xF2n run."
+    requiredFlag: 
+    torn: 0
+  - heading: 2/4
+    body: "L\u1EA7n n\xE0y \u0111i xa h\u01A1n: thung l\u0169ng Lumen. C\xF3 m\u1ED9t
+      ng\xF4i l\xE0ng b\u1ECF hoang, \u0111\u1ED3ng h\u1ED3 \u1EDF qu\u1EA3ng tr\u01B0\u1EDDng
+      \u0111\xE3 ch\u1EBFt. Sau l\xE0ng c\xF3 b\xE3i \u0111\xE1 ph\xE1t s\xE1ng,
+      m\xECnh nh\u1EB7t m\u1ED9t vi\xEAn. Trong th\u01B0 vi\u1EC7n c\xF2n m\u1ED9t
+      quy\u1EC3n s\xE1ch ch\xE9p tay v\u1EC1 c\u1ED7 m\xE1y \u0111i t\u1EDBi v\u0169
+      tr\u1EE5 song song. Nguy\xEAn l\xFD gi\u1ED1ng m\xE1y c\u1EE7a m\xECnh \u0111\u1EBFn
+      k\u1EF3 l\u1EA1."
+    requiredFlag: 
+    torn: 0
+  - heading: 9/4
+    body: "N\u1EBFu b\u1EBB cong \u0111\u01B0\u1EE3c kh\xF4ng gian \u0111\u1EC3 n\u1ED1i
+      hai \u0111\u1ECBa \u0111i\u1EC3m, th\xEC sao kh\xF4ng n\u1ED1i \u0111\u01B0\u1EE3c
+      hai th\u1EBF gi\u1EDBi? B\u1EAFt \u0111\u1EA7u c\u1EA3i ti\u1EBFn th\xF4i."
+    requiredFlag: 
+    torn: 0
+  - heading: 30/4
+    body: "C\u1ED7 m\xE1y ho\xE0n thi\u1EC7n \u0111\u01B0\u1EE3c 70% r\u1ED3i. V\u1EABn
+      kh\xF4ng ch\u1EA1y. Thi\u1EBFu n\u0103ng l\u01B0\u1EE3ng."
+    requiredFlag: 
+    torn: 0
+  - heading: 11/5
+    body: "Sao la b\xE0n c\u1EE9 xoay m\xE3i m\xE0 kh\xF4ng ho\u1EA1t \u0111\u1ED9ng
+      nh\u1EC9?! M\xECnh \u0111i\xEAn m\u1EA5t th\xF4i."
+    requiredFlag: 
+    torn: 0
+  - heading: 14/5
+    body: "Vi\xEAn \u0111\xE1 \u1EDF Lumen! N\u0103ng l\u01B0\u1EE3ng c\u1EE7a n\xF3
+      r\u1EA5t t\u1ED1t. L\u1EAFp v\xE0o th\xEC la b\xE0n \u0111\u1EE9ng im. M\xC1Y
+      CH\u1EA0Y R\u1ED2I!!!"
+    requiredFlag: 
+    torn: 0
+  - heading: 15/5
+    body: "\u0110\xE3 th\u1EED. Th\u1EADt s\u1EF1 \u0111\u1EBFn \u0111\u01B0\u1EE3c.
+      B\u1EA7u tr\u1EDDi kh\xE1c m\xE0u, nh\u01B0ng c\xF3 m\u1ED9t ti\u1EC7m b\xE1nh
+      y h\u1EC7t ti\u1EC7m g\u1EA7n nh\xE0, ch\u1EC9 l\xE0 bi\u1EC3n hi\u1EC7u vi\u1EBFt
+      ng\u01B0\u1EE3c."
+    requiredFlag: 
+    torn: 0
+  - heading: 3/6
+    body: "T\xEDn hi\u1EC7u v\u1EC1 nh\xE0 gi\u1EA3m \u0111\u1EC1u, m\u1ED7i ng\xE0y
+      m\u1ED9t ph\u1EA7n b\u1EA3y. H\u1EBFt b\u1EA3y ng\xE0y l\xE0 m\u1EA5t. T\u1ECDa
+      \u0111\u1ED9 v\u1EC1 nh\xE0 n\u1EB1m trong \u0111\u1ED3ng h\u1ED3, \u0111\u1EEBng
+      \u0111\u1EC3 n\xF3 r\u1EDDi tay. Nh\u1EDB k\u1EF9: B\u1EA2Y NG\xC0Y."
+    requiredFlag: 
+    torn: 0
+  - heading: 20/6
+    body: "M\xECnh \u1EDF l\u1EA1i t\u1EDBi \u0111\xEAm th\u1EE9 b\u1EA3y. \u0110\u1ED3ng
+      h\u1ED3 \u0111\u1EE9ng im. B\xF3ng c\u1EE7a m\xECnh ch\u1EADm h\u01A1n m\xECnh
+      n\u1EEDa nh\u1ECBp. M\xECnh th\u1EA5y ch\xEDnh m\xECnh \u0111\u1EE9ng b\xEAn
+      kia \u0111\u01B0\u1EDDng. V\u1EC1 \u0111\u01B0\u1EE3c l\xE0 nh\u1EDD may m\u1EAFn.
+      Kh\xF4ng bao gi\u1EDD n\u1EEFa."
+    requiredFlag: 
+    torn: 0
+  - heading: 1/7
+    body: "Mai b\u1ECDn m\xECnh \u0111i. Chuy\u1EBFn xa nh\u1EA5t t\u1EEB tr\u01B0\u1EDBc
+      t\u1EDBi nay. Mong l\xE0 s\u1EBD th\xE0nh c\xF4ng."
+    requiredFlag: 
+    torn: 0
+  - heading: 
+    body: 
+    requiredFlag: 
+    torn: 1
+  background: {fileID: 2800000, guid: a34c237d87d8857448fb2c2cc62260f6, type: 3}
+  font: {fileID: 12800000, guid: d0be5b58928810543b79a798a9874970, type: 3}
+  book: {fileID: 2800000, guid: 85f61c9190f142a4f9af6af288d8718d, type: 3}
+  bookTorn: {fileID: 2800000, guid: 31699b7503775cc4189a7aac69ea2002, type: 3}
+  bookPage: {fileID: 2800000, guid: d402c33ce7e490c4e8791d2d9720756e, type: 3}

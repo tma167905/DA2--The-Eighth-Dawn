@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48806f88766749349991c11608e79dc1, type: 3}
+  m_Name: Area_BASE
+  m_EditorClassIdentifier: SevenDays.Data::SevenDays.Data.AreaDefinition
+  id: BASE
+  designNote: 
+  displayName: "C\u0103n c\u1EE9"
+  sceneName: Area_BASE
+  defaultSpawnId: Spawn_Default
+  isHub: 1
+  departureFlags:
+  - value: R05Completed
+  departureLockedReason: "C\u1EA7n th\xE1o l\xF5i c\u0169 trong qu\u1EA3 c\u1EA7u
+    n\u0103ng l\u01B0\u1EE3ng tr\xEAn c\u1ED7 m\xE1y."
+  openFlags: []
+  lockedReason: 

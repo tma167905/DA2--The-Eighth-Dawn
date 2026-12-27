@@ -1,0 +1,216 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b19823af6a8bb1e44bd68098665c31ce, type: 3}
+  m_Name: AudioCatalog
+  m_EditorClassIdentifier: SevenDays.Data::SevenDays.Data.AudioCatalog
+  masterVolume: 1
+  musicVolume: 0.45
+  ambienceVolume: 0.5
+  sfxVolume: 0.8
+  nightMusicScale: 0.45
+  readingMusicScale: 0.6
+  crossfadeSeconds: 2.5
+  footstepInterval: 0.36
+  chimeInterval: {x: 7, y: 18}
+  nightInsects: {fileID: 8300000, guid: 49c7cbdf15527714e803722afe02c841, type: 3}
+  nightInsectsVolume: 0.5
+  nightWind: {fileID: 8300000, guid: 0ddb2fd7366e9b948a4451afee146bed, type: 3}
+  nightWindVolume: 0.35
+  cues:
+  - cue: 0
+    clips:
+    - {fileID: 8300000, guid: 65fcd3aee723d464999fad202a62fec0, type: 3}
+    volume: 0.6
+    pitchJitter: 0
+  - cue: 1
+    clips:
+    - {fileID: 8300000, guid: 37ec0ae740c77df4486c3ca90060d2ed, type: 3}
+    volume: 0.6
+    pitchJitter: 0
+  - cue: 2
+    clips:
+    - {fileID: 8300000, guid: 7eeecc95a53ca3a4e8e35ab8d6d3f829, type: 3}
+    volume: 0.55
+    pitchJitter: 0
+  - cue: 3
+    clips:
+    - {fileID: 8300000, guid: 826dacb4f131aae48a244165859a65e6, type: 3}
+    volume: 0.6
+    pitchJitter: 0
+  - cue: 4
+    clips:
+    - {fileID: 8300000, guid: 9fcfaa24198e8234f88304af82421c71, type: 3}
+    - {fileID: 8300000, guid: 06b09031a6faf0e4fb1448f128fd2db6, type: 3}
+    volume: 0.9
+    pitchJitter: 0.06
+  - cue: 5
+    clips:
+    - {fileID: 8300000, guid: 141b69d3d4f48fd40bb93d5137497ee6, type: 3}
+    volume: 0.7
+    pitchJitter: 0
+  - cue: 6
+    clips:
+    - {fileID: 8300000, guid: 3959e2be20b27ae478936545e39fabb4, type: 3}
+    volume: 0.9
+    pitchJitter: 0
+  - cue: 7
+    clips:
+    - {fileID: 8300000, guid: 551a71e63606cb544bc99c8f6125aa1f, type: 3}
+    volume: 0.55
+    pitchJitter: 0.08
+  - cue: 8
+    clips:
+    - {fileID: 8300000, guid: f2fb6597fe745f84b9a096ac5de813d2, type: 3}
+    volume: 0.55
+    pitchJitter: 0.08
+  - cue: 9
+    clips:
+    - {fileID: 8300000, guid: c4e62414cf23bda40af47ddc275266fa, type: 3}
+    volume: 0.75
+    pitchJitter: 0.03
+  - cue: 10
+    clips:
+    - {fileID: 8300000, guid: 826dacb4f131aae48a244165859a65e6, type: 3}
+    volume: 0.6
+    pitchJitter: 0
+  - cue: 11
+    clips:
+    - {fileID: 8300000, guid: bb383d7601f06a042a01f03cf806c3e8, type: 3}
+    volume: 0.8
+    pitchJitter: 0
+  - cue: 12
+    clips:
+    - {fileID: 8300000, guid: 8d7c059cd513d9943b74b5795de5a555, type: 3}
+    volume: 0.8
+    pitchJitter: 0
+  - cue: 13
+    clips:
+    - {fileID: 8300000, guid: 6008a51ca8f611f43b27480b62e9da09, type: 3}
+    volume: 0.7
+    pitchJitter: 0
+  - cue: 14
+    clips:
+    - {fileID: 8300000, guid: e3b2208c0fd756e459cc5d7b2edc5b21, type: 3}
+    volume: 0.9
+    pitchJitter: 0
+  - cue: 15
+    clips:
+    - {fileID: 8300000, guid: 3d750e5d1baffec4e9303e100099f747, type: 3}
+    volume: 0.8
+    pitchJitter: 0
+  - cue: 16
+    clips:
+    - {fileID: 8300000, guid: 528fce897034bf54db4f31cbf22464fc, type: 3}
+    volume: 0.8
+    pitchJitter: 0
+  - cue: 17
+    clips:
+    - {fileID: 8300000, guid: e09eeedd9bc12f04d840e2f2f6a33d44, type: 3}
+    volume: 0.8
+    pitchJitter: 0
+  - cue: 18
+    clips:
+    - {fileID: 8300000, guid: 5045df648d1a46b4ba53e2887bd580be, type: 3}
+    volume: 0.8
+    pitchJitter: 0
+  - cue: 19
+    clips:
+    - {fileID: 8300000, guid: 8b8044a5931dc094a883dce6cac76fd2, type: 3}
+    - {fileID: 8300000, guid: 430f81122075add49898ea646cddbc64, type: 3}
+    - {fileID: 8300000, guid: fcd7aefc800e0c940a0872c28fcd06ed, type: 3}
+    - {fileID: 8300000, guid: 2c53df35d6ac120498dc705800d4faeb, type: 3}
+    - {fileID: 8300000, guid: 873b233f1e236fd4f9325477418b7e5a, type: 3}
+    volume: 0.3
+    pitchJitter: 0.1
+  - cue: 20
+    clips:
+    - {fileID: 8300000, guid: e0bf0a2788693c04b86d22767678f7aa, type: 3}
+    - {fileID: 8300000, guid: ad8dd0c19577d7345b37a55aba2eda4f, type: 3}
+    - {fileID: 8300000, guid: 8b86dd6b41776964d9c834c3004cb2fb, type: 3}
+    - {fileID: 8300000, guid: b4e0b8caa5c20df459599b3fcce4b9e6, type: 3}
+    volume: 0.18
+    pitchJitter: 0.15
+  partSounds:
+  - partKind: screw
+    clip: {fileID: 8300000, guid: ed73b072aea29b44ebca06dc3967d50d, type: 3}
+    volume: 0.8
+  - partKind: latch
+    clip: {fileID: 8300000, guid: 3b5e13ddd96122a4fba327ccc043b7ce, type: 3}
+    volume: 0.8
+  - partKind: bolt
+    clip: {fileID: 8300000, guid: ed73b072aea29b44ebca06dc3967d50d, type: 3}
+    volume: 0.8
+  - partKind: switch
+    clip: {fileID: 8300000, guid: 7ec0440074537334da81e23061623c2f, type: 3}
+    volume: 0.8
+  - partKind: valve
+    clip: {fileID: 8300000, guid: 92184a3b4e6f8a1429878af1a350ac5d, type: 3}
+    volume: 0.8
+  - partKind: knob
+    clip: {fileID: 8300000, guid: 92184a3b4e6f8a1429878af1a350ac5d, type: 3}
+    volume: 0.8
+  - partKind: lock
+    clip: {fileID: 8300000, guid: 3b5e13ddd96122a4fba327ccc043b7ce, type: 3}
+    volume: 0.8
+  - partKind: cover
+    clip: {fileID: 8300000, guid: 3b5e13ddd96122a4fba327ccc043b7ce, type: 3}
+    volume: 0.8
+  holdSounds:
+  - taskId: R02
+    clip: {fileID: 8300000, guid: be8aaa23ddeb4f94d8befb8adc5449e2, type: 3}
+    volume: 0.3
+  - taskId: R06
+    clip: {fileID: 8300000, guid: 88277aed1b73ee5488ce288d6bc1d08d, type: 3}
+    volume: 0.25
+  - taskId: R09
+    clip: {fileID: 8300000, guid: f26073ffad95cb748aa74429781ef9fd, type: 3}
+    volume: 0.3
+  - taskId: R13
+    clip: {fileID: 8300000, guid: 7d27d8729ea06374c82925ac8832b286, type: 3}
+    volume: 0.45
+  - taskId: R22
+    clip: {fileID: 8300000, guid: 78330b5e0dd4706429ba0c560399d650, type: 3}
+    volume: 0.35
+  moduleMotifs:
+  - moduleId: M01
+    clip: {fileID: 8300000, guid: ed6a5caf4056e7744834a4ad83b9c667, type: 3}
+  - moduleId: M02
+    clip: {fileID: 8300000, guid: 58a7e1e52c0fc0a409a6c170663fdd4d, type: 3}
+  - moduleId: M03
+    clip: {fileID: 8300000, guid: ffa8ded1298a3b742bab8d10b6003b42, type: 3}
+  - moduleId: M04
+    clip: {fileID: 8300000, guid: efcdfce6054ce96459c1638367016550, type: 3}
+  - moduleId: M05
+    clip: {fileID: 8300000, guid: 8e7d8e8141340e24cbeb5be75d53c0b7, type: 3}
+  - moduleId: M06
+    clip: {fileID: 8300000, guid: f5ec418fc06ad614ebc5f367cf9691c3, type: 3}
+  areas:
+  - areaId: BASE
+    music: {fileID: 8300000, guid: 28480ec8d42c4b27aa7e943a23e0e8ee, type: 3}
+    musicVolume: 0.8
+    ambience: {fileID: 8300000, guid: 0ddb2fd7366e9b948a4451afee146bed, type: 3}
+    ambienceVolume: 0.12
+  - areaId: A01
+    music: {fileID: 8300000, guid: 1a24966ea91a46a3a9a6ab2a30a0af90, type: 3}
+    musicVolume: 0.9
+    ambience: {fileID: 8300000, guid: 0ddb2fd7366e9b948a4451afee146bed, type: 3}
+    ambienceVolume: 0.18
+  - areaId: A02
+    music: {fileID: 8300000, guid: 9cea1e4c46ce6d2418d142abf045b15d, type: 3}
+    musicVolume: 0.75
+    ambience: {fileID: 8300000, guid: 17c7a0a9aa1b1a340b99acabc3cd34d9, type: 3}
+    ambienceVolume: 0.2
+  - areaId: A03
+    music: {fileID: 8300000, guid: df41648824e03dd4783b1c73c5e712c9, type: 3}
+    musicVolume: 0.9
+    ambience: {fileID: 8300000, guid: 27edfbaca2f87a940b66a8b5b0fa25bf, type: 3}
+    ambienceVolume: 0.3

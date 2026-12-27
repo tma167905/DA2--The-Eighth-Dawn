@@ -1,0 +1,8 @@
+All files below: CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), as stated on each source page, downloaded from opengameart.org on 2026-12-16.
+music_base_quainttown.mp3  Quaint Town (loopable) — neonarkade — https://opengameart.org/content/quaint-town
+music_a01_towntheme.mp3    Town Theme RPG — cynicmusic — https://opengameart.org/content/town-theme-rpg
+music_a02_factory.mp3      Factory — tamesu — https://opengameart.org/content/factory-0
+music_a03_crystalcave.mp3  Crystal Cave (song18) — cynicmusic — https://opengameart.org/content/crystal-cave-song18
+amb_night_crickets.mp3     Crickets Ambient Noise (loopable) — wolfgang — https://opengameart.org/content/crickets-ambient-noise-loopable
+amb_wind.mp3               Winter Wind (short) — wipics — https://opengameart.org/content/winter-wind
+bell_day.wav               Bell dings/chimes (bell_ding2) — PWL — https://opengameart.org/content/bell-dingschimes

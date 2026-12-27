@@ -1,0 +1,152 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4203e29cea3cbf45bed8f8fb8a41587, type: 3}
+  m_Name: Dialogue_NPC02_Felix
+  m_EditorClassIdentifier: SevenDays.Data::SevenDays.Data.DialogueDefinition
+  id: DLG_NPC02
+  designNote: 
+  npcId: NPC02
+  speakerName: Felix
+  metFlag: Met_NPC02
+  firstNode: intro
+  menuNode: menu
+  exitNode: bye
+  nodes:
+  - id: intro
+    parent: 
+    text: "Felix: L\u1EA1i b\xE1nh r\u0103ng h\u1EA3? C\xE1i h\xF4m n\u1ECD h\u1ECFng
+      r\u1ED3i \xE0?\nCasper: H\xF4m n\u1ECD n\xE0o?\nFelix: \u01A0\u2026 \u1EDD,
+      ch\u1EAFc t\xF4i l\u1EABn. T\xF4i l\xE0 Felix, th\u1EE3 m\xE1y \u1EDF \u0111\xE2y."
+    isMenu: 1
+    isExit: 0
+    choices:
+    - text: "T\xF4i c\u1EA7n hai c\xF4ng t\u1EAFc cho b\u1EA3ng \u0111i\u1EC1u khi\u1EC3n."
+      next: t_switch
+      requireFlags: []
+      hideIfFlags:
+      - Q02_Completed
+    - text: "Anh c\xF3 t\u1EA5m h\u1EE3p kim n\xE0o kh\xF4ng?"
+      next: t_alloy
+      requireFlags: []
+      hideIfFlags:
+      - Q01_Completed
+    - text: "T\xF4i c\u1EA7n d\u1EA7u b\xF4i tr\u01A1n."
+      next: t_oil
+      requireFlags: []
+      hideIfFlags:
+      - Gift_Oil
+      - Has_TwoFruits
+    - text: "\u0110\u1ED5i hai qu\u1EA3 ph\xE1t s\xE1ng l\u1EA5y l\u1ECD d\u1EA7u
+        nh\xE9."
+      next: t_trade
+      requireFlags:
+      - Has_TwoFruits
+      hideIfFlags:
+      - Gift_Oil
+    - text: "Nghe n\xF3i s\xE0n kho c\u1EE7a anh m\u1EE5c h\u1EBFt r\u1ED3i?"
+      next: t_shed
+      requireFlags: []
+      hideIfFlags: []
+    unlockClues: []
+    setFlags: []
+  - id: menu
+    parent: 
+    text: "Felix: C\u1EA7n g\xEC n\xE0o?"
+    isMenu: 1
+    isExit: 0
+    choices:
+    - text: "T\xF4i c\u1EA7n hai c\xF4ng t\u1EAFc cho b\u1EA3ng \u0111i\u1EC1u khi\u1EC3n."
+      next: t_switch
+      requireFlags: []
+      hideIfFlags:
+      - Q02_Completed
+    - text: "Anh c\xF3 t\u1EA5m h\u1EE3p kim n\xE0o kh\xF4ng?"
+      next: t_alloy
+      requireFlags: []
+      hideIfFlags:
+      - Q01_Completed
+    - text: "T\xF4i c\u1EA7n d\u1EA7u b\xF4i tr\u01A1n."
+      next: t_oil
+      requireFlags: []
+      hideIfFlags:
+      - Gift_Oil
+      - Has_TwoFruits
+    - text: "\u0110\u1ED5i hai qu\u1EA3 ph\xE1t s\xE1ng l\u1EA5y l\u1ECD d\u1EA7u
+        nh\xE9."
+      next: t_trade
+      requireFlags:
+      - Has_TwoFruits
+      hideIfFlags:
+      - Gift_Oil
+    - text: "Nghe n\xF3i s\xE0n kho c\u1EE7a anh m\u1EE5c h\u1EBFt r\u1ED3i?"
+      next: t_shed
+      requireFlags: []
+      hideIfFlags: []
+    unlockClues: []
+    setFlags: []
+  - id: t_switch
+    parent: menu
+    text: "Felix: C\xF3 \u0111\u1EA5y. Nh\u01B0ng h\u1ED9p \u0111i\u1EC1u khi\u1EC3n
+      tr\xEAn b\xE0n kia h\u1ECFng m\u1EA5y h\xF4m r\u1ED3i. S\u1EEDa gi\xFAp t\xF4i
+      \u0111i, r\u1ED3i c\xF4ng t\u1EAFc v\u1EDBi h\u1EE3p ch\u1EA5t li\xEAn k\u1EBFt
+      l\xE0 c\u1EE7a c\u1EADu."
+    isMenu: 0
+    isExit: 0
+    choices: []
+    unlockClues: []
+    setFlags: []
+  - id: t_alloy
+    parent: menu
+    text: "Felix: Tr\xEAn b\xE0n m\u1EABu c\xF3 ba t\u1EA5m. L\u1EA5y t\u1EA5m s\xE1ng
+      b\xF3ng nh\u1EA5t \u1EA5y, ch\u1EAFc ch\u1EAFn l\xE0 c\u1EE9ng nh\u1EA5t! C\u1EA7n
+      th\xEAm th\xEC ra b\xE3i ph\u1EBF li\u1EC7u c\u1EA1nh x\u01B0\u1EDFng m\xE0
+      t\xECm."
+    isMenu: 0
+    isExit: 0
+    choices: []
+    unlockClues: []
+    setFlags: []
+  - id: t_oil
+    parent: menu
+    text: "Felix: Hai qu\u1EA3 ph\xE1t s\xE1ng \u0111\u1ED5i m\u1ED9t l\u1ECD d\u1EA7u.
+      Ngo\xE0i ngo\u1EA1i \xF4 c\xF3 \u0111\u1EA5y, t\u1ED1i ch\xFAng m\u1EDBi n\u1EDF."
+    isMenu: 0
+    isExit: 0
+    choices: []
+    unlockClues: []
+    setFlags: []
+  - id: t_trade
+    parent: menu
+    text: "Felix: \u0110\xFAng hai qu\u1EA3. D\u1EA7u c\u1EE7a c\u1EADu \u0111\xE2y."
+    isMenu: 0
+    isExit: 0
+    choices: []
+    unlockClues: []
+    setFlags:
+    - Gift_Oil
+  - id: t_shed
+    parent: menu
+    text: "Felix: S\xE0n m\u1EE5c? T\xF4i m\u1EDBi thay s\xE0n th\xE1ng tr\u01B0\u1EDBc
+      m\xE0. Ai b\u1EA3o c\u1EADu th\u1EBF?"
+    isMenu: 0
+    isExit: 0
+    choices: []
+    unlockClues: []
+    setFlags: []
+  - id: bye
+    parent: 
+    text: "Felix: C\xF3 g\xEC h\u1ECFng c\u1EE9 mang qua."
+    isMenu: 0
+    isExit: 1
+    choices: []
+    unlockClues: []
+    setFlags: []

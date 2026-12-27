@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa468011e7e94f54194430c8e5b12bd4, type: 3}
+  m_Name: Doc_BOOK01
+  m_EditorClassIdentifier: SevenDays.Data::SevenDays.Data.DocumentDefinition
+  id: BOOK01
+  designNote: 
+  title: "s\u1ED5 tay v\u1EADt li\u1EC7u v\xE0 c\u01A1 kh\xED"
+  readFlag: Clue_L01
+  closingLine: 
+  pages:
+  - heading: "Ch\u1ECDn kim lo\u1EA1i"
+    body: "\u0110\u1EEBng tin m\xE0u s\xE1ng hay c\xE1i t\xEAn c\u1EE7a t\u1EA5m
+      kim lo\u1EA1i. H\xE3y th\u1EED xem n\xF3 ch\u1ECBu \u0111\u01B0\u1EE3c bao
+      nhi\xEAu l\u1EF1c r\u1ED3i m\u1EDBi d\xF9ng.\n\nChi ti\u1EBFt m\xE1y c\u1EA7n
+      t\u1EA5m ch\u1ECBu l\u1EF1c t\u1EEB 70 tr\u1EDF l\xEAn."
+    requiredFlag: 
+    torn: 0
+    figure: {fileID: 2800000, guid: afe0c348cfd02924f9d4fcedfb12028c, type: 3}
+  - heading: "T\u1EF1 l\xE0m chi ti\u1EBFt"
+    body: "L\xE0m tr\xEAn b\xE0n gia c\xF4ng:\n\u2022 B\xE1nh r\u0103ng: 1 h\u1EE3p
+      kim th\xF4\n\u2022 T\u1EA5m k\u1EBFt c\u1EA5u: 2 h\u1EE3p kim th\xF4\n\nL\xE0m
+      k\u1EF9 th\xEC l\xE2u h\u01A1n, nh\u01B0ng l\xFAc l\u1EAFp d\u1EC5 kh\u1EDBp
+      h\u01A1n."
+    requiredFlag: 
+    torn: 0
+    figure: {fileID: 2800000, guid: aaf30566974fd424b9d897f8b4e93583, type: 3}
+  - heading: "Nh\xECn m\xE1y \u0111o\xE1n b\u1EC7nh"
+    body: "\u2022 Tr\u1EE5c tr\u1ED1ng c\u1EA1nh b\xE1nh r\u0103ng l\u1EDBn\n\u2192
+      Thi\u1EBFu b\xE1nh r\u0103ng nh\u1ECF, l\xE0m m\u1ED9t c\xE1i r\u1ED3i l\u1EAFp
+      v\xE0o.\n\n\u2022 T\u1EA5m k\u1EBFt c\u1EA5u v\u1EE1 l\xE0m hai n\u1EEDa\n\u2192
+      Gh\xE9p l\u1EA1i r\u1ED3i h\xE0n k\xEDn \u0111\u01B0\u1EDDng n\u1EE9t.\n\n\u2022
+      \u0110\u01B0\u1EDDng n\u1EE9t \u0111\xE3 h\xE0n nh\u01B0ng c\xF2n \u0111\u1EC3
+      tr\u1EA7n\n\u2192 \u0110\u1EADy t\u1EA5m k\u1EBFt c\u1EA5u m\u1EDBi l\xEAn
+      v\xE0 si\u1EBFt \u1ED1c.\n\n\u2022 \u0110\u1EE7 chi ti\u1EBFt m\xE0 v\xF2ng
+      quay v\u1EABn \u0111\u1EE9ng im\n\u2192 Kh\xF4 d\u1EA7u, b\xF4i tr\u01A1n r\u1ED3i
+      ch\u1EA1y th\u1EED."
+    requiredFlag: 
+    torn: 0
+    figure: {fileID: 0}
+  - heading: "L\u1EAFp cho \u0111\xFAng"
+    body: "\u2022 B\xE1nh r\u0103ng: xoay cho r\u0103ng \u0103n kh\u1EDBp, l\u1EC7ch
+      kh\xF4ng qu\xE1 5\xB0.\n\u2022 \u0110\u01B0\u1EDDng n\u1EE9t: h\xE0n ch\u1EADm
+      tay, k\xEDn h\u1EBFt m\u1EDBi th\xF4i.\n\u2022 T\u1EA5m k\u1EBFt c\u1EA5u:
+      h\xE0n xong m\u1EDBi \u0111\u1EADy, si\u1EBFt \u0111\u1EE7 b\u1ED1n \u1ED1c.\n\u2022
+      D\u1EA7u: ch\u1EC9 tra v\xE0o ch\u1ED7 c\xF3 chuy\u1EC3n \u0111\u1ED9ng quay."
+    requiredFlag: 
+    torn: 0
+    figure: {fileID: 0}
+  - heading: "Ph\u1EE5 l\u1EE5c"
+    body: "K\xFD hi\u1EC7u v\xE2n h\u1EE3p kim tr\xEAn b\u1EA3n \u0111\u1ED3 c\u0169
+      tr\xF9ng v\u1EDBi d\u1EA5u c\u1EE7a m\u1EA1ng quan tr\u1EAFc."
+    requiredFlag: 
+    torn: 0
+    figure: {fileID: 0}
+  background: {fileID: 0}
+  font: {fileID: 12800000, guid: d0be5b58928810543b79a798a9874970, type: 3}
+  book: {fileID: 2800000, guid: 85f61c9190f142a4f9af6af288d8718d, type: 3}
+  bookTorn: {fileID: 0}
+  bookPage: {fileID: 2800000, guid: d402c33ce7e490c4e8791d2d9720756e, type: 3}
+  bagNote: "S\xE1ch m\u01B0\u1EE3n \u1EDF th\u01B0 vi\u1EC7n: ch\u1ECDn kim lo\u1EA1i,
+    l\xE0m chi ti\u1EBFt v\xE0 s\u1EEDa c\u1EE5m b\xE1nh r\u0103ng."
+  textSize: 22

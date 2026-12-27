@@ -1,0 +1,13 @@
+THE EIGHTH DAWN   •   Bình minh thứ tám
+Gói hình ảnh và font. Không có prefab, mã điều khiển hay thẻ Tri thức.
+
+01  Lora Bold cho tiêu đề, Nunito Regular/Bold cho giao diện và thoại, Patrick Hand cho chữ viết tay. Giữ các giấy phép OFL. Với TextMesh Pro, tạo Font Asset từ TTF và chọn Dynamic để thêm dấu tiếng Việt khi chạy.
+02  Chọn Sprite (2D and UI), Sprite Mode Single, bật Alpha Is Transparency cho sprite trong suốt. Panel và Button có thể cắt 9 phần với viền 48 px. Day_Signal là khung trống. Các bản Truth dùng sau khi Rowan tiết lộ sự thật. Fade dùng với CanvasGroup để thay đổi độ mờ.
+03  Watch_Face là nền. Hai bản đồ minh họa dùng thay vùng giữa mặt đồng hồ, đặt cùng tâm, đường kính bằng 82% mặt. Đây là sơ đồ theo tài liệu và concept, chưa căn tọa độ theo scene. Signal_Fill đặt lên Track với Image Type Filled, Horizontal.
+04  Mỗi vật phẩm có mã riêng. Quality là dấu làm kỹ.
+05  Hai trang xé theo nhật ký Casper. BOOK có bản nguyên trang và hình rời Fig. Sổ khách dùng Ngày 1 theo lịch thật, bốn ngày trước khi tỉnh.
+06  Khung thoại, thẻ tên và chân dung tách riêng. Nolan_Smile cho lúc cười và Nolan_Cold cho lúc đối chất. Tạo hình Rowan là đề xuất mỹ thuật.
+07  M01, M02 và M05 là nền tĩnh. Đèn và chi tiết máy trên nền là một phần của hình. Gauge 480 × 300 px, đặt tâm Needle tại (240, 65) tính từ góc dưới trái. Pivot kim (0.5, 0.5). Góc Z trong Unity = 90 - 1.8 × giá trị. P hoạt động trong 70–85. K từ 0 đến 100.
+08  Intro_0 rồi Intro_1. Sketch_Caption là bản ký họa có lời đề, sketch là bản trống. SE, BE, NE, GE dùng trước nền dawn. Giữ tỉ lệ khi hiển thị.
+10  Logo có nền trong suốt. Frame để gắn điều khiển, Example là bố cục mẫu.
+11  Dùng vật liệu cộng sáng cho Portal, Halo, Spark và NightStar. Smoke, Dust, Oil_R04 và Path dùng alpha thông thường. Các FX là ảnh tĩnh dùng làm texture cho hạt hoặc decal.

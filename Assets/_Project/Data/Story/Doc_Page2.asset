@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa468011e7e94f54194430c8e5b12bd4, type: 3}
+  m_Name: Doc_Page2
+  m_EditorClassIdentifier: SevenDays.Data::SevenDays.Data.DocumentDefinition
+  id: DOC_PAGE2
+  designNote: 
+  title: "t\u1EDD gi\u1EA5y Rowan \u0111\u01B0a"
+  readFlag: Page2
+  closingLine: 
+  pages:
+  - heading: "Ng\xE0y th\u1EE9 4 \u1EDF \u0111\xE2y"
+    body: "Truy\u1EC1n d\u1EABn, l\xE0m m\xE1t, \u0111\u1ECBnh v\u1ECB: xong. T\u1ED1i
+      nay ch\u1EA1y th\u1EED. L\xF5i: P 80, K 95 nhi\u1EC7t \u0111\u1EB9p nh\u01B0ng
+      \u1ED5n \u0111\u1ECBnh t\u1EE5t. \u0110\u1EEANG D\xD9NG. Ph\u1EA3i h\u1EA1
+      K xu\u1ED1ng. Nolan c\u1EE9 h\u1ECFi m\xE1y c\xF3 ch\u1EA1y \u0111\u01B0\u1EE3c
+      v\u1EDBi m\u1ED9t ng\u01B0\u1EDDi kh\xF4ng. \u0110\u1ED3ng h\u1ED3 ph\u1EA3i
+      lu\xF4n \u1EDF tr\xEAn tay m\xECnh, kh\xF4ng c\xF3 n\xF3 th\xEC m\xE1y kh\xF4ng
+      bi\u1EBFt \u0111\u01B0\u1EDDng v\u1EC1."
+    requiredFlag: 
+    torn: 0
+  background: {fileID: 2800000, guid: a34c237d87d8857448fb2c2cc62260f6, type: 3}
+  font: {fileID: 12800000, guid: d0be5b58928810543b79a798a9874970, type: 3}
+  book: {fileID: 0}
+  bookTorn: {fileID: 0}
+  bookPage: {fileID: 0}

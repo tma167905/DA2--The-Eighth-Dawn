@@ -1,0 +1,17 @@
+{
+    "name": "SevenDays.Core",
+    "rootNamespace": "SevenDays.Core",
+    "references": [
+        "SevenDays.Data",
+        "SevenDays.Save"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

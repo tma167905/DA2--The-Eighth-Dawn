@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa468011e7e94f54194430c8e5b12bd4, type: 3}
+  m_Name: Doc_GuestBook
+  m_EditorClassIdentifier: SevenDays.Data::SevenDays.Data.DocumentDefinition
+  id: DOC_GUESTBOOK
+  designNote: 
+  title: "s\u1ED5 kh\xE1ch th\u01B0 vi\u1EC7n"
+  readFlag: GuestBook
+  closingLine: "Casper: B\u1ED1n ng\xE0y tr\u01B0\u1EDBc\u2026 m\xECnh c\xF2n ch\u01B0a
+    t\u1EC9nh m\xE0."
+  pages:
+  - heading: "B\u1ED1n ng\xE0y tr\u01B0\u1EDBc"
+    body: "Hai ng\u01B0\u1EDDi l\u1EA1 t\u1EEB tr\xEAn tr\u1EDDi xu\u1ED1ng."
+    requiredFlag: 
+  background: {fileID: 2800000, guid: a34c237d87d8857448fb2c2cc62260f6, type: 3}
+  font: {fileID: 12800000, guid: d0be5b58928810543b79a798a9874970, type: 3}

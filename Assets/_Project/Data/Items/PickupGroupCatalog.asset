@@ -1,0 +1,123 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9fa246a77782ff4439555827fb18e6e9, type: 3}
+  m_Name: PickupGroupCatalog
+  m_EditorClassIdentifier: SevenDays.Data::SevenDays.Data.PickupGroupCatalog
+  entries:
+  - group: A01_SCRAP_1
+    item: MAT01
+    amount: 1
+    nightOnly: 0
+    variant: 
+    requireFlag: 
+    lockedReason: 
+    strength: 52
+    wakeSeconds: 0
+  - group: A01_SCRAP_2
+    item: MAT01
+    amount: 1
+    nightOnly: 0
+    variant: 
+    requireFlag: 
+    lockedReason: 
+    strength: 78
+    wakeSeconds: 0
+  - group: A01_SCRAP_3
+    item: MAT01
+    amount: 1
+    nightOnly: 0
+    variant: 
+    requireFlag: 
+    lockedReason: 
+    strength: 40
+    wakeSeconds: 0
+  - group: A01_SCRAP_4
+    item: MAT01
+    amount: 1
+    nightOnly: 0
+    variant: 
+    requireFlag: 
+    lockedReason: 
+    strength: 85
+    wakeSeconds: 0
+  - group: A01_SCRAP_5
+    item: MAT01
+    amount: 1
+    nightOnly: 0
+    variant: 
+    requireFlag: 
+    lockedReason: 
+    strength: 63
+    wakeSeconds: 0
+  - group: A01_COM04_1
+    item: COM04
+    amount: 1
+    nightOnly: 0
+    variant: 
+    requireFlag: Kho_Opened
+    lockedReason: "N\u1EB1m trong kho \u0111ang kh\xF3a."
+    strength: 0
+    wakeSeconds: 0
+  - group: A01_AUX01_1
+    item: AUX01
+    amount: 1
+    nightOnly: 1
+    variant: 
+    requireFlag: 
+    lockedReason: 
+    strength: 0
+    wakeSeconds: 0
+  - group: A01_AUX01_2
+    item: AUX01
+    amount: 1
+    nightOnly: 1
+    variant: 
+    requireFlag: 
+    lockedReason: 
+    strength: 0
+    wakeSeconds: 0
+  - group: A01_MAT04_D
+    item: MAT04
+    amount: 1
+    nightOnly: 0
+    variant: D
+    requireFlag: R04Completed
+    lockedReason: "\u0110\xE1 ch\u01B0a ph\xE1t s\xE1ng. Ch\u01B0a ph\u1EA3i l\xFAc."
+    strength: 0
+    wakeSeconds: 10
+  - group: A01_MAT04_A
+    item: MAT04
+    amount: 1
+    nightOnly: 0
+    variant: A
+    requireFlag: R04Completed
+    lockedReason: "\u0110\xE1 ch\u01B0a ph\xE1t s\xE1ng. Ch\u01B0a ph\u1EA3i l\xFAc."
+    strength: 0
+    wakeSeconds: 10
+  - group: A01_MAT04_B
+    item: MAT04
+    amount: 1
+    nightOnly: 0
+    variant: B
+    requireFlag: R04Completed
+    lockedReason: "\u0110\xE1 ch\u01B0a ph\xE1t s\xE1ng. Ch\u01B0a ph\u1EA3i l\xFAc."
+    strength: 0
+    wakeSeconds: 10
+  - group: A01_MAT04_E
+    item: MAT04
+    amount: 1
+    nightOnly: 0
+    variant: E
+    requireFlag: R04Completed
+    lockedReason: "\u0110\xE1 ch\u01B0a ph\xE1t s\xE1ng. Ch\u01B0a ph\u1EA3i l\xFAc."
+    strength: 0
+    wakeSeconds: 10

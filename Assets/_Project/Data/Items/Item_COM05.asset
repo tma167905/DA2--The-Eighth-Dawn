@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0679a43599ce7324ab91aac169df066b, type: 3}
+  m_Name: Item_COM05
+  m_EditorClassIdentifier: SevenDays.Data::SevenDays.Data.ItemDefinition
+  id: COM05
+  designNote: 
+  displayName: "C\u1EA3m bi\u1EBFn c\u1ED9ng h\u01B0\u1EDFng"
+  category: 1
+  description: "Linh ki\u1EC7n: ki\u1EC3m tra b\u0103ng t\u1EA7n v\xE0 c\u1ED5ng."
+  relatedTasks:
+  - R21
+  minimumUnits: 0

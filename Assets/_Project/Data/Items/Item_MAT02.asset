@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0679a43599ce7324ab91aac169df066b, type: 3}
+  m_Name: Item_MAT02
+  m_EditorClassIdentifier: SevenDays.Data::SevenDays.Data.ItemDefinition
+  id: MAT02
+  designNote: 
+  displayName: "Kim lo\u1EA1i d\u1EABn \u0111i\u1EC7n"
+  category: 0
+  description: "Nguy\xEAn li\u1EC7u d\u1EABn \u0111i\u1EC7n, c\u1EA7n gia c\xF4ng."
+  relatedTasks:
+  - R09
+  - R10
+  minimumUnits: 0

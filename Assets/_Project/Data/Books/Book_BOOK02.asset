@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8c4264de1a96ad4dbf49e6e575709d7, type: 3}
+  m_Name: Book_BOOK02
+  m_EditorClassIdentifier: SevenDays.Data::SevenDays.Data.BookDefinition
+  id: BOOK02
+  designNote: 
+  title: "S\u1ED5 tay b\u1EA3ng \u0111i\u1EC1u khi\u1EC3n"
+  body: "Trang \u0111\u1EA7u ghi: \"Ba con chip c\xF9ng h\xECnh, c\xF9ng m\xE0u.
+    B\u1EA3ng ch\u1EC9 nghe con n\xF3i \u0111\xFAng th\u1EE9 ti\u1EBFng c\u1EE7a
+    n\xF3, v\xE0 c\xF2n nguy\xEAn v\u1EB9n.\""
+  question: "Trong kho c\xF3 ba con chip gi\u1ED1ng h\u1EC7t nhau. Ch\u1ECDn con
+    n\xE0o cho b\u1EA3ng \u0111i\u1EC1u khi\u1EC3n?"
+  options:
+  - "Con s\xE1ng b\xF3ng nh\u1EA5t."
+  - "Con \u0111\xFAng giao th\u1EE9c c\u1EE7a khay v\xE0 kh\xF4ng b\u1ECB ch\xE1y."
+  - "Con n\xE0o v\u1EEBa khay th\xEC l\u1EAFp con \u0111\xF3."
+  correctIndex: 1
+  wrongFeedback:
+  - "V\u1ECF s\xE1ng kh\xF4ng cho bi\u1EBFt b\xEAn trong c\xF2n ch\u1EA1y hay kh\xF4ng."
+  - 
+  - "C\u1EA3 ba con \u0111\u1EC1u v\u1EEBa khay. V\u1EEBa ch\u01B0a ch\u1EAFc \u0111\xE3
+    n\xF3i chuy\u1EC7n \u0111\u01B0\u1EE3c v\u1EDBi nhau."
+  document: {fileID: 11400000, guid: a5be6157e7e87c94e974ea87764c2621, type: 2}
