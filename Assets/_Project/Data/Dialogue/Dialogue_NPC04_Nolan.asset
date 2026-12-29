@@ -56,6 +56,12 @@ MonoBehaviour:
       hideIfFlags:
       - Picked_A01_COM04_1
       - Gift_NolanChip
+    - text: "Rowan \u1EDF th\u01B0 vi\u1EC7n l\xE0 ng\u01B0\u1EDDi th\u1EBF n\xE0o?"
+      next: t_rowan
+      requireFlags:
+      - Met_NPC01
+      hideIfFlags:
+      - TruthKnown
     - text: "T\u1ED1i qua c\u1EADu \u0111i \u0111\xE2u th\u1EBF?"
       next: t_night
       requireFlags:
@@ -96,6 +102,12 @@ MonoBehaviour:
       hideIfFlags:
       - Picked_A01_COM04_1
       - Gift_NolanChip
+    - text: "Rowan \u1EDF th\u01B0 vi\u1EC7n l\xE0 ng\u01B0\u1EDDi th\u1EBF n\xE0o?"
+      next: t_rowan
+      requireFlags:
+      - Met_NPC01
+      hideIfFlags:
+      - TruthKnown
     - text: "T\u1ED1i qua c\u1EADu \u0111i \u0111\xE2u th\u1EBF?"
       next: t_night
       requireFlags:
@@ -125,8 +137,9 @@ MonoBehaviour:
     setFlags: []
   - id: t_shed
     parent: menu
-    text: "Nolan: S\xE0n trong \u0111\xF3 m\u1EE5c h\u1EBFt r\u1ED3i. C\u1EA7n chip
-      th\xEC \u0111\u1EC3 t\xF4i v\xE0o l\u1EA5y cho."
+    text: "Nolan: \u0110\u1ED3 c\u0169 c\u1EE7a Felix th\xF4i. S\xE0n k\xEAu c\xF3t
+      k\xE9t, t\xF4i \u0111i c\xF2n th\u1EA5y gh\xEA. C\u1EA7n chip th\xEC \u0111\u1EC3
+      t\xF4i v\xE0o l\u1EA5y cho."
     isMenu: 0
     isExit: 0
     choices: []
@@ -136,17 +149,30 @@ MonoBehaviour:
     parent: menu
     text: "Nolan: \u0110\u1EC3 t\xF4i. C\u1EADu \u0111\u1EE9ng \u0111\xE2y nh\xE9.\n(M\u1ED9t
       l\xFAc sau anh ta quay l\u1EA1i, tay c\u1EA7m con chip v\xE0 m\u1ED9t cu\u1ED1n
-      s\u1ED5 tay.)\nNolan: C\u1EA7m l\u1EA5y. Trong \u0111\xF3 ch\u1EB3ng c\xF3
-      g\xEC \u0111\xE2u."
+      s\u1ED5 tay.)\nNolan: C\u1EA7m l\u1EA5y. B\u1EE5i m\xF9 m\u1ECBt, may m\xE0
+      c\u1EADu kh\xF4ng ph\u1EA3i v\xE0o."
     isMenu: 0
     isExit: 0
     choices: []
     unlockClues: []
     setFlags:
     - Gift_NolanChip
+  - id: t_rowan
+    parent: menu
+    text: "Nolan: T\u1ED1t t\xEDnh l\u1EAFm. Ch\u1EC9 l\xE0 hay nh\xECn ng\u01B0\u1EDDi
+      l\u1EA1 h\u01A1i l\xE2u.\nCasper: \u1EEA, m\xECnh c\u0169ng th\u1EA5y th\u1EBF.\nNolan:
+      Ch\u1EAFc \u1EDF m\u1ED9t m\xECnh v\u1EDBi s\xE1ch l\xE2u qu\xE1 th\xF4i. C\u1EADu
+      \u0111\u1EEBng \u0111\u1EC3 b\u1EE5ng."
+    isMenu: 0
+    isExit: 0
+    choices: []
+    unlockClues: []
+    setFlags: []
   - id: t_night
     parent: menu
-    text: "Nolan: T\xF4i \u0111i kh\u1EA3o s\xE1t th\xF4i."
+    text: "Nolan: Ra b\xE3i \u0111\xE1 \u0111o m\u1EA5y m\u1EABu. Ban \u0111\xEAm
+      ch\xFAng s\xE1ng \u0111\u1EB9p l\u1EAFm, h\xF4m n\xE0o c\u1EADu \u0111i xem
+      th\u1EED."
     isMenu: 0
     isExit: 0
     choices: []

@@ -23,9 +23,9 @@ MonoBehaviour:
   nodes:
   - id: intro
     parent: 
-    text: "Felix: L\u1EA1i b\xE1nh r\u0103ng h\u1EA3? C\xE1i h\xF4m n\u1ECD h\u1ECFng
-      r\u1ED3i \xE0?\nCasper: H\xF4m n\u1ECD n\xE0o?\nFelix: \u01A0\u2026 \u1EDD,
-      ch\u1EAFc t\xF4i l\u1EABn. T\xF4i l\xE0 Felix, th\u1EE3 m\xE1y \u1EDF \u0111\xE2y."
+    text: "Felix: B\xE1nh r\u0103ng h\u1EA3?\nCasper: Sao anh bi\u1EBFt?\nFelix:
+      Nh\xECn tay c\u1EADu k\xECa, d\u1EA7u m\u1EE1 th\u1EBF kia c\xF2n g\xEC n\u1EEFa.
+      T\xF4i l\xE0 Felix, th\u1EE3 m\xE1y \u1EDF \u0111\xE2y."
     isMenu: 1
     isExit: 0
     choices:
@@ -52,7 +52,7 @@ MonoBehaviour:
       - Has_TwoFruits
       hideIfFlags:
       - Gift_Oil
-    - text: "Nghe n\xF3i s\xE0n kho c\u1EE7a anh m\u1EE5c h\u1EBFt r\u1ED3i?"
+    - text: "S\xE0n kho c\u1EE7a anh c\xF3 ch\u1EAFc kh\xF4ng?"
       next: t_shed
       requireFlags: []
       hideIfFlags: []
@@ -87,7 +87,7 @@ MonoBehaviour:
       - Has_TwoFruits
       hideIfFlags:
       - Gift_Oil
-    - text: "Nghe n\xF3i s\xE0n kho c\u1EE7a anh m\u1EE5c h\u1EBFt r\u1ED3i?"
+    - text: "S\xE0n kho c\u1EE7a anh c\xF3 ch\u1EAFc kh\xF4ng?"
       next: t_shed
       requireFlags: []
       hideIfFlags: []
@@ -135,8 +135,8 @@ MonoBehaviour:
     - Gift_Oil
   - id: t_shed
     parent: menu
-    text: "Felix: S\xE0n m\u1EE5c? T\xF4i m\u1EDBi thay s\xE0n th\xE1ng tr\u01B0\u1EDBc
-      m\xE0. Ai b\u1EA3o c\u1EADu th\u1EBF?"
+    text: "Felix: Ch\u1EAFc ch\u1EE9, t\xF4i m\u1EDBi thay th\xE1ng tr\u01B0\u1EDBc.
+      Ai s\u1EE3 th\xEC c\u1EE9 \u0111\u1EE9ng ngo\xE0i, t\xF4i kh\xF4ng \xE9p!"
     isMenu: 0
     isExit: 0
     choices: []

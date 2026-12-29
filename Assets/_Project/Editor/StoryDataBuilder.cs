@@ -37,6 +37,16 @@ namespace SevenDays.EditorTools
             Debug.Log("[SevenDays] Đã dựng dữ liệu cốt truyện và gắn vào Area_BASE, Area_A01, Persistent.");
         }
 
+        /// <summary>Chỉ ghi lại chữ (thoại, tài liệu, kết thúc) vào dữ liệu; không mở và không dựng lại scene nào.</summary>
+        [MenuItem("SevenDays/Build/Story text (chỉ thoại và tài liệu)")]
+        public static void BuildTexts()
+        {
+            EnsureCatalog(); EnsureDiary(); EnsurePage1(); EnsurePage2(); EnsureGuestBook();
+            DialogueDataBuilder.EnsureRowan(); DialogueDataBuilder.EnsureFelix(); DialogueDataBuilder.EnsureNolan();
+            AssetDatabase.SaveAssets();
+            Debug.Log("[SevenDays] Đã ghi lại thoại và tài liệu.");
+        }
+
         // ---------- scene ----------
 
         static void PlaceBase()
@@ -220,7 +230,7 @@ namespace SevenDays.EditorTools
         static void EnsurePage1()
         {
             Asset<DocumentDefinition>(Folder + "/Doc_Page1.asset").EditorSet("DOC_PAGE1", "tờ giấy bị xé", StoryFlags.Page1.Value,
-                "Casper: Đây là chữ của mình mà.", new[] { D("28/6", Page1Text) });
+                "Casper: Chữ của mình. Nhưng… “cậu ấy” là ai?", new[] { D("28/6", Page1Text) });
         }
 
         static void EnsurePage2()
@@ -232,10 +242,10 @@ namespace SevenDays.EditorTools
         static void EnsureGuestBook()
         {
             Asset<DocumentDefinition>(Folder + "/Doc_GuestBook.asset").EditorSet("DOC_GUESTBOOK", "sổ khách thư viện", StoryFlags.GuestBook.Value,
-                "Casper: Bốn ngày trước… mình còn chưa tỉnh mà.", new[] { D("Bốn ngày trước", "Hai người lạ từ trên trời xuống.") });
+                "Casper: Hai người lạ? Sao Rowan không kể gì nhỉ.", new[] { D("Bốn ngày trước", "Hai người lạ từ trên trời xuống.") });
         }
 
-        const string Page1Text = "Cãi nhau với Nolan cả tối. Cậu ấy muốn bán bản vẽ, muốn đi mãi. Mình nói chuyến này là chuyến cuối, về nhà mình sẽ tháo máy. Cậu ấy im rất lâu, rồi cười: ‘Ừ, nghe cậu.’";
+        const string Page1Text = "Cãi nhau với cậu ấy cả tối. Mình nói chuyến này là chuyến cuối, về nhà mình sẽ tháo máy. Cậu ấy im rất lâu, rồi cười: ‘Ừ, nghe cậu.’";
 
         static StoryLine L(string id, string text) => new StoryLine { id = id, text = text };
         static StoryPage G(string heading, string body, bool dawn = false) => new StoryPage { heading = heading, body = body, dawn = dawn };
@@ -251,8 +261,7 @@ namespace SevenDays.EditorTools
                 L(StoryIds.OilWet, "Casper: Còn dính dầu, để ráo đã."),
                 L(StoryIds.OilMark, "Casper: Mình để nó ở đây mà?"),
                 L(StoryIds.WatchMissing, "Đồng hồ không ở trên tay."),
-                L(StoryIds.AfterR04, "Nolan: Đá lần trước vỡ rồi. Ngoài bãi đá có loại y hệt đấy. Cầm máy đo của mình đi."),
-                L(StoryIds.AfterR07, "Nolan: Sắp xong rồi! Cậu qua gọi Rowan với Felix tới xem đi!"),
+                L(StoryIds.AfterR04, "Nolan: Giờ chỉ thiếu lõi mới thôi. Ngoài bãi đá có loại phát sáng đấy, cầm máy đo của mình mà chọn."),
                 L(StoryIds.BareWrist, "Casper: Cổ tay trái cứ thấy trống trống."),
                 L(StoryIds.GateForgot, "Casper: Hình như mình quên gì đó."),
                 L(StoryIds.SlotEmpty, "KHE ĐỊNH VỊ TRỐNG: CẦN ĐỒNG HỒ"),
@@ -266,9 +275,9 @@ namespace SevenDays.EditorTools
                 L(StoryIds.NolanIntro, "Nolan: Tôi là Nolan, đi khảo sát quanh đây thôi. Thấy có ánh sáng lạ nên tôi chạy tới. Máy móc thì tôi cũng biết chút ít, để tôi giúp cậu một tay!"),
                 L(StoryIds.R19Note, "Nolan: Tờ giấy đó à? Chắc của chủ cũ để lại."),
                 L(StoryIds.ActOneCheer, "Nolan: Khéo tay thật!|Nolan: Đúng là cậu có khác."),
-                L(StoryIds.M01On, "Nolan: Nghe tiếng máy kìa… lâu lắm rồi. Ý tôi là, chắc lâu lắm nó mới chạy."),
-                L(StoryIds.M05Flash, "Nolan: Màn hình hỏng đấy, để tôi tắt."),
-                L(StoryIds.ShedVisited, "Nolan: Cậu vào kho rồi à? … Có thấy gì lạ không?"),
+                L(StoryIds.M01On, "Nolan: Nghe tiếng máy kìa… Êm thật đấy."),
+                L(StoryIds.M05Flash, "Nolan: Hai à? Chắc nó đếm cả tôi đấy."),
+                L(StoryIds.ShedVisited, "Nolan: Vào kho rồi à? Áo cậu dính đầy mạng nhện kìa."),
                 L(StoryIds.Day3Hurry, "Nolan: Nhanh lên! Hết giờ rồi!\nCasper: Còn tận năm ngày mà?\nNolan: …Ừ. Ừ, tất nhiên."),
                 L(StoryIds.Q01Hint, "Felix: Lấy tấm sáng bóng nhất ấy, chắc chắn là cứng nhất!"),
                 L(StoryIds.Q01Wrong, "Felix: …À, tấm đó tôi mới đánh bóng thôi."),
@@ -281,33 +290,42 @@ namespace SevenDays.EditorTools
             {
                 // GDD v3.4 §6.1–6.2: khoảng 75 giây trước khi người chơi được điều khiển.
                 S(StoryIds.Opening,
-                    G("", "(Màn hình tối đen. Tiếng ù tai.)\n\nRoẹt… roẹt…\n\n(Ai đó xé giấy, rất khẽ. Tiếng bước chân tới gần.)"),
+                    G("", "(Màn hình tối đen. Tiếng ù tai.)\n\n(Tiếng bước chân tới gần.)"),
                     G("", "(Đôi mắt mở ra, khép lại, rồi mở hẳn. Trần nhà mờ rồi rõ dần.)"),
                     G("Nolan", "Này. Này, cậu nghe thấy tôi không?"),
                     G("", "Cậu ngồi dậy."),
                     G("Nolan", "Ồ, cậu tỉnh rồi à!"),
                     G("Casper", "Xin lỗi… Đây là đâu vậy?"),
-                    G("Nolan", "Đây là…\n(Anh ta dừng lại.)\nCậu có nhớ gì không?"),
+                    G("Nolan", "Giữa đồng không mông quạnh. Bên kia mới có một ngôi làng nhỏ.\nCậu có nhớ gì không?"),
                     G("Casper", "…Không. Tôi không nhớ gì cả."),
-                    G("Nolan", "(Thở ra.) Không sao, không sao. Tôi thấy cậu ngất ở cạnh một cỗ máy."),
+                    G("Nolan", "Không sao, cứ từ từ. Tôi thấy cậu ngất ở cạnh một cỗ máy."),
                     G("Casper", "Cỗ máy?"),
                     G("Nolan", "Đúng vậy. Đi được không, Casper? Tôi dẫn cậu ra xem."),
                     G("", "(Ngoài trời, một cỗ máy lớn. Ba phần sáng đèn, ba phần tối.)")),
                 // §6.3: đọc xong nhật ký trên bàn sửa chữa.
                 S(StoryIds.AfterDiary,
-                    G("Casper", "(Mấy trang sau bị xé mất rồi.)"),
+                    G("Casper", "(Mấy trang cuối rách mất rồi. Chắc lúc rơi xuống.)"),
                     G("Casper", "(Hình như thất bại rồi. Vậy đây là… nơi mình định đến sao?)"),
-                    G("Nolan", "Bảy ngày, đúng không? Cậu mới ngất có một đêm thôi, còn đủ bảy ngày. Kịp mà!")),
+                    G("Casper", "Trong này ghi… hết bảy ngày là không về được nữa."),
+                    G("Nolan", "Cậu mới ngất có một đêm thôi, còn đủ bảy ngày. Kịp mà!")),
+                // Lắp xong lõi khi Nolan đang giữ đồng hồ: cái cớ để Casper rời căn cứ (§9.1).
+                S(StoryIds.Invite,
+                    G("Nolan", "Sắp xong rồi! Còn mỗi bước hiệu chỉnh thôi."),
+                    G("Nolan", "Cậu sang làng mời Rowan với Felix tới xem đi. Họ giúp cậu bao nhiêu, phải để họ thấy lúc nó chạy chứ!"),
+                    G("", "(Casper định xem giờ. Cổ tay trống không.)"),
+                    G("Nolan", "Cứ đi đi, máy để tôi trông cho.")),
                 S(StoryIds.ConfrontKnown,
                     G("Nolan", "…Cậu không tin mình à?"),
                     G("", "Casper không trả lời. Cậu đưa trang nhật ký ra. Nolan thôi cười."),
                     G("Nolan", "Cậu định tháo nó. Sáu năm của chúng ta, cậu định tháo nó ra như sắt vụn."),
+                    G("Nolan", "Mình chỉ muốn đi tiếp thôi. Có bán bản vẽ cũng được, miễn là còn đi. Cậu thì chỉ muốn về."),
                     G("", "Casper đeo lại đồng hồ.")),
                 S(StoryIds.ConfrontUnaware,
                     G("Nolan", "…Cậu không tin mình à?"),
                     G("", "Nolan giằng lấy đồng hồ. Ba lô của anh ta rơi xuống, một tờ giấy bay ra."),
                     G("Tờ giấy", "Một bức ký họa hai người đứng cạnh cỗ máy: “Nolan & Casper, ngày máy chạy.”"),
                     G("Casper", "Cậu… biết mình từ trước?"),
+                    G("Nolan", "Sáu năm rồi, Casper."),
                     G("", "Nolan buông tay. Casper đeo lại đồng hồ.")),
                 S(EndingRules.Code(EndingId.LeftBehind),
                     G("", "Một cột sáng bốc lên sau lưng."),

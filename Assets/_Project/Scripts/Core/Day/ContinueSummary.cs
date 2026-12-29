@@ -33,7 +33,7 @@ namespace SevenDays.Core
                 ? $"Ngày {day} · {when} · còn {left / 60:0}:{left % 60:00}"
                 : $"Ngày {day} · {when}";
             string line2 = $"{(d.AreaId == "A01" ? "Khu định cư" : "Căn cứ")} · Máy T = {units / 100f:0.00} %";
-            string line3 = goals.Label;
+            string line3 = InspectRules.IsActive(world) ? InspectRules.Label(world) : goals.Label;
             return new[] { line1, line2, line3 };
         }
     }

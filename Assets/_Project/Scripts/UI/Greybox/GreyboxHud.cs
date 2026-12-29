@@ -151,14 +151,42 @@ namespace SevenDays.UI.Greybox
         {
             if (!s.TryGet(out WorldState w) || !s.TryGet(out KnowledgeState k)) return;
             s.TryGet(out Inventory inv);
-            var g = DailyGoals.Compute(w, k, inv);
-            if (g.Label != _goalLabel) { _goalLabel = g.Label; _goalSince = Time.unscaledTime; }
-            bool fresh = Time.unscaledTime - _goalSince < NewGoalSeconds;
-            GoalPanel(fresh ? "NHIỆM VỤ MỚI" : "", g.Label);
+            _goalLines.Clear();
+            bool inspect = InspectRules.IsActive(w);
+            if (inspect)
+            {
+                _goalLines.Add(InspectRules.Label(w));
+                s.TryGet(out MachineState machine);
+                foreach (var m in InspectRules.Modules) _goalLines.Add("•  " + MachineParts.Name(m) + ": " + (w.IsSet(InspectRules.Seen(m)) ? LeftToFix(machine, m) : "chưa xem"));
+            }
+            else foreach (var g in DailyGoals.Open(w, k, inv)) _goalLines.Add(g.Label);
+
+            // Có nhiệm vụ chưa thấy thì báo mới; làm xong bớt đi hay đang kiểm tra dở thì không.
+            bool added = inspect && _goalSeen.Count == 0;
+            if (!inspect) foreach (var line in _goalLines) if (!_goalSeen.Contains(line)) added = true;
+            if (added) _goalSince = Time.unscaledTime;
+            _goalSeen.Clear(); _goalSeen.UnionWith(_goalLines);
+
+            bool talking = s.TryGet(out ToastState toast) && Time.unscaledTime < toast.Until;   // khung thoại nằm ngay bên trái: thu gọn cho khỏi chồng
+            int show = talking ? 1 : inspect ? _goalLines.Count : Mathf.Min(MaxGoals, _goalLines.Count);
+            string text = string.Join("\n", _goalLines.GetRange(0, show));
+            if (!talking && show < _goalLines.Count) text += $"\nvà {_goalLines.Count - show} nhiệm vụ khác trong nhật ký";
+            GoalPanel(Time.unscaledTime - _goalSince < NewGoalSeconds ? "NHIỆM VỤ MỚI" : "", text);
         }
 
+        static string LeftToFix(MachineState machine, string module)
+        {
+            int left = 0;
+            if (machine != null) foreach (var t in machine.Tasks) if (t.module == module && !machine.IsCompleted(t.id)) left++;
+            return left == 0 ? "đang chạy tốt" : $"cần sửa {left} việc";
+        }
+
+        const int MaxGoals = 3;
+        readonly System.Collections.Generic.List<string> _goalLines = new System.Collections.Generic.List<string>();
+        readonly System.Collections.Generic.HashSet<string> _goalSeen = new System.Collections.Generic.HashSet<string>();
+
         const float NewGoalSeconds = 8f;
-        string _goalLabel; float _goalSince;
+        float _goalSince;
         GUIStyle _goalText, _goalNew;
 
         // Nhiệm vụ ở góc phải, trên nền tối để đọc được trên nền trời sáng. Việc mới thì có dòng báo và vạch vàng.
@@ -502,12 +530,12 @@ namespace SevenDays.UI.Greybox
             var r = new Rect((SW - w) * 0.5f, SH * 0.3f, w, h);
             GUI.Box(r, GUIContent.none, _box);
             GUI.Label(new Rect(r.x + 20f, r.y + 6f, w - 40f, 30f), "Bạn muốn đến đâu? Bấm phím số để chọn.", _needText);
-            string goalArea = GameContext.Services != null && GameContext.Services.TryGet(out WorldState gw) && GameContext.Services.TryGet(out KnowledgeState gk)
-                ? DailyGoals.Compute(gw, gk).AreaId : "";
+            var goals = GameContext.Services != null && GameContext.Services.TryGet(out WorldState gw) && GameContext.Services.TryGet(out KnowledgeState gk) && !InspectRules.IsActive(gw)
+                ? DailyGoals.Open(gw, gk, GameContext.Services.TryGet(out Inventory gi) ? gi : null) : null;
             for (int i = 0; i < m.Entries.Count; i++)
             {
                 var e = m.Entries[i];
-                GUI.Label(new Rect(r.x + 20f, r.y + 40f + i * 34f, w - 40f, 30f), $"{i + 1}. {e.Name}" + (e.Open ? (e.AreaId == goalArea ? "  (nhiệm vụ đang ở đây)" : "") : $"  —  {e.Reason}"), _label);
+                GUI.Label(new Rect(r.x + 20f, r.y + 40f + i * 34f, w - 40f, 30f), $"{i + 1}. {e.Name}" + (e.Open ? (goals != null && goals.Exists(g => g.Area == e.AreaId) ? "  (có nhiệm vụ ở đây)" : "") : $"  —  {e.Reason}"), _label);
                 if (!e.Open) Icon(new Rect(r.xMax - 46f, r.y + 40f + i * 34f, 28f, 28f), "Locked");
             }
             if (!string.IsNullOrEmpty(m.Feedback) && Time.unscaledTime < m.FeedbackUntil)

@@ -69,7 +69,7 @@ namespace SevenDays.UI.Greybox
             if (pick.Document != null)
             {
                 y = Line(name, head, x, y, w) + 10f;
-                y = Line(!string.IsNullOrEmpty(pick.Document.BagNote) ? pick.Document.BagNote : pick.Document.IsBook ? "Nhật ký nhặt được ở căn cứ, nét chữ giống hệt của mình. Mấy trang cuối bị xé mất."
+                y = Line(!string.IsNullOrEmpty(pick.Document.BagNote) ? pick.Document.BagNote : pick.Document.IsBook ? "Nhật ký nhặt được ở căn cứ, nét chữ giống hệt của mình. Mấy trang cuối bị rách mất."
                     : "Một trang bị xé khỏi nhật ký, nét chữ giống hệt của mình.", _text, x, y, w);
                 return;
             }
@@ -175,7 +175,8 @@ namespace SevenDays.UI.Greybox
             s.TryGet(out Inventory inv);
             var g = DailyGoals.Compute(world, know, inv);
             float y = Line("Mục tiêu", _title, b.x, b.y, b.width) + 4f;
-            y = Line("•  " + g.Label, _text, b.x, y, b.width) + 4f;
+            if (InspectRules.IsActive(world)) y = Line("•  " + InspectRules.Label(world), _text, b.x, y, b.width) + 4f;
+            else foreach (var goal in DailyGoals.Open(world, know, inv)) y = Line("•  " + goal.Label, _text, b.x, y, b.width) + 4f;
             if (!string.IsNullOrEmpty(g.Optional)) y = Line("•  Tùy chọn: " + g.Optional, _text, b.x, y, b.width) + 4f;
             if (!string.IsNullOrEmpty(g.Curious)) y = Line("•  Tò mò: " + g.Curious, _text, b.x, y, b.width) + 4f;
             y = Line("Sách đã đọc", _title, b.x, y + 16f, b.width) + 4f;

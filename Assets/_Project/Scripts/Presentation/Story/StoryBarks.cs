@@ -51,11 +51,11 @@ namespace SevenDays.Presentation.Story
                 Show(lines[_cheers++ % lines.Length], 5f);
             }
             else if (e.TaskId == "R04") Show(_story.Line(StoryIds.M01On) + "\n" + _story.Line(StoryIds.AfterR04), 14f);
-            else if (e.TaskId == "R07" && _watch.Location == WatchLocation.NolanHas) _story.Say(StoryIds.AfterR07, 12f);
+            else if (e.TaskId == "R07" && _watch.Location == WatchLocation.NolanHas) _story.QueueInvite();
             else if (e.TaskId == "R20") StartCoroutine(FlashPassengers());
         }
 
-        // Màn hình M05 chớp 2 giây rồi Nolan vội tắt (GDD v3.4 §4.2, §8.3). Đọc lại được ở màn đồng hồ.
+        // Màn hình M05 chớp 2 giây rồi Nolan nói lảng đi (GDD v3.4 §4.2, §8.3). Đọc lại được ở màn đồng hồ.
         IEnumerator FlashPassengers()
         {
             _story.Say(StoryIds.MachineLog, 2f);

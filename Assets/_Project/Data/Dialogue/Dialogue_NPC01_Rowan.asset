@@ -23,10 +23,8 @@ MonoBehaviour:
   nodes:
   - id: intro
     parent: 
-    text: "Rowan: Tr\xF4ng c\u1EADu \u0111\u1EE1 h\u01A1n h\xF4m tr\u01B0\u1EDBc
-      nhi\u1EC1u.\nCasper: H\xF4m tr\u01B0\u1EDBc?\nRowan: \u2026\xC0. Ch\u1EAFc
-      t\xF4i nh\u1EA7m ng\u01B0\u1EDDi. T\xF4i l\xE0 Rowan, tr\xF4ng th\u01B0 vi\u1EC7n
-      n\xE0y."
+    text: "Rowan: C\u1EADu t\u1EDBi m\u1ED9t m\xECnh \xE0?\nCasper: V\xE2ng.\nRowan:
+      \u2026V\u1EADy \xE0. T\xF4i l\xE0 Rowan, tr\xF4ng th\u01B0 vi\u1EC7n n\xE0y."
     isMenu: 1
     isExit: 0
     choices:
@@ -54,7 +52,7 @@ MonoBehaviour:
       - DayTwo
       hideIfFlags:
       - TruthKnown
-    - text: "Anh bi\u1EBFt g\xEC v\u1EC1 t\xF4i v\xE0 Nolan?"
+    - text: "Anh bi\u1EBFt g\xEC v\u1EC1 t\xF4i?"
       next: t_truth
       requireFlags:
       - HasEvidence
@@ -92,7 +90,7 @@ MonoBehaviour:
       - DayTwo
       hideIfFlags:
       - TruthKnown
-    - text: "Anh bi\u1EBFt g\xEC v\u1EC1 t\xF4i v\xE0 Nolan?"
+    - text: "Anh bi\u1EBFt g\xEC v\u1EC1 t\xF4i?"
       next: t_truth
       requireFlags:
       - HasEvidence
@@ -137,7 +135,7 @@ MonoBehaviour:
   - id: t_panel
     parent: menu
     text: "Rowan: Quy\u1EC3n \u0111\xF3 Felix m\u01B0\u1EE3n r\u1ED3i \u0111\u1EC3
-      \u1EDF kho sau x\u01B0\u1EDFng. C\u1EE9 v\xE0o l\u1EA5y, kho s\u1EA1ch l\u1EAFm."
+      \u1EDF kho sau x\u01B0\u1EDFng. C\u1EE9 v\xE0o l\u1EA5y."
     isMenu: 0
     isExit: 0
     choices: []
@@ -146,8 +144,8 @@ MonoBehaviour:
   - id: t_stone
     parent: menu
     text: "Rowan: Cu\u1ED1n n\xE0y ng\u01B0\u1EDDi l\xE0ng t\xF4i vi\u1EBFt.\n(Rowan
-      \u0111\u01B0a s\xE1ch, r\u1ED3i nh\xECn Casper h\u1ED3i l\xE2u.)\nRowan: C\u1EADu\u2026
-      c\u1EADu th\u1EADt s\u1EF1 kh\xF4ng nh\u1EDB n\xF3 sao?"
+      \u0111\u01B0a s\xE1ch, nh\u01B0ng ch\u01B0a bu\xF4ng tay ngay.)\nCasper: C\xF3
+      chuy\u1EC7n g\xEC sao?\nRowan: \u2026Kh\xF4ng. C\u1EADu c\u1EA7m \u0111i."
     isMenu: 0
     isExit: 0
     choices: []
@@ -156,8 +154,10 @@ MonoBehaviour:
     - Book_BOOK03
   - id: t_friend
     parent: menu
-    text: "Rowan: C\u1EADu b\u1EA1n \u0111i c\xF9ng c\u1EADu \u0111\xE2u r\u1ED3i?\nCasper:
-      Nolan? Anh \u1EA5y m\u1EDBi g\u1EB7p t\xF4i h\xF4m qua m\xE0.\n(Rowan im l\u1EB7ng.)"
+    text: "Rowan: T\xF4i nh\xECn c\u1EADu \xE0? Xin l\u1ED7i.\n(Anh ta g\u1EA5p cu\u1ED1n
+      s\u1ED5 kh\xE1ch l\u1EA1i, h\u01A1i v\u1ED9i.)\nRowan: \u0110\u1EA7u c\u1EADu
+      c\xF2n \u0111au kh\xF4ng?\nCasper: \u2026T\xF4i \u0111\xE2u c\xF3 k\u1EC3 l\xE0
+      m\xECnh \u0111au \u0111\u1EA7u."
     isMenu: 0
     isExit: 0
     choices: []
@@ -165,12 +165,28 @@ MonoBehaviour:
     setFlags: []
   - id: t_truth
     parent: menu
-    text: "Rowan: C\u1EADu t\xECm ra r\u1ED3i. Hai c\u1EADu c\xF9ng t\u1EDBi \u0111\xE2y,
-      b\u1ED1n ng\xE0y tr\u01B0\u1EDBc l\xFAc c\u1EADu t\u1EC9nh. Nolan b\u1EA3o
-      c\u1EADu b\u1ECB th\u01B0\u01A1ng \u1EDF \u0111\u1EA7u, nh\u1EAFc chuy\u1EC7n
-      c\u0169 s\u1EBD nguy hi\u1EC3m cho c\u1EADu. T\xF4i \u0111\xE3 tin.\nT\u1EDD
-      n\xE0y c\u1EADu ta \u0111\xE1nh r\u01A1i tr\u01B0\u1EDBc c\u1EEDa kho \u0111\xEAm
-      qua."
+    text: "Rowan: B\u1ED1n ng\xE0y tr\u01B0\u1EDBc l\xFAc c\u1EADu t\u1EC9nh, c\xF3
+      hai ng\u01B0\u1EDDi t\u1EEB tr\xEAn tr\u1EDDi xu\u1ED1ng. M\u1ED9t ng\u01B0\u1EDDi
+      l\xE0 c\u1EADu.\nCasper: C\xF2n ng\u01B0\u1EDDi kia?\nRowan: \u2026S\xE1ng
+      n\xE0o c\u1EADu ch\u1EB3ng ch\xE0o c\u1EADu ta."
+    isMenu: 0
+    isExit: 0
+    choices:
+    - text: "\u2026Nolan?"
+      next: t_truth_why
+      requireFlags: []
+      hideIfFlags: []
+    unlockClues: []
+    setFlags:
+    - Page2
+    - TruthKnown
+  - id: t_truth_why
+    parent: menu
+    text: "Rowan: C\u1EADu ta b\u1EA3o c\u1EADu b\u1ECB th\u01B0\u01A1ng \u1EDF \u0111\u1EA7u,
+      nh\u1EAFc chuy\u1EC7n c\u0169 s\u1EBD nguy hi\u1EC3m cho c\u1EADu. T\xF4i \u0111\xE3
+      tin.\n(Rowan \u0111\u1EB7t m\u1ED9t t\u1EDD gi\u1EA5y l\xEAn b\xE0n.)\nRowan:
+      \u0110\xEAm qua c\u1EADu ta \u0111\xE1nh r\u01A1i t\u1EDD n\xE0y tr\u01B0\u1EDBc
+      c\u1EEDa kho. Ch\u1EEF c\u1EE7a c\u1EADu."
     isMenu: 0
     isExit: 0
     choices:
@@ -185,22 +201,20 @@ MonoBehaviour:
       hideIfFlags:
       - DayThree
     unlockClues: []
-    setFlags:
-    - Page2
-    - TruthKnown
+    setFlags: []
   - id: t_truth2
-    parent: t_truth
-    text: "Rowan: C\u1EADu kh\xF4ng c\xF2n b\u1ED1n, n\u0103m ng\xE0y \u0111\xE2u.
-      Mai l\xE0 ng\xE0y th\u1EE9 b\u1EA3y."
+    parent: t_truth_why
+    text: "Rowan: C\u1EADu \u1EDF \u0111\xE2y s\xE1u ng\xE0y r\u1ED3i, kh\xF4ng ph\u1EA3i
+      hai.\nRowan: Mai l\xE0 ng\xE0y th\u1EE9 b\u1EA3y."
     isMenu: 0
     isExit: 0
     choices: []
     unlockClues: []
     setFlags: []
   - id: t_truth3
-    parent: t_truth
-    text: "Rowan: C\u1EADu kh\xF4ng c\xF2n b\u1ED1n, n\u0103m ng\xE0y \u0111\xE2u.
-      \u0110\xEAm nay l\xE0 \u0111\xEAm th\u1EE9 b\u1EA3y."
+    parent: t_truth_why
+    text: "Rowan: C\u1EADu \u1EDF \u0111\xE2y b\u1EA3y ng\xE0y r\u1ED3i, kh\xF4ng
+      ph\u1EA3i ba.\nRowan: \u0110\xEAm nay l\xE0 \u0111\xEAm th\u1EE9 b\u1EA3y."
     isMenu: 0
     isExit: 0
     choices: []

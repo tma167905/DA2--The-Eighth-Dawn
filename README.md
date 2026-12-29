@@ -16,7 +16,7 @@ Menu **SevenDays > Build > Maps (BASE, A01)** dựng lại toàn bộ dữ liệ
 
 **Lưu ý:** menu Maps xóa và dựng lại cả hai scene, kể cả phần cảnh làm tay (`Dawn Landscape`, đồ trang trí đặt tay). Khi map đã có cảnh, dùng **SevenDays > Build > Update A01 in place (GDD 3.4, keep art)**: menu này chỉ thay điểm nhặt, cửa kho và dữ liệu, giữ nguyên mọi thứ khác.
 
-Lượt chơi dài 3 ngày, mỗi ngày 8 phút sáng và 4 phút tối. Người chơi sửa 12 việc ở M01, M02, M05; ba mô-đun còn lại đã được sửa sẵn. Game mở bằng menu chính: [1] chơi mới, [2] tiếp tục từ bản lưu, [3] xem thẻ "Tri thức x/4" (mỗi kết thúc mở một thẻ, giữ qua các lượt), [4] cài đặt, [5] thoát. Khi đang chơi, Esc mở bảng tạm dừng (lưu, cài đặt, về menu). Lượt mới mở đầu bằng cảnh tỉnh dậy và quyển nhật ký trên bàn sửa chữa; đọc xong mới hiện "Ngày đầu tiên" (trong Editor, F4 bỏ qua đoạn này).
+Lượt chơi dài 3 ngày, mỗi ngày 5 phút sáng và 2 phút tối. Người chơi sửa 12 việc ở M01, M02, M05; ba mô-đun còn lại đã được sửa sẵn. Game mở bằng menu chính: [1] chơi mới, [2] tiếp tục từ bản lưu, [3] xem thẻ "Tri thức x/4" (mỗi kết thúc mở một thẻ, giữ qua các lượt), [4] cài đặt, [5] thoát. Khi đang chơi, Esc mở bảng tạm dừng (lưu, cài đặt, về menu). Lượt mới mở đầu bằng cảnh tỉnh dậy và quyển nhật ký trên bàn sửa chữa; đọc xong mới hiện "Ngày đầu tiên" (trong Editor, F4 bỏ qua đoạn này).
 
 ## Điều khiển
 

@@ -43,7 +43,7 @@ namespace SevenDays.Presentation.Repair
 
         [SerializeField] Transform machineRoot;    // cỗ máy liền khối: bộ phận nào chắn giữa camera và chỗ sửa thì ẩn tạm
 
-        public string Prompt => Repaired ? MachineParts.Name(moduleId) : "E — Sửa " + MachineParts.Lower(moduleId);
+        public string Prompt => Repaired ? MachineParts.Name(moduleId) : (_world != null && InspectRules.NeedsLook(_world, moduleId) ? "E — Kiểm tra " : "E — Sửa ") + MachineParts.Lower(moduleId);
 
         /// <summary>
         /// Mọi việc của bộ phận đã xong thì khóa khoang. Hai ngoại lệ: chế độ thử sửa chữa, và lúc đồng hồ còn cắm trong khe
@@ -102,6 +102,7 @@ namespace SevenDays.Presentation.Repair
             _director.EnterAnchored(View);
             SetPlayerVisible(false);   // nhân vật đứng giữa camera và bàn sửa sẽ che linh kiện
             HideOccluders();
+            _world.Set(InspectRules.Seen(moduleId));
             _world.Set(new FlagId("Tut_AtBay"));        // bước 1 tutorial: đã đến khoang (cờ vô hại khi không có tutorial)
             _ui.Visible = true; _ui.Feedback = string.Empty;
             _sel = 0;
@@ -570,6 +571,8 @@ namespace SevenDays.Presentation.Repair
             if (_machine.TryGetTask(id, out var done)) { _ui.DoneTitle = done.title; _ui.DoneGain = done.weightUnits / 100f; _ui.DoneAt = Time.unscaledTime; }
             // Tutorial: xong R05 thì rời workspace để màn "Ngày đầu tiên" hiện.
             if (id == "R05" && _tut != null && _tut.Enabled && _time != null && _time.Day == 1 && _time.Phase == DayPhase.DayOpening) _exitAt = Time.unscaledTime + 1.5f;
+            // Lắp xong lõi mà Nolan đang giữ đồng hồ: rời khoang để Nolan nhờ sang khu định cư (StoryDirector.QueueInvite).
+            if (id == "R07" && _watch != null && _watch.Location == WatchLocation.NolanHas) _exitAt = Time.unscaledTime + 1.5f;
         }
 
         void Update()

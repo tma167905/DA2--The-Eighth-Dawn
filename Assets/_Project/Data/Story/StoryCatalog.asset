@@ -23,12 +23,9 @@ MonoBehaviour:
   - id: watch_missing
     text: "\u0110\u1ED3ng h\u1ED3 kh\xF4ng \u1EDF tr\xEAn tay."
   - id: after_r04
-    text: "Nolan: \u0110\xE1 l\u1EA7n tr\u01B0\u1EDBc v\u1EE1 r\u1ED3i. Ngo\xE0i
-      b\xE3i \u0111\xE1 c\xF3 lo\u1EA1i y h\u1EC7t \u0111\u1EA5y. C\u1EA7m m\xE1y
-      \u0111o c\u1EE7a m\xECnh \u0111i."
-  - id: after_r07
-    text: "Nolan: S\u1EAFp xong r\u1ED3i! C\u1EADu qua g\u1ECDi Rowan v\u1EDBi Felix
-      t\u1EDBi xem \u0111i!"
+    text: "Nolan: Gi\u1EDD ch\u1EC9 thi\u1EBFu l\xF5i m\u1EDBi th\xF4i. Ngo\xE0i
+      b\xE3i \u0111\xE1 c\xF3 lo\u1EA1i ph\xE1t s\xE1ng \u0111\u1EA5y, c\u1EA7m m\xE1y
+      \u0111o c\u1EE7a m\xECnh m\xE0 ch\u1ECDn."
   - id: bare_wrist
     text: "Casper: C\u1ED5 tay tr\xE1i c\u1EE9 th\u1EA5y tr\u1ED1ng tr\u1ED1ng."
   - id: gate_forgot
@@ -65,13 +62,12 @@ MonoBehaviour:
     text: "Nolan: Kh\xE9o tay th\u1EADt!|Nolan: \u0110\xFAng l\xE0 c\u1EADu c\xF3
       kh\xE1c."
   - id: m01_on
-    text: "Nolan: Nghe ti\u1EBFng m\xE1y k\xECa\u2026 l\xE2u l\u1EAFm r\u1ED3i. \xDD
-      t\xF4i l\xE0, ch\u1EAFc l\xE2u l\u1EAFm n\xF3 m\u1EDBi ch\u1EA1y."
+    text: "Nolan: Nghe ti\u1EBFng m\xE1y k\xECa\u2026 \xCAm th\u1EADt \u0111\u1EA5y."
   - id: m05_flash
-    text: "Nolan: M\xE0n h\xECnh h\u1ECFng \u0111\u1EA5y, \u0111\u1EC3 t\xF4i t\u1EAFt."
+    text: "Nolan: Hai \xE0? Ch\u1EAFc n\xF3 \u0111\u1EBFm c\u1EA3 t\xF4i \u0111\u1EA5y."
   - id: shed_visited
-    text: "Nolan: C\u1EADu v\xE0o kho r\u1ED3i \xE0? \u2026 C\xF3 th\u1EA5y g\xEC
-      l\u1EA1 kh\xF4ng?"
+    text: "Nolan: V\xE0o kho r\u1ED3i \xE0? \xC1o c\u1EADu d\xEDnh \u0111\u1EA7y
+      m\u1EA1ng nh\u1EC7n k\xECa."
   - id: day3_hurry
     text: "Nolan: Nhanh l\xEAn! H\u1EBFt gi\u1EDD r\u1ED3i!\nCasper: C\xF2n t\u1EADn
       n\u0103m ng\xE0y m\xE0?\nNolan: \u2026\u1EEA. \u1EEA, t\u1EA5t nhi\xEAn."
@@ -97,8 +93,7 @@ MonoBehaviour:
   - id: opening
     pages:
     - heading: 
-      body: "(M\xE0n h\xECnh t\u1ED1i \u0111en. Ti\u1EBFng \xF9 tai.)\n\nRo\u1EB9t\u2026
-        ro\u1EB9t\u2026\n\n(Ai \u0111\xF3 x\xE9 gi\u1EA5y, r\u1EA5t kh\u1EBD. Ti\u1EBFng
+      body: "(M\xE0n h\xECnh t\u1ED1i \u0111en. Ti\u1EBFng \xF9 tai.)\n\n(Ti\u1EBFng
         b\u01B0\u1EDBc ch\xE2n t\u1EDBi g\u1EA7n.)"
       dawn: 0
       image: {fileID: 0}
@@ -130,8 +125,8 @@ MonoBehaviour:
       image: {fileID: 0}
       flipDay: 0
     - heading: Nolan
-      body: "\u0110\xE2y l\xE0\u2026\n(Anh ta d\u1EEBng l\u1EA1i.)\nC\u1EADu c\xF3
-        nh\u1EDB g\xEC kh\xF4ng?"
+      body: "Gi\u1EEFa \u0111\u1ED3ng kh\xF4ng m\xF4ng qu\u1EA1nh. B\xEAn kia m\u1EDBi
+        c\xF3 m\u1ED9t ng\xF4i l\xE0ng nh\u1ECF.\nC\u1EADu c\xF3 nh\u1EDB g\xEC kh\xF4ng?"
       dawn: 0
       image: {fileID: 0}
       flipDay: 0
@@ -141,8 +136,8 @@ MonoBehaviour:
       image: {fileID: 0}
       flipDay: 0
     - heading: Nolan
-      body: "(Th\u1EDF ra.) Kh\xF4ng sao, kh\xF4ng sao. T\xF4i th\u1EA5y c\u1EADu
-        ng\u1EA5t \u1EDF c\u1EA1nh m\u1ED9t c\u1ED7 m\xE1y."
+      body: "Kh\xF4ng sao, c\u1EE9 t\u1EEB t\u1EEB. T\xF4i th\u1EA5y c\u1EADu ng\u1EA5t
+        \u1EDF c\u1EA1nh m\u1ED9t c\u1ED7 m\xE1y."
       dawn: 0
       image: {fileID: 0}
       flipDay: 0
@@ -166,7 +161,8 @@ MonoBehaviour:
   - id: after_diary
     pages:
     - heading: Casper
-      body: "(M\u1EA5y trang sau b\u1ECB x\xE9 m\u1EA5t r\u1ED3i.)"
+      body: "(M\u1EA5y trang cu\u1ED1i r\xE1ch m\u1EA5t r\u1ED3i. Ch\u1EAFc l\xFAc
+        r\u01A1i xu\u1ED1ng.)"
       dawn: 0
       image: {fileID: 0}
       flipDay: 0
@@ -176,10 +172,40 @@ MonoBehaviour:
       dawn: 0
       image: {fileID: 0}
       flipDay: 0
+    - heading: Casper
+      body: "Trong n\xE0y ghi\u2026 h\u1EBFt b\u1EA3y ng\xE0y l\xE0 kh\xF4ng v\u1EC1
+        \u0111\u01B0\u1EE3c n\u1EEFa."
+      dawn: 0
+      image: {fileID: 0}
+      flipDay: 0
     - heading: Nolan
-      body: "B\u1EA3y ng\xE0y, \u0111\xFAng kh\xF4ng? C\u1EADu m\u1EDBi ng\u1EA5t
-        c\xF3 m\u1ED9t \u0111\xEAm th\xF4i, c\xF2n \u0111\u1EE7 b\u1EA3y ng\xE0y.
-        K\u1ECBp m\xE0!"
+      body: "C\u1EADu m\u1EDBi ng\u1EA5t c\xF3 m\u1ED9t \u0111\xEAm th\xF4i, c\xF2n
+        \u0111\u1EE7 b\u1EA3y ng\xE0y. K\u1ECBp m\xE0!"
+      dawn: 0
+      image: {fileID: 0}
+      flipDay: 0
+  - id: invite
+    pages:
+    - heading: Nolan
+      body: "S\u1EAFp xong r\u1ED3i! C\xF2n m\u1ED7i b\u01B0\u1EDBc hi\u1EC7u ch\u1EC9nh
+        th\xF4i."
+      dawn: 0
+      image: {fileID: 0}
+      flipDay: 0
+    - heading: Nolan
+      body: "C\u1EADu sang l\xE0ng m\u1EDDi Rowan v\u1EDBi Felix t\u1EDBi xem \u0111i.
+        H\u1ECD gi\xFAp c\u1EADu bao nhi\xEAu, ph\u1EA3i \u0111\u1EC3 h\u1ECD th\u1EA5y
+        l\xFAc n\xF3 ch\u1EA1y ch\u1EE9!"
+      dawn: 0
+      image: {fileID: 0}
+      flipDay: 0
+    - heading: 
+      body: "(Casper \u0111\u1ECBnh xem gi\u1EDD. C\u1ED5 tay tr\u1ED1ng kh\xF4ng.)"
+      dawn: 0
+      image: {fileID: 0}
+      flipDay: 0
+    - heading: Nolan
+      body: "C\u1EE9 \u0111i \u0111i, m\xE1y \u0111\u1EC3 t\xF4i tr\xF4ng cho."
       dawn: 0
       image: {fileID: 0}
       flipDay: 0
@@ -199,6 +225,13 @@ MonoBehaviour:
     - heading: Nolan
       body: "C\u1EADu \u0111\u1ECBnh th\xE1o n\xF3. S\xE1u n\u0103m c\u1EE7a ch\xFAng
         ta, c\u1EADu \u0111\u1ECBnh th\xE1o n\xF3 ra nh\u01B0 s\u1EAFt v\u1EE5n."
+      dawn: 0
+      image: {fileID: 0}
+      flipDay: 0
+    - heading: Nolan
+      body: "M\xECnh ch\u1EC9 mu\u1ED1n \u0111i ti\u1EBFp th\xF4i. C\xF3 b\xE1n b\u1EA3n
+        v\u1EBD c\u0169ng \u0111\u01B0\u1EE3c, mi\u1EC5n l\xE0 c\xF2n \u0111i. C\u1EADu
+        th\xEC ch\u1EC9 mu\u1ED1n v\u1EC1."
       dawn: 0
       image: {fileID: 0}
       flipDay: 0
@@ -228,6 +261,11 @@ MonoBehaviour:
       flipDay: 0
     - heading: Casper
       body: "C\u1EADu\u2026 bi\u1EBFt m\xECnh t\u1EEB tr\u01B0\u1EDBc?"
+      dawn: 0
+      image: {fileID: 0}
+      flipDay: 0
+    - heading: Nolan
+      body: "S\xE1u n\u0103m r\u1ED3i, Casper."
       dawn: 0
       image: {fileID: 0}
       flipDay: 0

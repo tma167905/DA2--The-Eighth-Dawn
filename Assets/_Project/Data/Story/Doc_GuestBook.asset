@@ -16,11 +16,18 @@ MonoBehaviour:
   designNote: 
   title: "s\u1ED5 kh\xE1ch th\u01B0 vi\u1EC7n"
   readFlag: GuestBook
-  closingLine: "Casper: B\u1ED1n ng\xE0y tr\u01B0\u1EDBc\u2026 m\xECnh c\xF2n ch\u01B0a
-    t\u1EC9nh m\xE0."
+  closingLine: "Casper: Hai ng\u01B0\u1EDDi l\u1EA1? Sao Rowan kh\xF4ng k\u1EC3 g\xEC
+    nh\u1EC9."
   pages:
   - heading: "B\u1ED1n ng\xE0y tr\u01B0\u1EDBc"
     body: "Hai ng\u01B0\u1EDDi l\u1EA1 t\u1EEB tr\xEAn tr\u1EDDi xu\u1ED1ng."
     requiredFlag: 
+    torn: 0
+    figure: {fileID: 0}
   background: {fileID: 2800000, guid: a34c237d87d8857448fb2c2cc62260f6, type: 3}
   font: {fileID: 12800000, guid: d0be5b58928810543b79a798a9874970, type: 3}
+  book: {fileID: 0}
+  bookTorn: {fileID: 0}
+  bookPage: {fileID: 0}
+  bagNote: 
+  textSize: 0

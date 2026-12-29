@@ -38,6 +38,50 @@ namespace SevenDays.Core
         }
     }
 
+    /// <summary>
+    /// Mũi tên chỉ đường chỉ dẫn ba loại đích: ba bộ phận cần kiểm tra lúc đầu, lần đầu gặp mỗi nhân vật và lần đầu dịch chuyển. Tới nơi thì
+    /// ghi cờ "Guided_…" vào tiến trình, từ đó không dẫn nữa. Các đích khác (máy, bàn, sách, đồ nhặt…) chỉ có dòng chữ nhiệm vụ.
+    /// </summary>
+    public static class FirstTimeGuide
+    {
+        public const string Portal = "portal";
+        const string Npc = "npc:", Check = "check:";
+
+        public static FlagId Flag(string target) => new FlagId("Guided_" + target);
+
+        /// <summary>Đã xong việc cần làm ở đích: xem xong bộ phận, nói chuyện với nhân vật, hay dùng cổng.</summary>
+        public static bool Finished(WorldState w, string target)
+        {
+            if (target == Portal) return w.IsSet(FirstTimeHints.Flag("use_PortalInteractable"));
+            if (target.StartsWith(Check, System.StringComparison.Ordinal)) return !InspectRules.NeedsLook(w, target.Substring(Check.Length));
+            return target.StartsWith(Npc, System.StringComparison.Ordinal) && w.IsSet(new FlagId("Met_" + target.Substring(Npc.Length)));
+        }
+
+        /// <summary>Có dẫn tới đích này không.</summary>
+        public static bool Leads(WorldState w, string target)
+            => (target == Portal || target.StartsWith(Check, System.StringComparison.Ordinal) || target.StartsWith(Npc, System.StringComparison.Ordinal))
+                && !w.IsSet(Flag(target)) && !Finished(w, target);
+
+        /// <summary>Đích cần dẫn tới lúc này khi đứng ở khu <paramref name="here"/>; rỗng nếu không cần dẫn.</summary>
+        public static string Next(WorldState w, List<DailyGoals.Goal> open, string here)
+        {
+            if (InspectRules.IsActive(w))
+            {
+                if (here == DailyGoals.Base)
+                    foreach (var m in InspectRules.Modules) if (Leads(w, Check + m)) return Check + m;
+                return string.Empty;
+            }
+            foreach (var g in open)
+            {
+                bool elsewhere = g.Area != here;
+                if (elsewhere && !w.IsSet(new FlagId("R05Completed"))) continue;   // nhiệm vụ 1 ở ngay căn cứ: chưa giục đi xa
+                string target = elsewhere ? Portal : g.Target;
+                if (Leads(w, target)) return target;
+            }
+            return string.Empty;
+        }
+    }
+
     /// <summary>Chữ cho người chơi: lời nhắc phím E và tên thay cho mã nội bộ (R05, CRA02, BOOK01…).</summary>
     public static class PlayerText
     {

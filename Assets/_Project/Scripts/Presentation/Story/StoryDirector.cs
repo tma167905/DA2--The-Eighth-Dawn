@@ -12,7 +12,7 @@ namespace SevenDays.Presentation.Story
     /// </summary>
     public sealed class StoryDirector : MonoBehaviour
     {
-        enum Mode { None, Confront, Launch, Ending, Card, Intro, AfterDiary, Missed }
+        enum Mode { None, Confront, Launch, Ending, Card, Intro, AfterDiary, Invite, Missed }
 
         const string KnowledgeKey = KnowledgeProgress.PrefsKey;
 
@@ -22,7 +22,7 @@ namespace SevenDays.Presentation.Story
         readonly StoryPlayer _player = new StoryPlayer();
         Mode _mode;
         EndingId _ending;
-        bool _confrontQueued, _afterDiaryQueued, _introPending;
+        bool _confrontQueued, _afterDiaryQueued, _introPending, _inviteQueued;
         int _openedFrame;
 
         void Start()
@@ -111,6 +111,19 @@ namespace SevenDays.Presentation.Story
             _mode = Mode.AfterDiary;
         }
 
+        // ---------- sau khi lắp lõi: Nolan nhờ rời căn cứ ----------
+
+        /// <summary>Phát đoạn Nolan nhờ sang khu định cư ngay khi người chơi trở lại trạng thái đi lại.</summary>
+        public void QueueInvite() => _inviteQueued = true;
+
+        void BeginInvite()
+        {
+            _inviteQueued = false;
+            if (_watch.Location != WatchLocation.NolanHas || !Play(StoryIds.Invite)) return;
+            if (!_state.Push(GameState.Dialogue)) { _ui.Clear(); return; }
+            _mode = Mode.Invite;
+        }
+
         /// <summary>Xong đoạn sau nhật ký thì màn "Ngày đầu tiên / Còn 7 ngày" hiện và đồng hồ bắt đầu chạy.</summary>
         void FinishAfterDiary()
         {
@@ -176,7 +189,7 @@ namespace SevenDays.Presentation.Story
 
         void PlayEnding(EndingId id)
         {
-            _confrontQueued = false;
+            _confrontQueued = false; _inviteQueued = false;
             _state.SetBase(GameState.Ended);
             _mode = Mode.Ending;
             if (!Play(EndingRules.Code(id))) ShowCard();
@@ -222,6 +235,7 @@ namespace SevenDays.Presentation.Story
             if (_introPending && idle && GameContext.Services.TryGet(out IAreaService areas) && !areas.IsTransitioning && !areas.Current.IsEmpty) BeginIntro();
             else if (_afterDiaryQueued && idle) BeginAfterDiary();
             else if (_confrontQueued && idle) BeginConfrontation();
+            else if (_inviteQueued && idle) BeginInvite();
             var kb = Keyboard.current;
             if (_mode == Mode.None || kb == null || Time.frameCount == _openedFrame) return;   // phím E vừa mở màn không được lật luôn trang đầu
 
@@ -232,6 +246,7 @@ namespace SevenDays.Presentation.Story
                 case Mode.Ending:
                 case Mode.Intro:
                 case Mode.AfterDiary:
+                case Mode.Invite:
                 case Mode.Missed:
                     if (enter || kb.eKey.wasPressedThisFrame || kb.spaceKey.wasPressedThisFrame ||
                         Mouse.current?.leftButton.wasPressedThisFrame == true) NextPage();
@@ -271,6 +286,7 @@ namespace SevenDays.Presentation.Story
                 case Mode.Missed: ShowCard(); break;
                 case Mode.Intro: FinishIntro(); break;
                 case Mode.AfterDiary: FinishAfterDiary(); break;
+                case Mode.Invite: CloseOverlay(); break;
                 default: FinishConfrontation(); break;
             }
         }
@@ -278,7 +294,7 @@ namespace SevenDays.Presentation.Story
         void CloseOverlay()
         {
             _ui.Clear();
-            if (_mode == Mode.Confront || _mode == Mode.Launch || _mode == Mode.Intro || _mode == Mode.AfterDiary) _state.Remove(GameState.Dialogue);
+            if (_mode == Mode.Confront || _mode == Mode.Launch || _mode == Mode.Intro || _mode == Mode.AfterDiary || _mode == Mode.Invite) _state.Remove(GameState.Dialogue);
             _mode = Mode.None;
         }
     }

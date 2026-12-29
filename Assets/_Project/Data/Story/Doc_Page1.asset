@@ -16,14 +16,21 @@ MonoBehaviour:
   designNote: 
   title: "t\u1EDD gi\u1EA5y b\u1ECB x\xE9"
   readFlag: Page1
-  closingLine: "Casper: \u0110\xE2y l\xE0 ch\u1EEF c\u1EE7a m\xECnh m\xE0."
+  closingLine: "Casper: Ch\u1EEF c\u1EE7a m\xECnh. Nh\u01B0ng\u2026 \u201Cc\u1EADu
+    \u1EA5y\u201D l\xE0 ai?"
   pages:
   - heading: 28/6
-    body: "C\xE3i nhau v\u1EDBi Nolan c\u1EA3 t\u1ED1i. C\u1EADu \u1EA5y mu\u1ED1n
-      b\xE1n b\u1EA3n v\u1EBD, mu\u1ED1n \u0111i m\xE3i. M\xECnh n\xF3i chuy\u1EBFn
-      n\xE0y l\xE0 chuy\u1EBFn cu\u1ED1i, v\u1EC1 nh\xE0 m\xECnh s\u1EBD th\xE1o
-      m\xE1y. C\u1EADu \u1EA5y im r\u1EA5t l\xE2u, r\u1ED3i c\u01B0\u1EDDi: \u2018\u1EEA,
-      nghe c\u1EADu.\u2019"
+    body: "C\xE3i nhau v\u1EDBi c\u1EADu \u1EA5y c\u1EA3 t\u1ED1i. M\xECnh n\xF3i
+      chuy\u1EBFn n\xE0y l\xE0 chuy\u1EBFn cu\u1ED1i, v\u1EC1 nh\xE0 m\xECnh s\u1EBD
+      th\xE1o m\xE1y. C\u1EADu \u1EA5y im r\u1EA5t l\xE2u, r\u1ED3i c\u01B0\u1EDDi:
+      \u2018\u1EEA, nghe c\u1EADu.\u2019"
     requiredFlag: 
+    torn: 0
+    figure: {fileID: 0}
   background: {fileID: 2800000, guid: a34c237d87d8857448fb2c2cc62260f6, type: 3}
   font: {fileID: 12800000, guid: d0be5b58928810543b79a798a9874970, type: 3}
+  book: {fileID: 0}
+  bookTorn: {fileID: 0}
+  bookPage: {fileID: 0}
+  bagNote: 
+  textSize: 0

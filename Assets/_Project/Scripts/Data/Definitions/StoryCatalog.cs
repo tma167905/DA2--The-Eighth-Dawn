@@ -29,12 +29,12 @@ namespace SevenDays.Data
         public const string ConfrontKnown = "confront_known", ConfrontUnaware = "confront_unaware";
 
         public const string OilSpill = "oil_spill", OilWet = "oil_wet", OilMark = "oil_mark", WatchMissing = "watch_missing";
-        public const string AfterR04 = "after_r04", AfterR07 = "after_r07", BareWrist = "bare_wrist", GateForgot = "gate_forgot";
+        public const string AfterR04 = "after_r04", BareWrist = "bare_wrist", GateForgot = "gate_forgot";
         public const string SlotEmpty = "slot_empty", SlotNumbers = "slot_numbers", SlotBait = "slot_bait", SlotCooling = "slot_cooling";
         public const string TruthWait = "truth_wait", MachineLog = "machine_log", LaunchAsk = "launch_ask", CardFooter = "card_footer";
 
         // Mở đầu (§6): chuỗi trước khi được điều khiển, và chuỗi ngắn sau khi đọc xong nhật ký.
-        public const string Opening = "opening", AfterDiary = "after_diary", NolanIntro = "nolan_intro";
+        public const string Opening = "opening", AfterDiary = "after_diary", Invite = "invite", NolanIntro = "nolan_intro";
         // Câu ngắn của Nolan (§4.1, §8.3).
         public const string R19Note = "r19_note", ActOneCheer = "act1_cheer", M01On = "m01_on";
         public const string M05Flash = "m05_flash", ShedVisited = "shed_visited", Day3Hurry = "day3_hurry";

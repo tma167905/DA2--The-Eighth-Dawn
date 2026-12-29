@@ -23,10 +23,10 @@ namespace SevenDays.Tests.EditMode
         {
             var (r, w, _) = Make();
             Assert.IsTrue(r.Begin(Rowan()));
-            StringAssert.Contains("đỡ hơn hôm trước", r.Text);
+            StringAssert.Contains("tới một mình", r.Text);
             r.End();
             Assert.IsTrue(r.Begin(Rowan()));
-            StringAssert.DoesNotContain("đỡ hơn hôm trước", r.Text);
+            StringAssert.DoesNotContain("tới một mình", r.Text);
         }
 
         [Test]
@@ -46,7 +46,7 @@ namespace SevenDays.Tests.EditMode
         [Test]
         public void Truth_AskedOnlyWithEvidence_AndGivesPage2()
         {
-            const string ask = "Anh biết gì về tôi và Nolan?";
+            const string ask = "Anh biết gì về tôi?";
             var (r, w, _) = Make();
             r.Begin(Rowan());
             Assert.AreEqual(-1, Idx(r, ask));
@@ -55,6 +55,10 @@ namespace SevenDays.Tests.EditMode
             r.Begin(Rowan());
             r.Choose(Idx(r, ask));
             Assert.IsTrue(w.IsSet(StoryFlags.TruthKnown)); Assert.IsTrue(w.IsSet(StoryFlags.Page2));
+            StringAssert.DoesNotContain("Nolan", r.Text, "Rowan chưa nói tên, để người chơi tự nhận ra");
+            r.Choose(Idx(r, "…Nolan?"));
+            r.Choose(Idx(r, "Còn bao lâu nữa?"));
+            StringAssert.Contains("Mai là ngày thứ bảy", r.Text);
         }
 
         [Test]

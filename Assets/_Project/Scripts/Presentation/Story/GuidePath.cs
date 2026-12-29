@@ -11,6 +11,7 @@ namespace SevenDays.Presentation.Story
     /// <summary>
     /// Dải mũi tên vàng chạy trên mặt đất từ người chơi tới đích của nhiệm vụ hiện tại, kèm một mũi tên lớn chỉ xuống ngay trên đích.
     /// Đích ở khu khác thì dẫn tới cổng dịch chuyển. Đường đi do <see cref="GroundRoute"/> tìm nên vòng qua nhà và cây.
+    /// Chỉ dẫn tới ba bộ phận cần kiểm tra lúc đầu, lần đầu gặp mỗi nhân vật và lần đầu dịch chuyển (<see cref="FirstTimeGuide"/>).
     /// Riêng quyển nhật ký ở đoạn mở đầu: đi lần lượt qua các điểm con "GuidePoint…" của nhật ký (chân bậc thang, lối giữa sàn máy) để không chỉ xuyên lan can.
     /// </summary>
     public sealed class GuidePath : MonoBehaviour
@@ -61,7 +62,7 @@ namespace SevenDays.Presentation.Story
         {
             if (_arrows == null) return;
             _marker.enabled = false;
-            if (_state.Current != GameState.Playing) { Hide(0); return; }
+            if (_state.Current != GameState.Playing) { NoteUse(); Hide(0); return; }
             if (!Needed(_time, _world)) { FollowGoal(); return; }
             if (!Find()) { Hide(0); return; }
 
@@ -103,12 +104,12 @@ namespace SevenDays.Presentation.Story
 
         // ---------- đích của nhiệm vụ hiện tại ----------
 
-        const float GoalReach = 1.3f, Strayed = 1.6f, RetryAfter = 1.5f;
+        const float GoalReach = 1.3f, Strayed = 1.6f, RetryAfter = 1.5f, Nearby = 3.5f;
         const int SearchPerFrame = 160;
 
         readonly GroundRoute _finder = new GroundRoute();
         readonly System.Collections.Generic.List<Vector3> _path = new System.Collections.Generic.List<Vector3>();
-        Transform _goal; string _goalKey = ""; Vector3 _pathEnd; float _nextResolve, _nextRoute;
+        Transform _goal; string _goalKey = "", _goalTarget = ""; Vector3 _pathEnd; float _nextResolve, _nextRoute;
 
         void FollowGoal()
         {
@@ -116,8 +117,17 @@ namespace SevenDays.Presentation.Story
                 || !Resolve()) { Hide(0); return; }
 
             Vector3 me = Flat(_player.position), end = Flat(_goal.position);
+            float away = (end - me).magnitude;
+            bool routed = _path.Count >= 2 && (_pathEnd - end).sqrMagnitude <= 1f;
+            if (away < GoalReach + 0.4f || routed && away < Nearby && (_path[_path.Count - 1] - me).magnitude < 0.6f) MarkArrived();
+            if (_arrived)
+            {
+                // Đã tới nơi: chỉ còn mũi tên trên đích, đi khỏi đó thì tắt hẳn.
+                Hide(0);
+                if (away < Nearby) DrawMarker(); else { _goal = null; _arrived = false; }
+                return;
+            }
             DrawMarker();
-            if ((end - me).magnitude < GoalReach + 0.4f) { Hide(0); return; }   // đã tới nơi: chỉ còn mũi tên trên đích
 
             bool moved = (_pathEnd - end).sqrMagnitude > 1f;
             int next = 1; float best = float.MaxValue;
@@ -140,6 +150,22 @@ namespace SevenDays.Presentation.Story
             _route.Clear(); _route.Add(me);
             for (int i = next; i < _path.Count; i++) _route.Add(_path[i]);
             DrawRoute(0.2f);
+        }
+
+        bool _arrived;   // đã tới đích đang dẫn, chưa rời khỏi đó
+
+        void MarkArrived()
+        {
+            if (_arrived) return;
+            _arrived = true;
+            _world.Set(FirstTimeGuide.Flag(_goalTarget));
+        }
+
+        /// <summary>Đang dùng đích (nói chuyện, sửa máy, mở cổng…) từ hơi xa cũng tính là đã tới.</summary>
+        void NoteUse()
+        {
+            if (_arrived || _goal == null || _player == null || _state.Current == GameState.Paused || _state.Current == GameState.Loading) return;
+            if ((Flat(_goal.position) - Flat(_player.position)).magnitude < Nearby) MarkArrived();
         }
 
         void DrawMarker()
@@ -170,11 +196,14 @@ namespace SevenDays.Presentation.Story
             if (Time.unscaledTime < _nextResolve) return false;
             _nextResolve = Time.unscaledTime + 0.5f;
 
-            var g = DailyGoals.Compute(_world, _know, _inv);
-            string here = _areas.Current.Value, key = here == g.AreaId ? g.Target : "portal";
+            string here = _areas.Current.Value;
+            // Còn đứng ở đích vừa tới mà chưa làm gì: chưa dẫn sang đích khác.
+            if (_arrived && _goal != null && _goalKey == _goalTarget + here && !FirstTimeGuide.Finished(_world, _goalTarget)) return true;
+            string key = FirstTimeGuide.Next(_world, DailyGoals.Open(_world, _know, _inv), here);
             if (key + here == _goalKey && _goal != null && !key.StartsWith("pickup:")) return true;
-            if (key + here != _goalKey) { _path.Clear(); _goal = null; _nextRoute = 0f; }
-            _goalKey = key + here;
+            if (key + here != _goalKey) { _path.Clear(); _goal = null; _nextRoute = 0f; _arrived = false; }
+            _goalKey = key + here; _goalTarget = key;
+            if (key.Length == 0) return false;
             _goal = Locate(key);
             return _goal != null;
         }
@@ -186,6 +215,7 @@ namespace SevenDays.Presentation.Story
             switch (kind)
             {
                 case "portal": return First<PortalInteractable>(_ => true);
+                case "check":
                 case "bay": return First<RepairBay>(b => b.ModuleId == id);
                 case "npc": return First<NpcPlacement>(n => n.NpcId == id);
                 case "book": return First<BookInteractable>(b => b.BookCode == id);

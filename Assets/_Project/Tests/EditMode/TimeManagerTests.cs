@@ -22,14 +22,14 @@ namespace SevenDays.Tests.EditMode
         }
 
         [Test]
-        public void Standard_DayIs480_NightIs240_Seconds()
+        public void Standard_DayIs300_NightIs120_Seconds()
         {
             var t = Started();
             Assert.AreEqual(DayPhase.Day, t.Phase);
-            Assert.AreEqual(480f, t.PhaseRemaining, 0.01f);
-            t.Tick(480f, true);
+            Assert.AreEqual(300f, t.PhaseRemaining, 0.01f);
+            t.Tick(300f, true);
             Assert.AreEqual(DayPhase.Night, t.Phase);
-            Assert.AreEqual(240f, t.PhaseRemaining, 0.01f);
+            Assert.AreEqual(120f, t.PhaseRemaining, 0.01f);
         }
 
         [Test]
@@ -37,7 +37,7 @@ namespace SevenDays.Tests.EditMode
         {
             var t = Started();
             t.Tick(50f, false);
-            Assert.AreEqual(480f, t.PhaseRemaining, 0.01f);
+            Assert.AreEqual(300f, t.PhaseRemaining, 0.01f);
             Assert.AreEqual(0f, t.ActiveSeconds);
         }
 
@@ -45,39 +45,39 @@ namespace SevenDays.Tests.EditMode
         public void LargeDt_CarriesAcrossPhases()
         {
             var t = Started();
-            t.Tick(480f + 100f, true);
+            t.Tick(300f + 100f, true);
             Assert.AreEqual(DayPhase.Night, t.Phase);
-            Assert.AreEqual(140f, t.PhaseRemaining, 0.01f);
-            Assert.AreEqual(580f, t.ActiveSeconds, 0.01f);
+            Assert.AreEqual(20f, t.PhaseRemaining, 0.01f);
+            Assert.AreEqual(400f, t.ActiveSeconds, 0.01f);
         }
 
         [Test]
         public void NightEnd_BeforeLastDay_GoesToDayEnd_ThenNextOpening()
         {
             var t = Started();
-            t.Tick(720f, true);
+            t.Tick(420f, true);
             Assert.AreEqual(DayPhase.DayEnd, t.Phase);
             Assert.AreEqual(1, t.Day);
             t.Tick(100f, true); // đồng hồ dừng ở kết ngày
-            Assert.AreEqual(720f, t.ActiveSeconds, 0.01f);
+            Assert.AreEqual(420f, t.ActiveSeconds, 0.01f);
             Assert.IsTrue(t.AcknowledgeDayEnd());
             Assert.AreEqual(2, t.Day);
             Assert.AreEqual(DayPhase.DayOpening, t.Phase);
         }
 
         [Test]
-        public void FullRun_ThreeDays_ExpiresAfter36ActiveMinutes()
+        public void FullRun_ThreeDays_ExpiresAfter21ActiveMinutes()
         {
             var t = Started();
             int guard = 0;
             while (!t.IsEnded && guard++ < 100)
             {
-                t.Tick(720f, true);
+                t.Tick(420f, true);
                 if (t.Phase == DayPhase.DayEnd) { t.AcknowledgeDayEnd(); t.ConfirmDayOpening(); }
             }
             Assert.AreEqual(DayPhase.Expired, t.Phase);
             Assert.AreEqual(3, t.Day);
-            Assert.AreEqual(36f * 60f, t.ActiveSeconds, 0.5f);
+            Assert.AreEqual(21f * 60f, t.ActiveSeconds, 0.5f);
         }
 
         [Test]
@@ -86,9 +86,9 @@ namespace SevenDays.Tests.EditMode
             var t = Started();
             int dusk = 0, dawn = 0;
             t.Warning += (p, s) => { if (p == DayPhase.Night) dusk++; else dawn++; };
-            for (int i = 0; i < 480; i++) t.Tick(1f, true);
+            for (int i = 0; i < 300; i++) t.Tick(1f, true);
             Assert.AreEqual(1, dusk);
-            for (int i = 0; i < 240; i++) t.Tick(1f, true);
+            for (int i = 0; i < 120; i++) t.Tick(1f, true);
             Assert.AreEqual(1, dawn);
             Assert.AreEqual(1, dusk);
         }
@@ -101,10 +101,10 @@ namespace SevenDays.Tests.EditMode
             float adv = 0; bool restFlag = false;
             t.Advanced += (s, r) => { adv += s; restFlag = r; };
             Assert.AreEqual(RestOutcome.ToNight, t.Rest());
-            Assert.AreEqual(380f, adv, 0.01f);
+            Assert.AreEqual(200f, adv, 0.01f);
             Assert.IsTrue(restFlag);
             Assert.AreEqual(DayPhase.Night, t.Phase);
-            Assert.AreEqual(380f, t.SkippedSeconds, 0.01f);
+            Assert.AreEqual(200f, t.SkippedSeconds, 0.01f);
             Assert.AreEqual(100f, t.ActiveSeconds, 0.01f); // phần nghỉ không tính vào giờ hoạt động
         }
 
@@ -112,7 +112,7 @@ namespace SevenDays.Tests.EditMode
         public void Rest_Night_GoesToDayEnd()
         {
             var t = Started();
-            t.Tick(480f + 30f, true);
+            t.Tick(300f + 30f, true);
             Assert.AreEqual(RestOutcome.ToNextMorning, t.Rest());
             Assert.AreEqual(DayPhase.DayEnd, t.Phase);
         }
@@ -121,8 +121,8 @@ namespace SevenDays.Tests.EditMode
         public void Rest_LastNight_NeedsConfirmation_ThenExpires()
         {
             var t = Started();
-            for (int d = 1; d < TimeManager.TotalDays; d++) { t.Tick(720f, true); t.AcknowledgeDayEnd(); t.ConfirmDayOpening(); }
-            t.Tick(480f + 10f, true);
+            for (int d = 1; d < TimeManager.TotalDays; d++) { t.Tick(420f, true); t.AcknowledgeDayEnd(); t.ConfirmDayOpening(); }
+            t.Tick(300f + 10f, true);
             Assert.AreEqual(RestOutcome.NeedsFinalConfirmation, t.Rest());
             Assert.AreEqual(DayPhase.Night, t.Phase);   // chưa đổi gì khi chưa xác nhận
             Assert.IsTrue(t.ConfirmFinalRest());
@@ -158,8 +158,8 @@ namespace SevenDays.Tests.EditMode
             Assert.AreEqual(300f, p.DaySeconds);
             Assert.AreEqual(600f, p.NightSeconds);
             Assert.IsFalse(DayNightPace.Standard.IsBelowRecommended);
-            Assert.IsTrue(DayNightPace.Custom(5, 3).IsBelowRecommended);
-            Assert.AreEqual(36f * 60f, DayNightPace.Standard.TotalSeconds, 0.01f);
+            Assert.IsTrue(new DayNightPace(4 * 60f, 2 * 60f).IsBelowRecommended);
+            Assert.AreEqual(21f * 60f, DayNightPace.Standard.TotalSeconds, 0.01f);
         }
 
         [Test]

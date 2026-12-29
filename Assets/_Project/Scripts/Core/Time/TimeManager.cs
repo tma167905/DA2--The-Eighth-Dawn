@@ -5,8 +5,8 @@ namespace SevenDays.Core
     public enum DayPhase
     {
         DayOpening = 0,  // màn mở ngày: đồng hồ CHƯA chạy (GDD §2.4)
-        Day,             // ban ngày (mặc định 8 phút hoạt động)
-        Night,           // ban đêm (mặc định 4 phút hoạt động)
+        Day,             // ban ngày (mặc định 5 phút hoạt động)
+        Night,           // ban đêm (mặc định 2 phút hoạt động)
         DayEnd,          // kết ngày: đồng hồ dừng, chờ xác nhận sang ngày mới
         Expired,         // hết đêm ngày cuối / từ bỏ → kết thúc BE (StoryDirector xử lý)
     }
