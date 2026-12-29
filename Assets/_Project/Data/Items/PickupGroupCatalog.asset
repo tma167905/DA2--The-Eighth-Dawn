@@ -56,7 +56,7 @@ MonoBehaviour:
     variant: 
     requireFlag: 
     lockedReason: 
-    strength: 63
+    strength: 97
     wakeSeconds: 0
   - group: A01_COM04_1
     item: COM04

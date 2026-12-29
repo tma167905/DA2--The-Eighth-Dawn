@@ -41,7 +41,7 @@ namespace SevenDays.EditorTools
 
                 N("t_books", "menu", "Rowan: Sổ tay cơ khí ở giá B2. Tiện thì ký tên vào sổ khách nhé.", clues: new[] { "CL02" }, flags: new[] { "Q04_Accepted" }),
                 N("t_metal", "menu", "Rowan: Bãi phế liệu cạnh xưởng Felix còn nhiều kết cấu cũ.", new[] { C("Nhận biết thế nào?", "t_metal2") }),
-                N("t_metal2", "t_metal", "Rowan: Đừng tin màu sáng. Xem nó chịu được bao nhiêu lực đã.", clues: new[] { "CL01" }),
+                N("t_metal2", "t_metal", "Rowan: Đừng tin màu sáng. Đo độ cứng đã, rồi so với sổ tay cơ khí.", clues: new[] { "CL01" }),
                 N("t_panel", "menu", "Rowan: Quyển đó Felix mượn rồi để ở kho sau xưởng. Cứ vào lấy."),
                 N("t_stone", "menu", "Rowan: Cuốn này người làng tôi viết.\n(Rowan đưa sách, nhưng chưa buông tay ngay.)\nCasper: Có chuyện gì sao?\nRowan: …Không. Cậu cầm đi.", flags: new[] { "Book_BOOK03" }),
                 N("t_friend", "menu", "Rowan: Tôi nhìn cậu à? Xin lỗi.\n(Anh ta gấp cuốn sổ khách lại, hơi vội.)\nRowan: Đầu cậu còn đau không?\nCasper: …Tôi đâu có kể là mình đau đầu."),
@@ -74,7 +74,8 @@ namespace SevenDays.EditorTools
             var topics = new[]
             {
                 C("Tôi cần hai công tắc cho bảng điều khiển.", "t_switch", hide: new[] { VillageFlags.Q02Done.Value }),
-                C("Anh có tấm hợp kim nào không?", "t_alloy", hide: new[] { VillageFlags.Q01Done.Value }),
+                C("Anh có tấm hợp kim nào không?", "t_alloy", hide: new[] { VillageFlags.Q01Done.Value, AlloyTrial.ShinyRuined.Value }),
+                C("Tấm sáng bóng nứt đôi rồi.", "t_cracked", require: new[] { AlloyTrial.ShinyRuined.Value }, hide: new[] { VillageFlags.Q01Done.Value }),
                 C("Tôi cần dầu bôi trơn.", "t_oil", hide: new[] { GiftFlags.Oil.Value, GiftFlags.HasTwoFruits.Value }),
                 C("Đổi hai quả phát sáng lấy lọ dầu nhé.", "t_trade", require: new[] { GiftFlags.HasTwoFruits.Value }, hide: new[] { GiftFlags.Oil.Value }),
                 C("Sàn kho của anh có chắc không?", "t_shed"),
@@ -87,6 +88,7 @@ namespace SevenDays.EditorTools
                 N("t_switch", "menu", "Felix: Có đấy. Nhưng hộp điều khiển trên bàn kia hỏng mấy hôm rồi. Sửa giúp tôi đi, rồi công tắc với hợp chất liên kết là của cậu."),
                 // Q01 (§3.3, §8.2): Felix gợi ý nhầm tấm sáng bóng; số đo mới đúng.
                 N("t_alloy", "menu", "Felix: Trên bàn mẫu có ba tấm. Lấy tấm sáng bóng nhất ấy, chắc chắn là cứng nhất! Cần thêm thì ra bãi phế liệu cạnh xưởng mà tìm."),
+                N("t_cracked", "menu", "Felix: …Ơ, cứng mà giòn thế này à? Hình như sổ tay ở thư viện có ghi đấy.\nFelix: Ra bàn mẫu đổi tấm khác đi."),
                 N("t_oil", "menu", "Felix: Hai quả phát sáng đổi một lọ dầu. Ngoài ngoại ô có đấy, tối chúng mới nở."),
                 N("t_trade", "menu", "Felix: Đúng hai quả. Dầu của cậu đây.", flags: new[] { GiftFlags.Oil.Value }),
                 N("t_shed", "menu", "Felix: Chắc chứ, tôi mới thay tháng trước. Ai sợ thì cứ đứng ngoài, tôi không ép!"),

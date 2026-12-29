@@ -183,7 +183,7 @@ namespace SevenDays.Tests.PlayMode
             Assert.IsTrue(done(), what + $" (đang hiện: {Screen.Heading} / {Screen.Body})");
         }
 
-        bool OnCard => Screen.Visible && Screen.Dawn && Screen.Heading.Contains("Tri thức");
+        bool OnCard => Screen.Visible && Screen.Space && Screen.Heading.Contains("Tri thức");
 
         /// <summary>Đi hết kết thúc, kiểm thẻ tri thức mở đúng một thẻ và còn lưu trong PlayerPrefs.</summary>
         IEnumerator ExpectEnding(EndingId id, string cardTitle, Action eachPage = null)

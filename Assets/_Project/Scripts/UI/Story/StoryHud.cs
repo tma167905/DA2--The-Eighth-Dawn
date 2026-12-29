@@ -4,15 +4,16 @@ using UnityEngine;
 namespace SevenDays.UI.Story
 {
     /// <summary>
-    /// Vẽ nhật ký, đối chất, bảng khởi động và bốn kết thúc (IMGUI như GreyboxHud, chỉ đọc trạng thái). Nền bình minh là dải màu tự tạo,
-    /// nên chạy được cả khi chưa gán ảnh cho trang nào.
+    /// Vẽ nhật ký, đối chất, bảng khởi động và bốn kết thúc (IMGUI như GreyboxHud, chỉ đọc trạng thái).
+    /// Kết thúc nằm trên nền trời sao tự tạo (<see cref="SpaceBackdrop"/>), không dùng ảnh.
     /// </summary>
     public sealed class StoryHud : MonoBehaviour
     {
         static readonly Color Paper = new Color(0.95f, 0.90f, 0.78f), Ink = new Color(0.22f, 0.15f, 0.11f), Cream = new Color(1f, 0.96f, 0.86f);
 
         GUIStyle _heading, _body, _bodyCenter, _footer, _hint, _paperTitle, _paperBody, _paperHint;
-        Texture2D _paper, _shade, _dawn, _sun;
+        Texture2D _paper, _shade;
+        readonly SpaceBackdrop _space = new SpaceBackdrop();
         readonly SevenDays.UI.Menu.MenuHud _menus = new SevenDays.UI.Menu.MenuHud();
 
         // Freeze only the 3D backdrop while the dialogue is paused. Keep input and UI live.
@@ -343,13 +344,7 @@ namespace SevenDays.UI.Story
         void DrawFullscreen(StoryScreenState p)
         {
             var full = new Rect(0f, 0f, Screen.width, Screen.height);
-            if (p.Image != null) { GUI.DrawTexture(full, p.Image, ScaleMode.ScaleAndCrop); GUI.DrawTexture(new Rect(0f, Screen.height * 0.25f, Screen.width, Screen.height * 0.5f), _shade); }
-            else if (p.Dawn)
-            {
-                GUI.DrawTexture(full, _dawn);
-                float size = Screen.height * 0.9f;
-                GUI.DrawTexture(new Rect((Screen.width - size) * 0.5f, Screen.height * 0.86f - size * 0.5f, size, size), _sun);
-            }
+            if (p.Space) _space.Draw();
             else { var old = GUI.color; GUI.color = Color.black; GUI.DrawTexture(full, Texture2D.whiteTexture); GUI.color = old; }
 
             // Chữ vẽ trên màn ảo cao 720 rồi phóng theo màn thật, nên to như nhau ở mọi độ phân giải.
@@ -419,8 +414,6 @@ namespace SevenDays.UI.Story
 
             _flipNumber = Style(150, Cream, TextAnchor.MiddleCenter); _flipNumber.fontStyle = FontStyle.Bold;
             _paper = Solid(Paper); _shade = Solid(new Color(0.07f, 0.06f, 0.10f, 0.86f));
-            _dawn = Gradient(new Color(0.96f, 0.62f, 0.36f), new Color(0.62f, 0.36f, 0.42f), new Color(0.13f, 0.14f, 0.28f));
-            _sun = Glow(new Color(1f, 0.86f, 0.58f));
         }
 
         static GUIStyle Style(int size, Color color, TextAnchor anchor)
@@ -432,39 +425,10 @@ namespace SevenDays.UI.Story
             return t;
         }
 
-        /// <summary>Dải màu dọc ba mốc, từ chân trời (dưới) lên đỉnh trời.</summary>
-        static Texture2D Gradient(Color bottom, Color middle, Color top)
-        {
-            const int n = 128;
-            var t = new Texture2D(1, n) { wrapMode = TextureWrapMode.Clamp };
-            for (int i = 0; i < n; i++)
-            {
-                float v = i / (n - 1f);
-                t.SetPixel(0, i, v < 0.4f ? Color.Lerp(bottom, middle, v / 0.4f) : Color.Lerp(middle, top, (v - 0.4f) / 0.6f));
-            }
-            t.Apply();
-            return t;
-        }
-
-        /// <summary>Quầng sáng tròn tan dần ra ngoài.</summary>
-        static Texture2D Glow(Color c)
-        {
-            const int n = 128;
-            var t = new Texture2D(n, n) { wrapMode = TextureWrapMode.Clamp };
-            for (int y = 0; y < n; y++)
-                for (int x = 0; x < n; x++)
-                {
-                    float d = new Vector2(x / (n - 1f) - 0.5f, y / (n - 1f) - 0.5f).magnitude * 2f;
-                    float a = Mathf.Clamp01(1f - d);
-                    t.SetPixel(x, y, new Color(c.r, c.g, c.b, d < 0.16f ? 1f : a * a * 0.8f));
-                }
-            t.Apply();
-            return t;
-        }
-
         void OnDestroy()
         {
-            foreach (var t in new[] { _paper, _shade, _dawn, _sun }) if (t != null) Destroy(t);
+            foreach (var t in new[] { _paper, _shade }) if (t != null) Destroy(t);
+            _space.Release();
         }
     }
 }

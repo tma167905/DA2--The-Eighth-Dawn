@@ -8,9 +8,10 @@ using UnityEngine.InputSystem;
 namespace SevenDays.Presentation.Story
 {
     /// <summary>
-    /// Hai nhiệm vụ ở xưởng Felix (GDD v3.4 §3.3, §8.2). Q01 bàn mẫu: phím số quét một tấm, bấm lại để lấy; tấm chịu lực ≥ 70 mới đúng.
+    /// Hai nhiệm vụ ở xưởng Felix (GDD v3.4 §3.3, §8.2). Q01 bàn mẫu: phím số quét một tấm, bấm lại để lấy; tấm có độ cứng 70–90 mới đúng,
+    /// tấm sai thì Felix vẫn cho mang về và nó hỏng ở bàn gia công (<see cref="AlloyTrial"/>).
     /// Q02 hộp điều khiển: phím 1, 2 vặn núm A, B; Enter bật hộp. Đúng thì bật cờ nhiệm vụ, <see cref="GiftBinder"/> trao đồ.
-    /// Lúc xem đồng hồ dừng (Reading). Chọn sai không mất gì. Luật ở <see cref="AlloyTest"/> và <see cref="SwitchBox"/>.
+    /// Lúc xem đồng hồ dừng (Reading). Chọn sai chỉ mất công đi đổi. Luật ở <see cref="AlloyTest"/> và <see cref="SwitchBox"/>.
     /// </summary>
     public sealed class FelixQuestInteractable : MonoBehaviour, IInteractable
     {
@@ -34,6 +35,19 @@ namespace SevenDays.Presentation.Story
             var s = GameContext.Services;
             if (s == null) return;
             s.TryGet(out _state); s.TryGet(out _world); s.TryGet(out _ui); s.TryGet(out _toast); s.TryGet(out _scan); s.TryGet(out _story);
+            AddNamePlate();
+        }
+
+        [SerializeField, Tooltip("Độ cao bảng tên so với tâm vật; chỉnh lại khi thay hình thật.")] float labelHeight = 1f;
+
+        /// <summary>Bảng tên nổi trên đầu để phân biệt hai đồ vật cạnh nhau.</summary>
+        void AddNamePlate()
+        {
+            var go = new GameObject("NamePlate");
+            go.transform.SetParent(transform, false);
+            go.transform.position = transform.position + Vector3.up * labelHeight;
+            go.AddComponent<TextMesh>().text = kind == Kind.SampleTable ? "Bàn mẫu kim loại" : "Hộp điều khiển";   // trước WorldLabel: nó đọc chữ lúc Awake
+            go.AddComponent<WorldLabel>();
         }
 
         public bool CanInteract(out string reason)
@@ -47,7 +61,8 @@ namespace SevenDays.Presentation.Story
         public void Interact()
         {
             if (_open || !CanInteract(out _)) return;
-            _note = Line(kind == Kind.SampleTable ? StoryIds.Q01Hint : StoryIds.Q02Hint);
+            _note = Line(kind == Kind.SwitchBox ? StoryIds.Q02Hint
+                : AlloyTrial.IsRuined(_world, 0) ? StoryIds.Q01Wrong : AlloyTrial.NeedsSwap(_world) ? StoryIds.Q01Soft : StoryIds.Q01Hint);
             _open = true;
             _ui.Title = kind == Kind.SampleTable ? "BÀN MẪU CỦA FELIX" : "HỘP ĐIỀU KHIỂN CỦA FELIX";
             _ui.Visible = true;
@@ -71,18 +86,20 @@ namespace SevenDays.Presentation.Story
             {
                 if (!kb[keys[i]].wasPressedThisFrame) continue;
                 var sample = AlloyTest.Samples[i];
-                if (!_scanned[i])
+                if (AlloyTrial.IsRuined(_world, i)) _note = $"{sample.Name} hỏng mất rồi, chọn tấm khác.";
+                else if (!_scanned[i])
                 {
                     _scanned[i] = true;
-                    _scan?.Add("Q01_" + i, $"{sample.Name}: chịu lực {sample.Strength}");
-                    _note = $"Đã quét {sample.Name.ToLowerInvariant()}: chịu lực {sample.Strength}.";
+                    _scan?.Add("Q01_" + i, $"{sample.Name}: độ cứng {sample.Strength}");
+                    _note = $"Đã quét {sample.Name.ToLowerInvariant()}: độ cứng {sample.Strength}.";
                 }
-                else if (!sample.Passes) _note = Line(StoryIds.Q01Wrong);   // không mất gì, chọn lại được
+                else if (AlloyTrial.Carried(_world) == i) _note = "Cậu đang cầm tấm này rồi.";
                 else
                 {
-                    _world.Set(VillageFlags.Q01Done);
+                    // Không báo đúng sai ở đây: tấm sai chỉ lộ ra khi gia công.
+                    AlloyTrial.Take(_world, i);
                     Close();
-                    Toast(StoryIds.Q01Right);
+                    Toast(sample.Passes ? StoryIds.Q01Right : AlloyTest.TooBrittle(sample.Strength) ? StoryIds.Q01TakeShiny : StoryIds.Q01TakeSoft);
                     return;
                 }
                 Render();
@@ -109,7 +126,10 @@ namespace SevenDays.Presentation.Story
             if (kind == Kind.SampleTable)
             {
                 for (int i = 0; i < AlloyTest.Samples.Length; i++)
-                    sb.AppendLine($"[{i + 1}] {AlloyTest.Samples[i].Name}   chịu lực: {(_scanned[i] ? AlloyTest.Samples[i].Strength.ToString() : "chưa quét")}");
+                {
+                    bool ruined = AlloyTrial.IsRuined(_world, i);
+                    sb.AppendLine($"[{i + 1}] {AlloyTest.Samples[i].Name}   độ cứng: {(_scanned[i] || ruined ? AlloyTest.Samples[i].Strength.ToString() : "chưa quét")}{(ruined ? "   (đã hỏng)" : AlloyTrial.Carried(_world) == i ? "   (đang cầm)" : "")}");
+                }
                 sb.AppendLine("\nPhím số: quét tấm đó; bấm lần nữa để lấy");
             }
             else

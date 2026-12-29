@@ -39,6 +39,13 @@ MonoBehaviour:
       requireFlags: []
       hideIfFlags:
       - Q01_Completed
+      - Q01_Ruined_0
+    - text: "T\u1EA5m s\xE1ng b\xF3ng n\u1EE9t \u0111\xF4i r\u1ED3i."
+      next: t_cracked
+      requireFlags:
+      - Q01_Ruined_0
+      hideIfFlags:
+      - Q01_Completed
     - text: "T\xF4i c\u1EA7n d\u1EA7u b\xF4i tr\u01A1n."
       next: t_oil
       requireFlags: []
@@ -72,6 +79,13 @@ MonoBehaviour:
     - text: "Anh c\xF3 t\u1EA5m h\u1EE3p kim n\xE0o kh\xF4ng?"
       next: t_alloy
       requireFlags: []
+      hideIfFlags:
+      - Q01_Completed
+      - Q01_Ruined_0
+    - text: "T\u1EA5m s\xE1ng b\xF3ng n\u1EE9t \u0111\xF4i r\u1ED3i."
+      next: t_cracked
+      requireFlags:
+      - Q01_Ruined_0
       hideIfFlags:
       - Q01_Completed
     - text: "T\xF4i c\u1EA7n d\u1EA7u b\xF4i tr\u01A1n."
@@ -110,6 +124,16 @@ MonoBehaviour:
       b\xF3ng nh\u1EA5t \u1EA5y, ch\u1EAFc ch\u1EAFn l\xE0 c\u1EE9ng nh\u1EA5t! C\u1EA7n
       th\xEAm th\xEC ra b\xE3i ph\u1EBF li\u1EC7u c\u1EA1nh x\u01B0\u1EDFng m\xE0
       t\xECm."
+    isMenu: 0
+    isExit: 0
+    choices: []
+    unlockClues: []
+    setFlags: []
+  - id: t_cracked
+    parent: menu
+    text: "Felix: \u2026\u01A0, c\u1EE9ng m\xE0 gi\xF2n th\u1EBF n\xE0y \xE0? H\xECnh
+      nh\u01B0 s\u1ED5 tay \u1EDF th\u01B0 vi\u1EC7n c\xF3 ghi \u0111\u1EA5y.\nFelix:
+      Ra b\xE0n m\u1EABu \u0111\u1ED5i t\u1EA5m kh\xE1c \u0111i."
     isMenu: 0
     isExit: 0
     choices: []

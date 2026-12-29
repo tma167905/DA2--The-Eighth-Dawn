@@ -8,7 +8,7 @@ namespace SevenDays.Core
     {
         public bool Visible;
         public bool Fullscreen;   // kết thúc: che toàn bộ màn hình
-        public bool Dawn;
+        public bool Space;        // nền trời sao của mọi trang kết thúc; không có thì nền đen (cảnh mở đầu)
         public UnityEngine.Texture2D Image;
         public string Heading = string.Empty;
         public string Body = string.Empty;
@@ -24,7 +24,7 @@ namespace SevenDays.Core
 
         public void Clear()
         {
-            Visible = Fullscreen = Dawn = false; Image = null;
+            Visible = Fullscreen = Space = false; Image = null;
             Heading = Body = Footer = Hint = string.Empty;
             FlipFrom = FlipTo = string.Empty; FlipFromNumber = FlipToNumber = 0;
             Choices.Clear();
@@ -69,7 +69,7 @@ namespace SevenDays.Core
                 s.FlipSerial++;
             }
             else { s.FlipFrom = s.FlipTo = string.Empty; }
-            s.Dawn = p.dawn; s.Image = p.image;
+            s.Image = p.image;
             s.Choices.Clear(); s.Footer = string.Empty;
             s.Hint = NextHint;
             s.Visible = true;

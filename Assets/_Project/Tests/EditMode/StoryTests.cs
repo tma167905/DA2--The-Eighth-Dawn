@@ -246,10 +246,10 @@ namespace SevenDays.Tests.EditMode
         {
             var p = new StoryPlayer(); var ui = new StoryScreenState();
             Assert.IsFalse(p.Begin(default(StorySequence), 1, 1));
-            var pages = new[] { new StoryPage { heading = "{day}" }, new StoryPage { heading = "{realDay}", dawn = true } };
+            var pages = new[] { new StoryPage { heading = "{day}" }, new StoryPage { heading = "{realDay}" } };
             Assert.IsTrue(p.Begin(new StorySequence { id = "x", pages = pages }, 3, 7));
             p.Fill(ui); Assert.AreEqual("Ngày thứ ba", ui.Heading);
-            Assert.IsTrue(p.Next()); p.Fill(ui); Assert.AreEqual("Ngày thứ bảy", ui.Heading); Assert.IsTrue(ui.Dawn);
+            Assert.IsTrue(p.Next()); p.Fill(ui); Assert.AreEqual("Ngày thứ bảy", ui.Heading);
             Assert.IsFalse(p.Next()); Assert.IsFalse(p.Active);
         }
 

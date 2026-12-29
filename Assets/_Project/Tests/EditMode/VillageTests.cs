@@ -23,17 +23,19 @@ namespace SevenDays.Tests.EditMode
         }
 
         [Test]
-        public void Q01_OnlyTheDullGreyPlatePasses_AndTheShinyOneIsWeakest()
+        public void Q01_OnlyTheDullGreyPlatePasses_AndTheShinyOneIsHardestButBrittle()
         {
-            int passing = 0, weakest = 0;
+            int passing = 0, hardest = 0;
             for (int i = 0; i < AlloyTest.Samples.Length; i++)
             {
                 if (AlloyTest.Samples[i].Passes) passing++;
-                if (AlloyTest.Samples[i].Strength < AlloyTest.Samples[weakest].Strength) weakest = i;
+                if (AlloyTest.Samples[i].Strength > AlloyTest.Samples[hardest].Strength) hardest = i;
             }
             Assert.AreEqual(1, passing);
-            Assert.AreEqual(0, weakest, "Felix gợi ý tấm sáng bóng nhất, cũng là tấm yếu nhất");
-            CollectionAssert.AreEquivalent(new[] { 45, 82, 60 }, System.Array.ConvertAll(AlloyTest.Samples, s => s.Strength));
+            Assert.AreEqual(0, hardest, "Felix gợi ý tấm sáng bóng nhất, cứng nhất thật");
+            Assert.IsTrue(AlloyTest.TooBrittle(AlloyTest.Samples[hardest].Strength), "Chọn số cao nhất phải sai, nên cần sổ tay");
+            Assert.IsTrue(AlloyTest.Passes(70) && AlloyTest.Passes(90)); Assert.IsFalse(AlloyTest.Passes(69) || AlloyTest.Passes(91));
+            CollectionAssert.AreEquivalent(new[] { 96, 78, 55 }, System.Array.ConvertAll(AlloyTest.Samples, s => s.Strength));
         }
 
         [Test]
@@ -44,6 +46,51 @@ namespace SevenDays.Tests.EditMode
                 for (int b = 0; b <= SwitchBox.Max; b++)
                     if (SwitchBox.Solved(a, b)) { found++; Assert.AreEqual((2, 3), (a, b)); }
             Assert.AreEqual(1, found);
+        }
+
+        [Test]
+        public void Q01_WrongPlate_SpoilsAtBench_WithoutCostingGoodAlloy()
+        {
+            var r = new Rig(); var alloy = new ItemId("MAT01");
+            var gear = CraftRules.All[0]; var plate = CraftRules.All[2];
+            Assert.IsTrue(AlloyTrial.Take(r.World, 0));
+            Assert.IsFalse(r.World.IsSet(VillageFlags.Q01Done)); Assert.AreEqual(0, r.Inv.Count(alloy), "Tấm sai không vào túi thật");
+            Assert.AreEqual(1, CraftRules.Plates(r.Inv, r.World), "Người chơi vẫn thấy có một tấm");
+            Assert.AreEqual(-1, CraftRules.TrySpoil(r.Inv, r.World, plate), "Chưa đủ hai tấm thì chưa làm");
+            r.Inv.Add(alloy, 1);
+            Assert.AreEqual(0, CraftRules.TrySpoil(r.Inv, r.World, gear));
+            Assert.AreEqual(1, r.Inv.Count(alloy), "Hợp kim tốt còn nguyên");
+            Assert.IsTrue(AlloyTrial.NeedsSwap(r.World)); Assert.IsFalse(AlloyTrial.Take(r.World, 0), "Tấm hỏng không lấy lại được");
+            Assert.IsTrue(AlloyTrial.Take(r.World, 2)); Assert.AreEqual(2, CraftRules.TrySpoil(r.Inv, r.World, gear));
+            Assert.IsTrue(AlloyTrial.Take(r.World, 1), "Hỏng cả hai tấm sai vẫn đổi được tấm đúng");
+            Assert.AreEqual(2, r.Inv.Count(alloy)); Assert.IsFalse(AlloyTrial.NeedsSwap(r.World));
+            Assert.AreEqual(-1, CraftRules.TrySpoil(r.Inv, r.World, gear)); Assert.IsTrue(CraftRules.TryCraft(r.Inv, r.World, gear));
+        }
+
+        [Test]
+        public void Q01_SwappingBeforeCrafting_ReturnsTheWrongPlate()
+        {
+            var r = new Rig();
+            AlloyTrial.Take(r.World, 0); AlloyTrial.Take(r.World, 2);
+            Assert.AreEqual(2, AlloyTrial.Carried(r.World));
+            AlloyTrial.Take(r.World, 1);
+            Assert.IsFalse(AlloyTrial.IsCarrying(r.World)); Assert.AreEqual(1, r.Inv.Count(new ItemId("MAT01")));
+        }
+
+        [Test]
+        public void Goals_SendPlayerToBench_ThenBackToFelix_AndNeverToAnEmptyScrapYard()
+        {
+            var r = new Rig(); var k = new KnowledgeState(r.World);
+            System.Func<int, string> Target = n => { foreach (var g in DailyGoals.Open(r.World, k, r.Inv)) if (g.Number == n) return g.Target; return null; };
+            Assert.AreEqual("sampletable", Target(5));
+            AlloyTrial.Take(r.World, 0); Assert.AreEqual("bench", Target(6)); Assert.IsNull(Target(5));
+            CraftRules.TrySpoil(r.Inv, r.World, CraftRules.All[0]); Assert.AreEqual("sampletable", Target(5)); Assert.IsNull(Target(6));
+            // Bỏ qua Felix, làm bánh răng bằng phế liệu: tấm còn thiếu phải chỉ về bàn mẫu khi bãi đã hết.
+            for (int i = 0; i < ScrapYard.Strengths.Length; i++)
+                if (AlloyTest.Passes(ScrapYard.Strengths[i])) { r.World.Set(new FlagId("Picked_" + ScrapYard.Group(i))); r.Inv.Add(new ItemId("MAT01"), 1); }
+            Assert.IsTrue(CraftRules.TryCraft(r.Inv, r.World, CraftRules.All[0]));
+            r.World.Set(new FlagId("R03Completed")); Assert.AreEqual("sampletable", Target(8));
+            AlloyTrial.Take(r.World, 1); Assert.AreEqual("bench", Target(8));
         }
 
         [Test]

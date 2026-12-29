@@ -174,12 +174,118 @@ namespace SevenDays.Tests.PlayMode
             yield return null;
         }
 
+        /// <summary>Việc mới chèn sau việc cũ, và hai đồ vật của Felix có bảng tên.</summary>
+        [UnityTest]
+        public IEnumerator NewGoals_GoAfterOldOnes_AndFelixBoxesHaveNames()
+        {
+            var world = Services.Get<WorldState>();
+            foreach (var m in InspectRules.Modules) world.Set(InspectRules.Seen(m));
+            world.Set(new FlagId("R05Completed"));
+            yield return new WaitForSecondsRealtime(0.5f);
+            var before = GoalLog.Numbered(world, DailyGoals.Open(world, Services.Get<KnowledgeState>(), Services.Get<Inventory>()));
+            yield return new WaitForSecondsRealtime(8.2f);
+            Assert.IsTrue(areas.GoTo(new AreaId("A01"))); yield return WaitForArea("A01");
+            var box = Object.FindObjectsByType<SevenDays.Presentation.Story.FelixQuestInteractable>(FindObjectsSortMode.None).Single(f => !f.IsSampleTable);
+            Object.FindFirstObjectByType<PlayerController>().Teleport(box.FocusPoint + new Vector3(-3f, 0f, -4.5f) + Vector3.down * 0.33f, Quaternion.identity);
+            yield return new WaitForSecondsRealtime(1f);
+            var names = Services.Get<WorldLabelState>().Entries.Select(e => e.Text).ToArray();
+            CollectionAssert.Contains(names, "Hộp điều khiển"); CollectionAssert.Contains(names, "Bàn mẫu kim loại");
+            world.Set(VillageFlags.Q02Done);
+            yield return new WaitForSecondsRealtime(0.5f);
+            var after = GoalLog.Numbered(world, DailyGoals.Open(world, Services.Get<KnowledgeState>(), Services.Get<Inventory>()));
+            StringAssert.Contains("công tắc", after.Last().Text); Assert.Greater(after.Last().Number, before.Last().Number);
+            var toast = Services.Get<ToastState>(); toast.Text = "Felix: Chạy rồi! Đây, hai công tắc và hợp chất liên kết."; toast.Until = Time.unscaledTime + 3f;
+            yield return null;
+        }
+
+        /// <summary>Nút bánh răng: đang đi lại thì chuột khóa; bấm C thì chuột hiện ra và bấm được nút, bấm lại thì khóa.</summary>
+        [UnityTest]
+        public IEnumerator SettingsButton_KeyFreesTheMouse_AndClickOpensMenu()
+        {
+            yield return new WaitForSecondsRealtime(1f);
+            var pause = Services.Get<PauseMenuState>();
+            Assert.AreEqual(CursorLockMode.Locked, Cursor.lockState);
+            for (int i = 0; i < 5; i++)   // lần nào bấm cũng phải ăn
+            {
+                yield return Press(Key.C); yield return null;
+                Assert.AreEqual(CursorLockMode.None, Cursor.lockState, "Lần " + i); Assert.IsTrue(Cursor.visible);
+                if (i == 4) break;
+                yield return Press(Key.C); yield return null;
+                Assert.AreEqual(CursorLockMode.Locked, Cursor.lockState, "Lần " + i);
+            }
+            var at = new Vector2(Screen.width * 0.03f, Screen.height * 0.95f);
+            Assert.AreEqual(0, pause.Gear.At(at), "Nút nằm ở góc trên bên trái");
+            InputSystem.QueueStateEvent(mouse, new MouseState { position = at });
+            yield return null;
+            InputSystem.QueueStateEvent(mouse, new MouseState { position = at }.WithButton(MouseButton.Left, true));
+            yield return null; yield return null;
+            Assert.IsTrue(pause.Visible); Assert.AreEqual(GameState.Paused, Services.Get<GameStateStack>().Current);
+            InputSystem.QueueStateEvent(mouse, new MouseState { position = new Vector2(1f, 1f) });
+            InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+            yield return null; yield return null;
+            Assert.IsTrue(Cursor.visible, "Trong menu chuột luôn hiện");
+            yield return Press(Key.Escape);
+            Assert.IsFalse(pause.Visible);
+        }
+
+        /// <summary>Q01: Felix cho mang tấm sáng bóng về, nó nứt ở bàn gia công, quay lại đổi tấm đúng rồi làm được bánh răng.</summary>
+        [UnityTest]
+        public IEnumerator WrongAlloy_CracksAtTheBench_ThenSwapWorks()
+        {
+            var world = Services.Get<WorldState>(); var inventory = Services.Get<Inventory>(); var toast = Services.Get<ToastState>();
+            var craft = Services.Get<CraftMenuState>(); var time = Services.Get<TimeManager>(); var alloy = new ItemId("MAT01"); var gear = new ItemId("CRA02");
+            yield return UseTable();
+            StringAssert.Contains("sáng bóng nhất", craft.Body);
+            yield return Press(Key.Digit1);
+            StringAssert.Contains("96", craft.Body);
+            yield return Press(Key.Digit1);
+            Assert.IsFalse(craft.Visible);
+            Assert.AreEqual(0, AlloyTrial.Carried(world));
+            StringAssert.Contains("tôi bảo mà", toast.Text);
+            var menu = Services.Get<BagWatchState>();
+            yield return Press(Key.Tab);
+            Assert.AreEqual(1, menu.Rows.Count(r => r.Document == null && r.Stack.Item.Value == "MAT01"), "Tấm mang về hiện trong túi");
+            yield return Press(Key.Escape);
+
+            yield return UseBench();
+            float clock = time.ActiveSeconds;
+            yield return Press(Key.Digit1);
+            Assert.IsFalse(craft.Visible);
+            StringAssert.Contains("nứt đôi", toast.Text); StringAssert.EndsWith("Cứng thế mà giòn quá…", toast.Text);
+            Assert.AreEqual(0, inventory.TotalCount(gear)); Assert.IsTrue(AlloyTrial.NeedsSwap(world));
+            Assert.GreaterOrEqual(time.ActiveSeconds - clock, CraftRules.StandardSeconds - 1f, "Làm hỏng vẫn tốn thời gian");
+            Assert.AreEqual(GameState.Playing, Services.Get<GameStateStack>().Current);
+
+            yield return UseTable();
+            StringAssert.Contains("giòn thế này", craft.Body); StringAssert.Contains("đã hỏng", craft.Body);
+            yield return Press(Key.Digit1);
+            Assert.IsTrue(craft.Visible, "Tấm hỏng không lấy lại được");
+            yield return Press(Key.Digit2);
+            yield return Press(Key.Digit2);
+            Assert.IsTrue(world.IsSet(VillageFlags.Q01Done)); Assert.AreEqual(1, inventory.Count(alloy));
+            yield return UseBench();
+            yield return Press(Key.Digit1);
+            Assert.AreEqual(1, inventory.TotalCount(gear)); Assert.AreEqual(0, inventory.Count(alloy));
+        }
+
+        IEnumerator UseTable()
+        {
+            if (areas.Current.Value != "A01") { Assert.IsTrue(areas.GoTo(new AreaId("A01"))); yield return WaitForArea("A01"); }
+            yield return FaceAndUse(Object.FindObjectsByType<SevenDays.Presentation.Story.FelixQuestInteractable>(FindObjectsSortMode.None).Single(f => f.IsSampleTable));
+        }
+
+        IEnumerator UseBench()
+        {
+            if (areas.Current.Value != "BASE") { Assert.IsTrue(areas.GoTo(new AreaId("BASE"))); yield return WaitForArea("BASE"); }
+            yield return FaceAndUse(Object.FindFirstObjectByType<CraftBenchInteractable>());
+        }
+
         [UnityTest]
         public IEnumerator PickupBagWatchAndBook()
         {
             Assert.IsTrue(areas.GoTo(new AreaId("A01")));
             yield return WaitForArea("A01");
-            // Bãi phế liệu (GDD v3.4 §3.3): lần E đầu quét, lần hai mới lấy; mẫu 2 chịu lực 78.
+            // Bãi phế liệu (GDD v3.4 §3.3): lần E đầu quét, lần hai mới lấy; mẫu 2 độ cứng 78.
             var pickup = Object.FindObjectsByType<PickupPoint>(FindObjectsSortMode.None).First(p => p.PointId == ScrapYard.Group(1));
             var inventory = Services.Get<Inventory>();
             var alloy = new ItemId("MAT01");

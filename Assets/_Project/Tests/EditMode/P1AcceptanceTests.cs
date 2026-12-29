@@ -163,7 +163,7 @@ namespace SevenDays.Tests.EditMode
             Assert.AreEqual(3, s.Length);
             StringAssert.Contains("Ngày 3 ", s[0]); StringAssert.DoesNotContain("/", s[0]); StringAssert.Contains("Tối", s[0]); StringAssert.Contains("1:35", s[0]);
             StringAssert.Contains("Khu định cư", s[1]); StringAssert.Contains("T = ", s[1]);
-            StringAssert.StartsWith("Nhiệm vụ 2:", s[2]);
+            StringAssert.StartsWith("Nhiệm vụ 1:", s[2]);   // đánh số theo lúc hiện ra
             foreach (var line in s) { StringAssert.DoesNotContain("135", line); StringAssert.DoesNotContain("góc", line); }
         }
 

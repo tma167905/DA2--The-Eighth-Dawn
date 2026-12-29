@@ -20,9 +20,10 @@ MonoBehaviour:
   pages:
   - heading: "Ch\u1ECDn kim lo\u1EA1i"
     body: "\u0110\u1EEBng tin m\xE0u s\xE1ng hay c\xE1i t\xEAn c\u1EE7a t\u1EA5m
-      kim lo\u1EA1i. H\xE3y th\u1EED xem n\xF3 ch\u1ECBu \u0111\u01B0\u1EE3c bao
-      nhi\xEAu l\u1EF1c r\u1ED3i m\u1EDBi d\xF9ng.\n\nChi ti\u1EBFt m\xE1y c\u1EA7n
-      t\u1EA5m ch\u1ECBu l\u1EF1c t\u1EEB 70 tr\u1EDF l\xEAn."
+      kim lo\u1EA1i. H\xE3y \u0111o \u0111\u1ED9 c\u1EE9ng r\u1ED3i m\u1EDBi d\xF9ng.\n\nChi
+      ti\u1EBFt m\xE1y c\u1EA7n \u0111\u1ED9 c\u1EE9ng t\u1EEB 70 \u0111\u1EBFn 90.\n\u2022
+      D\u01B0\u1EDBi 70: m\u1EC1m, d\u1EC5 cong.\n\u2022 Tr\xEAn 90: gi\xF2n, d\u1EC5
+      n\u1EE9t."
     requiredFlag: 
     torn: 0
     figure: {fileID: 2800000, guid: afe0c348cfd02924f9d4fcedfb12028c, type: 3}

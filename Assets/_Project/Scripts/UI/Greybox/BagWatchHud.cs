@@ -176,7 +176,7 @@ namespace SevenDays.UI.Greybox
             var g = DailyGoals.Compute(world, know, inv);
             float y = Line("Mục tiêu", _title, b.x, b.y, b.width) + 4f;
             if (InspectRules.IsActive(world)) y = Line("•  " + InspectRules.Label(world), _text, b.x, y, b.width) + 4f;
-            else foreach (var goal in DailyGoals.Open(world, know, inv)) y = Line("•  " + goal.Label, _text, b.x, y, b.width) + 4f;
+            else foreach (var goal in GoalLog.Numbered(world, DailyGoals.Open(world, know, inv))) y = Line("•  " + goal.Label, _text, b.x, y, b.width) + 4f;
             if (!string.IsNullOrEmpty(g.Optional)) y = Line("•  Tùy chọn: " + g.Optional, _text, b.x, y, b.width) + 4f;
             if (!string.IsNullOrEmpty(g.Curious)) y = Line("•  Tò mò: " + g.Curious, _text, b.x, y, b.width) + 4f;
             y = Line("Sách đã đọc", _title, b.x, y + 16f, b.width) + 4f;

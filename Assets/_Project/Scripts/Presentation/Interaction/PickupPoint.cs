@@ -36,14 +36,15 @@ namespace SevenDays.Presentation.Interaction
         string _name = "";
         FlagId PickedFlag => new FlagId("Picked_" + pointId);
         FlagId ScannedFlag => new FlagId("Scanned_" + pointId);
+        FlagId RejectedFlag => new FlagId("Rejected_" + pointId);   // đã thử lấy mẫu phế liệu không đạt
 
         public string PointId => pointId;
         public Vector3 FocusPoint => transform.position;
         public bool IsPicked => _world != null && _world.IsSet(PickedFlag);
         public string Variant => variant;
-        /// <summary>Đang có ở đó và còn đáng tới (mẫu phế liệu đã đo ra yếu thì thôi): đích cho mũi tên chỉ đường.</summary>
-        public bool WorthVisiting => ShouldShow() && (Takeable || !Scanned);
-        /// <summary>Lấy được về túi (phế liệu yếu thì chỉ quét được, không lấy được).</summary>
+        /// <summary>Đang có ở đó và còn đáng tới (mẫu phế liệu đã thử mà không dùng được thì thôi): đích cho mũi tên chỉ đường.</summary>
+        public bool WorthVisiting => ShouldShow() && !Rejected;
+        /// <summary>Lấy được về túi (phế liệu ngoài khoảng độ cứng thì chỉ quét được, không lấy được).</summary>
         public bool Takeable => strength <= 0 || AlloyTest.Passes(strength);
 
         public string Prompt
@@ -51,7 +52,8 @@ namespace SevenDays.Presentation.Interaction
             get
             {
                 if (strength > 0 && !Scanned) return "E — Quét mẫu phế liệu";
-                if (strength > 0 && !AlloyTest.Passes(strength)) return $"Đã quét: chịu lực {strength}";
+                if (Rejected) return $"Độ cứng {strength}: {AlloyTest.Problem(strength)}";
+                if (strength > 0) return $"{prompt} (độ cứng {strength})";   // không báo đạt hay chưa: người chơi tự so với sổ tay
                 if (Waking) return $"Đang đánh thức mẫu… {Mathf.CeilToInt(_wakeAt - _time.ActiveSeconds)} s";
                 if (NeedsWake) return "E — Đánh thức mẫu đá" + (string.IsNullOrEmpty(variant) ? "" : " " + variant);
                 return prompt;
@@ -96,6 +98,7 @@ namespace SevenDays.Presentation.Interaction
         bool InLockedShed => requireFlag == VillageFlags.ShedOpened.Value && !_world.IsSet(VillageFlags.ShedOpened);
         bool ShouldShow() => _world != null && !IsPicked && !InLockedShed && (!nightOnly || (_time != null && NpcSchedule.IsNightPoint(_time.Phase)));
         bool Scanned => _world != null && _world.IsSet(ScannedFlag);
+        bool Rejected => _world != null && _world.IsSet(RejectedFlag);
         bool IsNight => _time != null && NpcSchedule.IsNightPoint(_time.Phase);
         bool NeedsWake => wakeSeconds > 0f && !IsNight && _time != null && (_wakeAt < 0f || _time.ActiveSeconds < _wakeAt);
         bool Waking => NeedsWake && _wakeAt >= 0f;
@@ -134,13 +137,13 @@ namespace SevenDays.Presentation.Interaction
             if (_world == null || !CanInteract(out _)) return;
             if (strength > 0 && _world.Set(ScannedFlag))
             {
-                string line = $"Mẫu phế liệu: chịu lực {strength}";
+                string line = $"Mẫu phế liệu: độ cứng {strength}";
                 _scan?.Add(pointId, line);
                 _bus?.Publish(new ScanPerformed(pointId));
-                Tell(line + (AlloyTest.Passes(strength) ? "." : ". Không đủ cứng."));
+                Tell(line + ".");
                 return;
             }
-            if (strength > 0 && !AlloyTest.Passes(strength)) { Tell($"Chịu lực {strength}: không dùng được."); return; }
+            if (strength > 0 && !AlloyTest.Passes(strength)) { _world.Set(RejectedFlag); Tell($"Độ cứng {strength}: {AlloyTest.Problem(strength)}. Không dùng được."); return; }
             if (NeedsWake)
             {
                 _wakeAt = _time.ActiveSeconds + wakeSeconds;

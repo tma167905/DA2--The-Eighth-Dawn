@@ -96,6 +96,32 @@ namespace SevenDays.Tests.EditMode
         }
 
         [Test]
+        public void GoalLog_KeepsOldGoals_AndAppendsNewOnesWithNextNumber()
+        {
+            var w = new WorldState(); var k = new KnowledgeState(w);
+            System.Func<System.Collections.Generic.List<DailyGoals.Goal>> Now = () => { GoalLog.Sync(w, DailyGoals.Open(w, k)); return GoalLog.Numbered(w, DailyGoals.Open(w, k)); };
+            var first = Now();
+            for (int i = 0; i < first.Count; i++) Assert.AreEqual(i + 1, first[i].Number);
+            StringAssert.Contains("lõi cũ", first[0].Text);
+            var felix = first.Find(g => g.Target == "npc:NPC02"); var rowan = first.Find(g => g.Target == "npc:NPC01");
+            w.Set(new FlagId("Met_NPC02"));
+            Assert.AreEqual(felix.Number, Now().Find(g => g.Target == "switchbox").Number, "Cùng việc đổi chặng thì giữ số");
+            w.Set(GiftFlags.Switches);   // mở việc thay công tắc (số 3 trong cốt truyện)
+            var list = Now(); var added = list[list.Count - 1];
+            StringAssert.Contains("công tắc", added.Text); Assert.AreEqual(first.Count + 1, added.Number);
+            Assert.AreEqual(rowan.Number, list.Find(g => g.Target == "npc:NPC01").Number, "Việc cũ giữ nguyên số");
+            for (int i = 1; i < list.Count; i++) Assert.Greater(list[i].Number, list[i - 1].Number);
+            // Nạp bản lưu: cùng thứ tự, cùng số.
+            var loaded = new WorldState(); loaded.Restore(w.Snapshot());
+            var again = GoalLog.Numbered(loaded, DailyGoals.Open(loaded, new KnowledgeState(loaded)));
+            CollectionAssert.AreEqual(list.ConvertAll(g => g.Label), again.ConvertAll(g => g.Label));
+            // Tấm kim loại hỏng: việc đổi tấm là việc mới, không lấy lại số cũ.
+            int top = added.Number;
+            AlloyTrial.Take(w, 0); Now(); AlloyTrial.Spoil(w);
+            list = Now(); StringAssert.Contains("đổi tấm", list[list.Count - 1].Text); Assert.Greater(list[list.Count - 1].Number, top);
+        }
+
+        [Test]
         public void Prompt_NamesKeyOnlyWhenAsked()
         {
             Assert.AreEqual("Bấm phím E để đọc nhật ký", PlayerText.Prompt("E — Đọc nhật ký", true));

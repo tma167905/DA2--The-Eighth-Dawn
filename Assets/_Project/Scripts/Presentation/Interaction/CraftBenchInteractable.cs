@@ -1,5 +1,6 @@
 using System.Text;
 using SevenDays.Core;
+using SevenDays.Data;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -11,7 +12,7 @@ namespace SevenDays.Presentation.Interaction
     /// </summary>
     public sealed class CraftBenchInteractable : MonoBehaviour, IInteractable
     {
-        GameStateStack _state; WorldState _world; Inventory _inventory; TimeManager _time; CraftMenuState _ui; ToastState _toast;
+        GameStateStack _state; WorldState _world; Inventory _inventory; TimeManager _time; CraftMenuState _ui; ToastState _toast; StoryCatalog _story; EventBus _bus;
         bool _open;
 
         public string Prompt => "E — Gia công";
@@ -21,7 +22,7 @@ namespace SevenDays.Presentation.Interaction
         {
             var s = GameContext.Services;
             if (s == null) return;
-            s.TryGet(out _state); s.TryGet(out _world); s.TryGet(out _inventory); s.TryGet(out _time); s.TryGet(out _ui); s.TryGet(out _toast);
+            s.TryGet(out _state); s.TryGet(out _world); s.TryGet(out _inventory); s.TryGet(out _time); s.TryGet(out _ui); s.TryGet(out _toast); s.TryGet(out _story); s.TryGet(out _bus);
         }
 
         public bool CanInteract(out string reason)
@@ -46,7 +47,7 @@ namespace SevenDays.Presentation.Interaction
             for (int i = 0; i < CraftRules.All.Count; i++)
             {
                 var r = CraftRules.All[i];
-                sb.AppendLine($"{i + 1}. {r.Name}: {r.Amount} hợp kim thô, {r.Seconds:0} giây" + (!CraftRules.IsNeeded(_inventory, _world, r) ? "  (đã có)" : CraftRules.HasMaterial(_inventory, r) ? "" : "  (thiếu hợp kim)"));
+                sb.AppendLine($"{i + 1}. {r.Name}: {r.Amount} hợp kim thô, {r.Seconds:0} giây" + (!CraftRules.IsNeeded(_inventory, _world, r) ? "  (đã có)" : CraftRules.HasMaterial(_inventory, _world, r) ? "" : "  (thiếu hợp kim)"));
             }
             _ui.Body = sb.ToString();
             _ui.Visible = true;
@@ -63,6 +64,16 @@ namespace SevenDays.Presentation.Interaction
             {
                 if (!kb[keys[i]].wasPressedThisFrame) continue;
                 var r = CraftRules.All[i];
+                int spoiled = CraftRules.TrySpoil(_inventory, _world, r);
+                if (spoiled >= 0)
+                {
+                    Close();
+                    bool brittle = AlloyTest.TooBrittle(AlloyTest.Samples[spoiled].Strength);
+                    _bus?.Publish(new RepairFeedback("", "", RepairSoundAction.Error));
+                    _toast.Text = _story != null ? _story.Line(brittle ? StoryIds.Q01Cracked : StoryIds.Q01Bent) : string.Empty; _toast.Until = Time.unscaledTime + 7f;
+                    _time.Tick(CraftRules.StandardSeconds, true);
+                    return;
+                }
                 if (!CraftRules.TryCraft(_inventory, _world, r)) return;   // bảng đã ghi lý do
                 Close();
                 _toast.Text = $"Đã gia công: {r.Name}."; _toast.Until = Time.unscaledTime + 4f;

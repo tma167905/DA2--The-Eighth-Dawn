@@ -39,6 +39,7 @@ namespace SevenDays.Presentation.Menu
             if (_menu.Mode == BagWatchMode.None)
             {
                 if (_state.Current != GameState.Playing) return;
+                SyncGoals();
                 if (_handed != null) { var given = _handed; _handed = null; _document?.Open(given); return; }
                 if (_input.InventoryPressed) Open(BagWatchMode.Bag);
                 else if (_input.WatchPressed && WatchAtHand()) Open(BagWatchMode.Watch);
@@ -55,6 +56,15 @@ namespace SevenDays.Presentation.Menu
             else if (_menu.Mode == BagWatchMode.Watch) TickTabs(Keyboard.current);
             else TickBag(Keyboard.current);
             if (_menu.Mode == BagWatchMode.None) Close();
+        }
+
+        float _nextGoals;
+        /// <summary>Ghi số thứ tự cho nhiệm vụ vừa hiện ra; chờ xong mở đầu và bước kiểm tra ba bộ phận.</summary>
+        void SyncGoals()
+        {
+            if (Time.unscaledTime < _nextGoals || _world == null || _know == null || _state == null || _state.Current != GameState.Playing) return;
+            _nextGoals = Time.unscaledTime + 0.2f;
+            if (GameContext.Services.TryGet(out TimeManager time) && time.IsRunningPhase && !InspectRules.IsActive(_world)) GoalLog.Sync(_world, DailyGoals.Open(_world, _know, _inventory));
         }
 
         void OnFlag(FlagChanged e)
@@ -117,7 +127,15 @@ namespace SevenDays.Presentation.Menu
                 foreach (var page in _story.LoosePages) if (page != null && _world.IsSet(new FlagId(page.ReadFlag))) _menu.Rows.Add(new BagRow(page));
             if (_document != null && _story != null && _know != null)
                 foreach (var book in _story.GuideBooks) if (book != null && _know.HasBook(new BookId(book.Id))) _menu.Rows.Add(new BagRow(book));
-            if (_inventory != null) foreach (var stack in _inventory.Stacks()) _menu.Rows.Add(new BagRow(stack));
+            bool trial = _world != null && AlloyTrial.IsCarrying(_world);   // tấm sai của Felix hiện chung với hợp kim, không lộ là tấm sai
+            if (_inventory != null)
+                foreach (var stack in _inventory.Stacks())
+                {
+                    bool join = trial && stack.Item.Value == "MAT01" && string.IsNullOrEmpty(stack.Variant);
+                    _menu.Rows.Add(new BagRow(join ? new ItemStack(stack.Item, stack.Amount + 1) : stack));
+                    if (join) trial = false;
+                }
+            if (trial) _menu.Rows.Add(new BagRow(new ItemStack(new ItemId("MAT01"), 1)));
             _menu.Selected = Mathf.Clamp(_menu.Selected, 0, Mathf.Max(0, _menu.Rows.Count - 1));
         }
 

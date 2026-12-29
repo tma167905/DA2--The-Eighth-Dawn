@@ -44,6 +44,12 @@ namespace SevenDays.Core
             return true;
         }
 
+        /// <summary>Gom các cờ có tiền tố này vào <paramref name="into"/>.</summary>
+        public void Collect(string prefix, List<string> into)
+        {
+            foreach (var f in _flags) if (f.StartsWith(prefix, StringComparison.Ordinal)) into.Add(f);
+        }
+
         /// <summary>Bản chụp sắp xếp ổn định để lưu.</summary>
         public List<string> Snapshot()
         {

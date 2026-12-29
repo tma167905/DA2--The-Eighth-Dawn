@@ -168,16 +168,20 @@ namespace SevenDays.Core
 
             if (!r03)
             {
-                if (!alloy) Add(5, Village, "sampletable", "Đến bàn mẫu của Felix ở khu định cư để chọn tấm hợp kim");
-                else if (Have(inv, "CRA02") == 0) Add(6, Base, "bench", "Đến bàn gia công ở căn cứ để làm bánh răng");
-                else if (book1) Add(6, Base, "bay:M01", "Đến cụm bánh răng ở căn cứ để lắp bánh răng");
+                if (Have(inv, "CRA02") > 0) { if (book1) Add(6, Base, "bay:M01", "Đến cụm bánh răng ở căn cứ để lắp bánh răng"); }
+                else if (alloy || AlloyTrial.IsCarrying(w)) Add(6, Base, "bench", "Đến bàn gia công ở căn cứ để làm bánh răng");
+                else if (AlloyTrial.NeedsSwap(w)) Add(5, Village, "sampletable", "Quay lại bàn mẫu của Felix để đổi tấm kim loại khác");
+                else Add(5, Village, "sampletable", "Đến bàn mẫu của Felix ở khu định cư để chọn tấm hợp kim");
             }
             if (!r02 && book1 && switches) Add(7, Base, "bay:M01", "Đến cụm bánh răng ở căn cứ để hàn vết nứt");
             if (!r01 && r03)   // sau bánh răng: hai việc dùng chung kim loại
             {
+                int plates = Have(inv, "MAT01") + (AlloyTrial.IsCarrying(w) ? 1 : 0);
                 if (Have(inv, "CRA01") > 0) { if (r02) Add(8, Base, "bay:M01", "Đến cụm bánh răng ở căn cứ để đặt tấm kết cấu"); }
-                else if (Have(inv, "MAT01") >= 2) Add(8, Base, "bench", "Đến bàn gia công ở căn cứ để làm tấm kết cấu");
-                else Add(8, Village, "pickup:A01_SCRAP_", $"Đến bãi phế liệu cạnh xưởng Felix để tìm hai tấm kim loại tốt ({Have(inv, "MAT01")}/2)");
+                else if (plates >= 2) Add(8, Base, "bench", "Đến bàn gia công ở căn cứ để làm tấm kết cấu");
+                // Bánh răng làm bằng phế liệu mà chưa lấy tấm của Felix: bãi đã hết thì tấm còn thiếu nằm ở bàn mẫu.
+                else if (!alloy && ScrapYard.IsEmpty(w)) Add(8, Village, "sampletable", $"Đến bàn mẫu của Felix để lấy thêm tấm kim loại ({plates}/2)");
+                else Add(8, Village, "pickup:A01_SCRAP_", $"Đến bãi phế liệu cạnh xưởng Felix để tìm hai tấm kim loại tốt ({plates}/2)");
             }
 
             if (!book2)
@@ -217,6 +221,54 @@ namespace SevenDays.Core
             else Add(19, Base, "lever", "Đến cần khởi động ở căn cứ để khởi động cỗ máy");
             if (InviteRules.IsOpen(w)) Add(20, Village, "npc:NPC01", "Sang khu định cư mời Rowan và Felix tới xem máy chạy");
             return open;
+        }
+    }
+
+    /// <summary>
+    /// Số thứ tự người chơi thấy: đánh theo lúc nhiệm vụ hiện ra, việc cũ giữ nguyên chỗ và số, việc mới xếp cuối với số kế tiếp.
+    /// Khác với <see cref="DailyGoals.Goal.Number"/> trong mã, vốn cố định theo cốt truyện. Lưu bằng cờ nên nạp lại vẫn đúng thứ tự.
+    /// </summary>
+    public static class GoalLog
+    {
+        const string Open = "GoalNo_", Last = "GoalLast_";
+
+        static FlagId Entry(int goal, int number) => new FlagId(Open + goal + "_" + number);
+
+        static Dictionary<int, int> Read(WorldState w, out int last)
+        {
+            var numbers = new Dictionary<int, int>(); var flags = new List<string>();
+            last = 0;
+            w.Collect(Last, flags);
+            foreach (var f in flags) if (int.TryParse(f.Substring(Last.Length), out int n)) last = System.Math.Max(last, n);
+            flags.Clear(); w.Collect(Open, flags);
+            foreach (var f in flags)
+            {
+                var p = f.Substring(Open.Length).Split('_');
+                if (p.Length == 2 && int.TryParse(p[0], out int goal) && int.TryParse(p[1], out int n)) { numbers[goal] = n; last = System.Math.Max(last, n); }
+            }
+            return numbers;
+        }
+
+        /// <summary>Các nhiệm vụ đang mở, đã đánh số và xếp theo lúc hiện ra. Chỉ đọc.</summary>
+        public static List<DailyGoals.Goal> Numbered(WorldState w, List<DailyGoals.Goal> open)
+        {
+            var numbers = Read(w, out int last);
+            var list = new List<DailyGoals.Goal>(open.Count);
+            foreach (var g in open) list.Add(new DailyGoals.Goal(numbers.TryGetValue(g.Number, out int n) ? n : ++last, g.Area, g.Target, g.Text));
+            list.Sort((a, b) => a.Number.CompareTo(b.Number));
+            return list;
+        }
+
+        /// <summary>Ghi lại số của việc mới, bỏ số của việc đã xong. Việc xong rồi mở lại thì tính là việc mới.</summary>
+        public static void Sync(WorldState w, List<DailyGoals.Goal> open)
+        {
+            var numbers = Read(w, out int last);
+            int before = last;
+            foreach (var kv in numbers) if (!open.Exists(g => g.Number == kv.Key)) w.Clear(Entry(kv.Key, kv.Value));
+            foreach (var g in open) if (!numbers.ContainsKey(g.Number)) w.Set(Entry(g.Number, ++last));
+            if (last == before && w.IsSet(new FlagId(Last + last))) return;
+            w.Clear(new FlagId(Last + before));
+            w.Set(new FlagId(Last + last));
         }
     }
 }

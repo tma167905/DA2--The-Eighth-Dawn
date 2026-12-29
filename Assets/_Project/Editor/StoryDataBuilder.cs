@@ -172,7 +172,7 @@ namespace SevenDays.EditorTools
 
         // ---------- hình 2D (Assets/_Project/Art/UI) ----------
 
-        /// <summary>Gắn nền giấy, chữ viết tay, bức ký họa và cảnh cuối của bốn kết thúc. Thiếu file nào thì chỗ đó giữ nền mặc định.</summary>
+        /// <summary>Gắn nền giấy, chữ viết tay, bức ký họa. Thiếu file nào thì chỗ đó giữ nền mặc định.</summary>
         static void ApplyArt()
         {
             var paper = UiArtImporter.Texture("05_Papers/Torn_Blank");
@@ -190,8 +190,6 @@ namespace SevenDays.EditorTools
             {
                 if (s.pages == null || s.pages.Length == 0) continue;
                 if (s.id == StoryIds.ConfrontUnaware && s.pages.Length > 2) s.pages[2].image = UiArtImporter.Texture("08_Story/Sketch_Caption");
-                foreach (EndingId e in System.Enum.GetValues(typeof(EndingId)))
-                    if (e != EndingId.None && s.id == EndingRules.Code(e)) s.pages[s.pages.Length - 1].image = UiArtImporter.Texture("08_Story/" + EndingRules.Code(e));
             }
             EditorUtility.SetDirty(catalog);
         }
@@ -248,7 +246,7 @@ namespace SevenDays.EditorTools
         const string Page1Text = "Cãi nhau với cậu ấy cả tối. Mình nói chuyến này là chuyến cuối, về nhà mình sẽ tháo máy. Cậu ấy im rất lâu, rồi cười: ‘Ừ, nghe cậu.’";
 
         static StoryLine L(string id, string text) => new StoryLine { id = id, text = text };
-        static StoryPage G(string heading, string body, bool dawn = false) => new StoryPage { heading = heading, body = body, dawn = dawn };
+        static StoryPage G(string heading, string body) => new StoryPage { heading = heading, body = body };
         static StorySequence S(string id, params StoryPage[] pages) => new StorySequence { id = id, pages = pages };
         static KnowledgeCard K(string ending, string title, string body) => new KnowledgeCard { endingId = ending, title = title, body = body };
 
@@ -280,7 +278,12 @@ namespace SevenDays.EditorTools
                 L(StoryIds.ShedVisited, "Nolan: Vào kho rồi à? Áo cậu dính đầy mạng nhện kìa."),
                 L(StoryIds.Day3Hurry, "Nolan: Nhanh lên! Hết giờ rồi!\nCasper: Còn tận năm ngày mà?\nNolan: …Ừ. Ừ, tất nhiên."),
                 L(StoryIds.Q01Hint, "Felix: Lấy tấm sáng bóng nhất ấy, chắc chắn là cứng nhất!"),
-                L(StoryIds.Q01Wrong, "Felix: …À, tấm đó tôi mới đánh bóng thôi."),
+                L(StoryIds.Q01Wrong, "Felix: …Ơ, cứng mà giòn thế này à? Hình như sổ tay ở thư viện có ghi đấy."),
+                L(StoryIds.Q01Soft, "Felix: Cong rồi à? Tấm đó mềm quá mà. Chọn tấm khác đi."),
+                L(StoryIds.Q01TakeShiny, "Felix: Đấy, tôi bảo mà. Cứng nhất đấy!"),
+                L(StoryIds.Q01TakeSoft, "Felix: Lấy tấm đó à? Ừ, cứ cầm về làm thử xem."),
+                L(StoryIds.Q01Cracked, "Casper: (Rắc! Tấm kim loại nứt đôi.)\nCasper: Cứng thế mà giòn quá…"),
+                L(StoryIds.Q01Bent, "Casper: (Tấm kim loại cong vẹo.)\nCasper: Mềm thế này thì làm sao được…"),
                 L(StoryIds.Q01Right, "Felix: Tấm đó tốt đấy. Cầm lấy mà làm bánh răng."),
                 L(StoryIds.Q02Hint, "Felix: Hộp này hỏng mấy hôm nay. Sửa được thì hai công tắc là của cậu."),
                 L(StoryIds.Q02Done, "Felix: Chạy rồi! Đây, hai công tắc và hợp chất liên kết. Chìa kho sau xưởng nữa, cần gì cứ vào lấy."),
@@ -332,23 +335,23 @@ namespace SevenDays.EditorTools
                     new StoryPage { flipDay = true },   // "Ngày thứ ba", số 3 lật thành 7 (§9.5)
                     G("", "Rowan tới, lặng lẽ đưa cho cậu một tờ giấy.\n\n“Đồng hồ phải luôn ở trên tay mình, không có nó thì máy không biết đường về.”"),
                     G("", "Casper nhìn cổ tay trống. Rồi cậu mở sổ, viết: “Ngày 1.”"),
-                    G(dawnTitle, "Casper ngồi một mình cạnh vết cháy tròn trên cỏ.", true)),
+                    G(dawnTitle, "Casper ngồi một mình cạnh vết cháy tròn trên cỏ.")),
                 S(EndingRules.Code(EndingId.Stranded),
                     G("Tín hiệu: 0 %", "Cỗ máy tắt dần, từng bóng đèn một."),
                     G("", "Hai người ngồi cạnh cỗ máy, không ai nói gì."),
                     G("Nolan", "…Tôi chỉ định mượn nó thôi."),
-                    G(dawnTitle, "Hai người ngồi cách xa nhau. Cỗ máy tắt ở giữa.", true)),
+                    G(dawnTitle, "Hai người ngồi cách xa nhau. Cỗ máy tắt ở giữa.")),
                 S(EndingRules.Code(EndingId.AloneHome),
                     G("", "Casper gạt cần. Nolan lùi lại một bước, không ngăn."),
                     G("", "Casper về tới nhà. Trong ba lô Nolan để lại có một bức ký họa hai người."),
                     G("", "Cậu vừa làm đúng điều Nolan định làm với mình."),
-                    G(dawnTitle, "Phòng nghiên cứu ở nhà. Hai chiếc ghế, một chiếc trống.", true)),
+                    G(dawnTitle, "Phòng nghiên cứu ở nhà. Hai chiếc ghế, một chiếc trống.")),
                 S(EndingRules.Code(EndingId.TogetherHome),
                     G("Casper", "Lên đi, Nolan."),
                     G("", "Nolan đứng sững."),
                     G("", "Cả hai về tới nhà. Casper trao cho Nolan chiếc cờ lê.\n\n“Cậu tháo con ốc đầu tiên đi.”"),
                     G("", "Nhật ký có trang mới: “Ngày 1. Bọn mình về rồi.”"),
-                    G(dawnTitle, "Phòng nghiên cứu ở nhà. Hai người, cửa sổ mở.\n\nNgày đầu tiên", true)),
+                    G(dawnTitle, "Phòng nghiên cứu ở nhà. Hai người, cửa sổ mở.\n\nNgày đầu tiên")),
             };
             var cards = new[]
             {

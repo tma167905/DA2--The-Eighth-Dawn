@@ -24,8 +24,19 @@ namespace SevenDays.Presentation.Input
         bool NotBlocked => Context != InputContext.Blocked;
 
         public Vector2 Move => Exploring ? Vector2.ClampMagnitude(_move.ReadValue<Vector2>(), 1f) : Vector2.zero;
-        /// <summary>Giữ Alt trái khi đang đi lại: thả con trỏ để bấm nút trên màn hình, góc nhìn đứng yên.</summary>
-        public static bool FreePointer => Keyboard.current != null && Keyboard.current.leftAltKey.isPressed;
+        /// <summary>
+        /// Bấm C khi đang đi lại: thả con trỏ để bấm nút trên màn hình, góc nhìn đứng yên. Bấm lại, bước đi hoặc mở bảng khác thì khóa lại.
+        /// Không dùng Alt: Windows và Unity Editor giữ phím đó cho thanh menu nên game lúc nhận lúc không.
+        /// </summary>
+        public static bool FreePointer { get; private set; }
+
+        void Update()
+        {
+            var kb = Keyboard.current;
+            if (!Exploring || kb == null) { FreePointer = false; return; }
+            if (kb.cKey.wasPressedThisFrame) FreePointer = !FreePointer;
+            else if (FreePointer && Move.sqrMagnitude > 0.01f) FreePointer = false;
+        }
 
         public Vector2 Look => Exploring && !FreePointer ? _look.ReadValue<Vector2>() : Vector2.zero;
         public Vector2 Pointer => NotBlocked ? _point.ReadValue<Vector2>() : Vector2.zero;
@@ -72,6 +83,7 @@ namespace SevenDays.Presentation.Input
         void OnDisable()
         {
             _map?.Disable();
+            FreePointer = false;
             if (_typing != null) _typing.onTextInput -= OnText;
             _typing = null;
         }

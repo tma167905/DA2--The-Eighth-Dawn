@@ -199,7 +199,7 @@ namespace SevenDays.Presentation.Story
         void ShowMissed()
         {
             _ui.Clear();
-            _ui.Fullscreen = true;
+            _ui.Fullscreen = _ui.Space = true;
             _ui.Heading = _catalog.Line(StoryIds.MissedHeading);
             _ui.Body = string.Join("\n", MissedSigns.Lines(_world));
             _ui.Hint = StoryPlayer.NextHint;
@@ -216,7 +216,7 @@ namespace SevenDays.Presentation.Story
             _catalog.TryGetCard(EndingRules.Code(_ending), out var card);
 
             _ui.Clear();
-            _ui.Fullscreen = true; _ui.Dawn = true;
+            _ui.Fullscreen = _ui.Space = true;
             _ui.Heading = (isNew ? "+1 Tri thức\n" : "Tri thức\n") + card.title;
             _ui.Body = card.body;
             _ui.Footer = _catalog.Line(StoryIds.CardFooter) + $"\nTri thức {progress.Count}/{KnowledgeProgress.Total}";
@@ -270,7 +270,7 @@ namespace SevenDays.Presentation.Story
             }
             _ui.Clear();
             _player.Fill(_ui);
-            _ui.Fullscreen = _ending != EndingId.None;
+            _ui.Fullscreen = _ui.Space = _ending != EndingId.None;
             _openedFrame = Time.frameCount;
             return true;
         }

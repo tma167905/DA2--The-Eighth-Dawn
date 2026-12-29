@@ -16,20 +16,20 @@ MonoBehaviour:
   designNote: 
   title: "S\u1ED5 tay v\u1EADt li\u1EC7u v\xE0 c\u01A1 kh\xED"
   body: "Th\u1EE3 thu\u1ED9c l\xE0ng ghi: \"\u0110\u1EEBng tin m\xE0u s\xE1ng hay
-    c\xE1i t\xEAn c\u1EE7a t\u1EA5m kim lo\u1EA1i. H\xE3y th\u1EED xem n\xF3 ch\u1ECBu
-    \u0111\u01B0\u1EE3c bao nhi\xEAu l\u1EF1c r\u1ED3i m\u1EDBi d\xF9ng.\""
+    c\xE1i t\xEAn c\u1EE7a t\u1EA5m kim lo\u1EA1i. H\xE3y \u0111o \u0111\u1ED9 c\u1EE9ng
+    r\u1ED3i m\u1EDBi d\xF9ng.\""
   question: "L\xE0m sao n\u1ED1i nguy\xEAn l\xFD n\xE0y v\u1EDBi d\u1EEF li\u1EC7u
     g\u1ED1c trong \u0111\u1ED3ng h\u1ED3 \u0111\u1EC3 ch\u1ECDn \u0111\xFAng t\u1EA5m
     v\u1EADt li\u1EC7u cho m\xE1y?"
   options:
   - "Ch\u1ECDn t\u1EA5m c\xF3 c\xF9ng m\xE0u v\u1EDBi chi ti\u1EBFt c\u0169."
-  - "Ch\u1ECDn t\u1EA5m c\xF3 c\xF9ng \u0111\u1EB7c t\xEDnh ch\u1ECBu l\u1EF1c v\u1EDBi
-    chi ti\u1EBFt c\u0169."
+  - "Ch\u1ECDn t\u1EA5m c\xF3 \u0111\u1ED9 c\u1EE9ng h\u1EE3p v\u1EDBi chi ti\u1EBFt
+    c\u0169."
   - "Ch\u1ECDn t\u1EA5m c\xF3 c\xF9ng t\xEAn g\u1ECDi trong s\u1ED5."
   correctIndex: 1
   wrongFeedback:
   - "M\xE0u ch\u1EC9 l\xE0 l\u1EDBp ngo\xE0i; hai t\u1EA5m c\xF9ng m\xE0u v\u1EABn
-    c\xF3 th\u1EC3 ch\u1ECBu l\u1EF1c r\u1EA5t kh\xE1c nhau."
+    c\xF3 th\u1EC3 c\u1EE9ng m\u1EC1m r\u1EA5t kh\xE1c nhau."
   - 
   - "T\xEAn g\u1ECDi \u1EDF l\xE0ng c\xF3 th\u1EC3 tr\xF9ng nhau gi\u1EEFa nh\u1EEFng
     v\u1EADt li\u1EC7u kh\xE1c h\u1EB3n nhau."

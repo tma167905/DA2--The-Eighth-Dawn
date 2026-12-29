@@ -43,7 +43,7 @@ namespace SevenDays.EditorTools
                     // Lật tới phụ lục ở trang cuối thì ghi mảnh L01.
                     doc.EditorSet(id, "sổ tay vật liệu và cơ khí", "Clue_L01", "", new[]
                     {
-                        P("Chọn kim loại", "Đừng tin màu sáng hay cái tên của tấm kim loại. Hãy thử xem nó chịu được bao nhiêu lực rồi mới dùng.\n\nChi tiết máy cần tấm chịu lực từ " + AlloyTest.MinStrength + " trở lên.", "04_Items/MAT01"),
+                        P("Chọn kim loại", "Đừng tin màu sáng hay cái tên của tấm kim loại. Hãy đo độ cứng rồi mới dùng.\n\nChi tiết máy cần độ cứng từ " + AlloyTest.MinStrength + " đến " + AlloyTest.MaxStrength + ".\n• Dưới " + AlloyTest.MinStrength + ": mềm, dễ cong.\n• Trên " + AlloyTest.MaxStrength + ": giòn, dễ nứt.", "04_Items/MAT01"),
                         P("Tự làm chi tiết", "Làm trên bàn gia công:\n• Bánh răng: 1 hợp kim thô\n• Tấm kết cấu: 2 hợp kim thô\n\nLàm kỹ thì lâu hơn, nhưng lúc lắp dễ khớp hơn.", "04_Items/CRA02"),
                         P(RepairSymptoms.Heading, RepairSymptoms.For("M01")),
                         P("Lắp cho đúng", "• Bánh răng: xoay cho răng ăn khớp, lệch không quá 5°.\n• Đường nứt: hàn chậm tay, kín hết mới thôi.\n• Tấm kết cấu: hàn xong mới đậy, siết đủ bốn ốc.\n• Dầu: chỉ tra vào chỗ có chuyển động quay."),

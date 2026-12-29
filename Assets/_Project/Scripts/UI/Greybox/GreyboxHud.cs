@@ -151,27 +151,42 @@ namespace SevenDays.UI.Greybox
         {
             if (!s.TryGet(out WorldState w) || !s.TryGet(out KnowledgeState k)) return;
             s.TryGet(out Inventory inv);
-            _goalLines.Clear();
+            _goalLines.Clear(); _goalNumbers.Clear();
             bool inspect = InspectRules.IsActive(w);
             if (inspect)
             {
-                _goalLines.Add(InspectRules.Label(w));
+                _goalLines.Add(InspectRules.Label(w)); _goalNumbers.Add(0);
                 s.TryGet(out MachineState machine);
-                foreach (var m in InspectRules.Modules) _goalLines.Add("•  " + MachineParts.Name(m) + ": " + (w.IsSet(InspectRules.Seen(m)) ? LeftToFix(machine, m) : "chưa xem"));
+                foreach (var m in InspectRules.Modules) { _goalLines.Add("•  " + MachineParts.Name(m) + ": " + (w.IsSet(InspectRules.Seen(m)) ? LeftToFix(machine, m) : "chưa xem")); _goalNumbers.Add(0); }
             }
-            else foreach (var g in DailyGoals.Open(w, k, inv)) _goalLines.Add(g.Label);
+            else foreach (var g in GoalLog.Numbered(w, DailyGoals.Open(w, k, inv))) { _goalLines.Add(g.Label); _goalNumbers.Add(g.Number); }
 
-            // Có nhiệm vụ chưa thấy thì báo mới; làm xong bớt đi hay đang kiểm tra dở thì không.
-            bool added = inspect && _goalSeen.Count == 0;
-            if (!inspect) foreach (var line in _goalLines) if (!_goalSeen.Contains(line)) added = true;
-            if (added) _goalSince = Time.unscaledTime;
-            _goalSeen.Clear(); _goalSeen.UnionWith(_goalLines);
+            // Việc mới (số chưa thấy) thì báo; việc cũ đổi chặng hay đổi số đếm thì không.
+            bool added = false;
+            foreach (int n in _goalNumbers) if (!_goalSeen.Contains(n)) added = true;
+            if (added)
+            {
+                _goalFresh.Clear();
+                foreach (int n in _goalNumbers) if (!_goalSeen.Contains(n)) _goalFresh.Add(n);
+                _goalSince = Time.unscaledTime;
+            }
+            _goalSeen.Clear(); _goalSeen.UnionWith(_goalNumbers);
+            bool fresh = Time.unscaledTime - _goalSince < NewGoalSeconds;
 
-            bool talking = s.TryGet(out ToastState toast) && Time.unscaledTime < toast.Until;   // khung thoại nằm ngay bên trái: thu gọn cho khỏi chồng
-            int show = talking ? 1 : inspect ? _goalLines.Count : Mathf.Min(MaxGoals, _goalLines.Count);
-            string text = string.Join("\n", _goalLines.GetRange(0, show));
-            if (!talking && show < _goalLines.Count) text += $"\nvà {_goalLines.Count - show} nhiệm vụ khác trong nhật ký";
-            GoalPanel(Time.unscaledTime - _goalSince < NewGoalSeconds ? "NHIỆM VỤ MỚI" : "", text);
+            // Việc cũ luôn còn đó, việc mới chèn phía sau. Dài quá thì bớt việc cũ ở giữa danh sách, không giấu việc mới.
+            var old = new System.Text.StringBuilder(); var add = new System.Text.StringBuilder();
+            int newCount = 0, shown = 0, hidden = 0;
+            if (fresh) foreach (int n in _goalNumbers) if (_goalFresh.Contains(n)) newCount++;
+            for (int i = 0; i < _goalLines.Count; i++)
+            {
+                if (fresh && _goalFresh.Contains(_goalNumbers[i])) { add.Append(add.Length > 0 ? "\n" : "").Append(_goalLines[i]); continue; }
+                if (!inspect && shown >= Mathf.Max(1, MaxGoals - newCount)) { hidden++; continue; }
+                shown++;
+                old.Append(old.Length > 0 ? "\n" : "").Append(_goalLines[i]);
+            }
+            if (hidden > 0) old.Append($"\nvà {hidden} nhiệm vụ khác trong nhật ký");
+            bool talking = s.TryGet(out ToastState toast) && Time.unscaledTime < toast.Until;   // khung thoại nằm ngay bên trái: bảng hẹp lại cho khỏi chồng
+            GoalPanel(old.ToString(), add.ToString(), talking ? Mathf.Clamp(SW * .5f - 372f, 220f, 400f) : 400f);
         }
 
         static string LeftToFix(MachineState machine, string module)
@@ -181,29 +196,37 @@ namespace SevenDays.UI.Greybox
             return left == 0 ? "đang chạy tốt" : $"cần sửa {left} việc";
         }
 
-        const int MaxGoals = 3;
+        const int MaxGoals = 6;
         readonly System.Collections.Generic.List<string> _goalLines = new System.Collections.Generic.List<string>();
-        readonly System.Collections.Generic.HashSet<string> _goalSeen = new System.Collections.Generic.HashSet<string>();
+        readonly System.Collections.Generic.List<int> _goalNumbers = new System.Collections.Generic.List<int>();
+        readonly System.Collections.Generic.HashSet<int> _goalSeen = new System.Collections.Generic.HashSet<int>(), _goalFresh = new System.Collections.Generic.HashSet<int>();
 
         const float NewGoalSeconds = 8f;
         float _goalSince;
         GUIStyle _goalText, _goalNew;
 
-        // Nhiệm vụ ở góc phải, trên nền tối để đọc được trên nền trời sáng. Việc mới thì có dòng báo và vạch vàng.
-        void GoalPanel(string badge, string title)
+        // Nhiệm vụ ở góc phải, trên nền tối để đọc được trên nền trời sáng. Việc cũ ở trên, việc mới ở dưới dòng báo và có vạch vàng.
+        void GoalPanel(string old, string added, float maxWidth)
         {
             if (_goalText == null)
             {
                 _goalText = new GUIStyle(_clockSmall) { alignment = TextAnchor.UpperLeft };
                 _goalNew = new GUIStyle(_goalText) { fontSize = 16, fontStyle = FontStyle.Bold, normal = { textColor = new Color(1f, .82f, .35f) } };
             }
-            var t = new GUIContent(title);
-            float w = Mathf.Min(_goalText.CalcSize(t).x + 4f, 400f), hb = badge.Length > 0 ? 22f : 0f, ht = _goalText.CalcHeight(t, w);
-            var r = new Rect(SW - w - 26f, 42f, w + 18f, hb + ht + 6f);
+            GUIContent a = new GUIContent(old), b = new GUIContent(added);
+            float w = 150f;
+            if (old.Length > 0) w = Mathf.Max(w, _goalText.CalcSize(a).x + 4f);
+            if (added.Length > 0) w = Mathf.Max(w, _goalText.CalcSize(b).x + 4f);
+            w = Mathf.Min(w, maxWidth);
+            float ha = old.Length > 0 ? _goalText.CalcHeight(a, w) : 0f, hb = added.Length > 0 ? 22f + _goalText.CalcHeight(b, w) : 0f, gap = ha > 0f && hb > 0f ? 6f : 0f;
+            var r = new Rect(SW - w - 26f, 42f, w + 18f, ha + gap + hb + 6f);
             Paint(r, new Color(.05f, .11f, .13f, .62f));
-            if (hb > 0f) Paint(new Rect(r.x - 4f, r.y, 4f, r.height), new Color(1f, .82f, .35f, .95f));
-            if (hb > 0f) GUI.Label(new Rect(r.x + 9f, r.y + 3f, w, hb), badge, _goalNew);
-            GUI.Label(new Rect(r.x + 9f, r.y + 3f + hb, w, ht), title, _goalText);
+            if (ha > 0f) GUI.Label(new Rect(r.x + 9f, r.y + 3f, w, ha), a, _goalText);
+            if (hb <= 0f) return;
+            float y = r.y + 3f + ha + gap;
+            Paint(new Rect(r.x - 4f, y - 3f, 4f, hb + 6f), new Color(1f, .82f, .35f, .95f));
+            GUI.Label(new Rect(r.x + 9f, y, w, 22f), "NHIỆM VỤ MỚI", _goalNew);
+            GUI.Label(new Rect(r.x + 9f, y + 22f, w, hb - 22f), b, _goalText);
         }
 
         void DrawClock(TimeManager t, bool tutorial, ServiceRegistry services)
@@ -306,12 +329,12 @@ namespace SevenDays.UI.Greybox
             }
             var prev = GUI.matrix;
             OpenCards(116+CraftRules.All.Count*82,"BÀN GIA CÔNG");
-            GUI.Label(new Rect(23,48,580,30),"Hợp kim thô có thể dùng   × "+inv.Available(new ItemId("MAT01")),_cardNote);
+            GUI.Label(new Rect(23,48,580,30),"Hợp kim thô có thể dùng   × "+CraftRules.Plates(inv,world),_cardNote);
             for(int i=0;i<CraftRules.All.Count;i++)
             {
                 var rec=CraftRules.All[i];
                 float y=86+82*i;
-                bool needed=CraftRules.IsNeeded(inv,world,rec), ready=needed && CraftRules.HasMaterial(inv,rec);
+                bool needed=CraftRules.IsNeeded(inv,world,rec), ready=needed && CraftRules.HasMaterial(inv,world,rec);
                 Paint(new Rect(18,y,614,74),ready?new Color(.16f,.36f,.33f):new Color(.13f,.25f,.26f));
                 GUI.Label(new Rect(30,y+18,44,38),"["+(i+1)+"]",_cardTitle);
                 Icon(new Rect(72,y+2,70,70),rec.Output);
@@ -525,14 +548,18 @@ namespace SevenDays.UI.Greybox
             return r.y - 6f;
         }
 
-        /// <summary>Nút bánh răng mở bảng tạm dừng và cài đặt; chuột đang khóa để xoay góc nhìn nên ghi kèm phím.</summary>
+        /// <summary>Nút bánh răng mở bảng tạm dừng và cài đặt; chuột đang khóa để xoay góc nhìn nên ghi rõ phím. Bấm C thì chuột hiện ra và nút sáng lên.</summary>
         void DrawGear(MenuButtons buttons)
         {
             if (_gear == null) _gear = Resources.Load<Texture2D>("UI/Gear");
+            bool free = Cursor.lockState != CursorLockMode.Locked;   // chuột đang hiện: bấm được
             var r = new Rect(14f, 10f, 46f, 46f);
+            var text = new GUIContent(free ? "Bấm để mở cài đặt\nC: ẩn chuột" : "Esc: Cài đặt\nC: hiện chuột");
+            var plate = new Rect(r.x - 6f, r.y - 4f, r.width + 24f + _gearKey.CalcSize(text).x, r.height + 8f);
+            Paint(plate, free ? new Color(.16f, .36f, .33f, .95f) : new Color(.07f, .13f, .14f, .6f));
             if (_gear != null) GUI.DrawTexture(r, _gear, ScaleMode.ScaleToFit);
-            GUI.Label(new Rect(r.x - 10f, r.yMax - 3f, r.width + 20f, 22f), "Esc", _gearKey);
-            buttons.Add(new Rect(r.x * UiScale, r.y * UiScale, r.width * UiScale, (r.height + 18f) * UiScale), 0);
+            GUI.Label(new Rect(r.xMax + 9f, plate.y, plate.width, plate.height), text, _gearKey);
+            buttons.Add(new Rect(plate.x * UiScale, plate.y * UiScale, plate.width * UiScale, plate.height * UiScale), 0);
         }
 
         Texture2D _gear;
@@ -591,7 +618,7 @@ namespace SevenDays.UI.Greybox
             _panel = new GUIStyle(GUI.skin.box) { fontSize = 20, alignment = TextAnchor.UpperLeft, padding = new RectOffset(18, 18, 14, 14), wordWrap = true, normal = { background = panelBg, textColor = new Color(1f, 0.96f, 0.86f) } };
             _label = new GUIStyle(GUI.skin.label) { fontSize = 20, normal = { textColor = Color.white } };
             _needText = new GUIStyle(_label) { wordWrap = true, normal = { textColor = new Color(1f, 0.96f, 0.86f) }, hover = { textColor = new Color(1f, 0.96f, 0.86f) } };
-            _gearKey = new GUIStyle(_label) { fontSize = 14, fontStyle = FontStyle.Bold, alignment = TextAnchor.UpperCenter };
+            _gearKey = new GUIStyle(_label) { fontSize = 15, fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleLeft };
             _clockSmall = new GUIStyle(GUI.skin.label) { fontSize = 20, alignment = TextAnchor.MiddleRight, wordWrap = true, normal = { textColor = new Color(1f, 0.95f, 0.75f) } };
             _clock = new GUIStyle(GUI.skin.label) { fontSize = 22, fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleRight, normal = { textColor = Color.white } };
             _big = new GUIStyle(GUI.skin.box) { fontSize = 30, alignment = TextAnchor.MiddleCenter, normal = { background = panelBg, textColor = Color.white } };

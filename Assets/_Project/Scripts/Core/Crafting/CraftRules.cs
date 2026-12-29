@@ -34,7 +34,14 @@ namespace SevenDays.Core
         public static bool IsNeeded(Inventory inventory, WorldState world, Recipe r)
             => inventory.TotalCount(new ItemId(r.Output)) == 0 && !world.IsSet(new FlagId(r.Task + "Completed"));
 
-        public static bool HasMaterial(Inventory inventory, Recipe r) => inventory.Available(new ItemId(r.Input)) >= r.Amount;
+        /// <summary>Số tấm người chơi tưởng là dùng được: kể cả tấm sai của Felix đang mang theo (<see cref="AlloyTrial"/>).</summary>
+        public static int Plates(Inventory inventory, WorldState world) => inventory.Available(new ItemId("MAT01")) + (AlloyTrial.IsCarrying(world) ? 1 : 0);
+
+        public static bool HasMaterial(Inventory inventory, WorldState world, Recipe r) => Plates(inventory, world) >= r.Amount;
+
+        /// <summary>Đang mang tấm sai mà bắt tay vào làm thì tấm đó hỏng trước, hợp kim tốt còn nguyên. Trả về số thứ tự tấm hỏng, -1 nếu không có.</summary>
+        public static int TrySpoil(Inventory inventory, WorldState world, Recipe r)
+            => IsNeeded(inventory, world, r) && HasMaterial(inventory, world, r) ? AlloyTrial.Spoil(world) : -1;
 
         /// <summary>Trừ nguyên liệu và nhận thành phẩm; thiếu thì không đổi gì.</summary>
         public static bool TryCraft(Inventory inventory, WorldState world, Recipe r)

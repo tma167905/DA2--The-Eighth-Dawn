@@ -12,8 +12,7 @@ namespace SevenDays.Data
     {
         public string heading;
         public string body;
-        public bool dawn;         // nền bình minh (cảnh cuối chung)
-        public Texture2D image;   // ảnh nền tùy chọn; trống = nền tối hoặc bình minh
+        public Texture2D image;   // hình minh họa trên khung thoại (vd. bức ký họa); trang kết thúc không dùng
         public bool flipDay;      // kết thúc SE: tên ngày đang chơi lật thành ngày thật (số 3 lật thành 7, GDD v3.4 §9.5)
     }
 
@@ -39,7 +38,8 @@ namespace SevenDays.Data
         public const string R19Note = "r19_note", ActOneCheer = "act1_cheer", M01On = "m01_on";
         public const string M05Flash = "m05_flash", ShedVisited = "shed_visited", Day3Hurry = "day3_hurry";
         // Hai nhiệm vụ ở xưởng Felix (§3.3, §8.2).
-        public const string Q01Hint = "q01_hint", Q01Wrong = "q01_wrong", Q01Right = "q01_right";
+        public const string Q01Hint = "q01_hint", Q01Wrong = "q01_wrong", Q01Soft = "q01_soft", Q01Right = "q01_right";
+        public const string Q01TakeShiny = "q01_take_shiny", Q01TakeSoft = "q01_take_soft", Q01Cracked = "q01_cracked", Q01Bent = "q01_bent";
         public const string Q02Hint = "q02_hint", Q02Done = "q02_done", MissedHeading = "missed_heading";
     }
 

@@ -20,7 +20,7 @@ namespace SevenDays.Data
             public string variant;       // mẫu đá A/B/D/E (GDD v3.4 §3.3); rỗng = chuẩn
             public string requireFlag;   // chỉ lấy được khi cờ này đã bật (kho mở, R04 xong…); rỗng = luôn được
             public string lockedReason;  // câu hiện khi chưa lấy được
-            public int strength;         // > 0: phải quét trước, chỉ lấy được khi chịu lực ≥ 70 (bãi phế liệu)
+            public int strength;         // > 0: phải quét trước, chỉ lấy được khi độ cứng 70–90 (bãi phế liệu)
             public float wakeSeconds;    // > 0: ban ngày phải đánh thức mẫu chừng ấy giây đồng hồ game (bãi đá)
         }
 

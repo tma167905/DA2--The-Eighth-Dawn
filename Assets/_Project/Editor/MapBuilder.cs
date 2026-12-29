@@ -270,12 +270,12 @@ namespace SevenDays.EditorTools
 
         static readonly (string name, float x, float z)[] StoneSamples = { ("D", 0f, 25.2f), ("A", -5f, 27f), ("B", 5f, 28.5f), ("E", -1.5f, 29.5f) };
 
-        // BOOK01 (GDD §5): đúng = nối theo ĐẶC TÍNH CHỊU LỰC, không theo màu/tên. Lời lẽ lựa chọn là placeholder (D-017).
+        // BOOK01 (GDD §5): đúng = nối theo ĐỘ CỨNG, không theo màu/tên. Lời lẽ lựa chọn là placeholder (D-017).
         static SevenDays.Data.BookDefinition EnsureBook01() => EnsureBook("BOOK01", "Sổ tay vật liệu và cơ khí",
-            "Thợ thuộc làng ghi: \"Đừng tin màu sáng hay cái tên của tấm kim loại. Hãy thử xem nó chịu được bao nhiêu lực rồi mới dùng.\"",
+            "Thợ thuộc làng ghi: \"Đừng tin màu sáng hay cái tên của tấm kim loại. Hãy đo độ cứng rồi mới dùng.\"",
             "Làm sao nối nguyên lý này với dữ liệu gốc trong đồng hồ để chọn đúng tấm vật liệu cho máy?",
-            new[] { "Chọn tấm có cùng màu với chi tiết cũ.", "Chọn tấm có cùng đặc tính chịu lực với chi tiết cũ.", "Chọn tấm có cùng tên gọi trong sổ." }, 1,
-            new[] { "Màu chỉ là lớp ngoài; hai tấm cùng màu vẫn có thể chịu lực rất khác nhau.", "", "Tên gọi ở làng có thể trùng nhau giữa những vật liệu khác hẳn nhau." });
+            new[] { "Chọn tấm có cùng màu với chi tiết cũ.", "Chọn tấm có độ cứng hợp với chi tiết cũ.", "Chọn tấm có cùng tên gọi trong sổ." }, 1,
+            new[] { "Màu chỉ là lớp ngoài; hai tấm cùng màu vẫn có thể cứng mềm rất khác nhau.", "", "Tên gọi ở làng có thể trùng nhau giữa những vật liệu khác hẳn nhau." });
 
         // BOOK02 (GDD v3.4 §5.5): chọn chip theo giao thức và tình trạng, không theo hình dáng.
         static SevenDays.Data.BookDefinition EnsureBook02() => EnsureBook("BOOK02", "Sổ tay bảng điều khiển",
@@ -468,7 +468,7 @@ namespace SevenDays.EditorTools
             Site(c, "BaiPheLieu", 17, -24, 12, 8, 0.2f, "MAT_Bronze", "Bãi phế liệu");
             GreyboxKit.Box("DongPheLieu_1", c.Sites, new Vector3(12.5f, 0.6f, -21.5f), new Vector3(1.6f, 1.2f, 1.6f), "MAT_DarkBrown");
             GreyboxKit.Box("DongPheLieu_2", c.Sites, new Vector3(18.5f, 0.5f, -26.5f), new Vector3(2f, 1f, 1.4f), "MAT_DarkBrown");
-            // Năm mẫu phế liệu, phải tự quét; chỉ hai mẫu đủ cứng (GDD v3.4 §3.3, bậc 3).
+            // Năm mẫu phế liệu, phải tự quét; chỉ hai mẫu có độ cứng phù hợp (GDD v3.4 §3.3, bậc 3).
             var scrap = new[] { new Vector2(13.5f, -26f), new Vector2(15.5f, -22f), new Vector2(21f, -27.5f), new Vector2(20.5f, -22f), new Vector2(22.5f, -24.5f) };
             for (int i = 0; i < scrap.Length; i++) Candidates(c, ScrapYard.Group(i), scrap[i]);
             Site(c, "KhoSauXuong", 27, 3, 6, 6, 3, "MAT_DarkBrown", "Kho sau xưởng");
@@ -512,7 +512,7 @@ namespace SevenDays.EditorTools
         static IEnumerable<Pick> PickupTable()
         {
             for (int i = 0; i < ScrapYard.Strengths.Length; i++) yield return new Pick(ScrapYard.Group(i), "MAT01") { strength = ScrapYard.Strengths[i] };
-            yield return new Pick(VillageFlags.ShedChipGroup, "COM04") { flag = VillageFlags.ShedOpened.Value, reason = "Cần mở cửa kho trước." };
+            yield return new Pick(VillageFlags.ShedChipGroup, "COM04") { flag = VillageFlags.ShedOpened.Value, reason = "Nằm trong kho đang khóa." };
             yield return new Pick("A01_AUX01_1", "AUX01") { night = true };
             yield return new Pick("A01_AUX01_2", "AUX01") { night = true };
             foreach (var (name, _, _) in StoneSamples)
