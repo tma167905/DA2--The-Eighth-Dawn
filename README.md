@@ -76,8 +76,4 @@ Các gói bên ngoài dưới đây dùng giấy phép CC0 1.0.
 | [30 CC0 SFX Loops](https://opengameart.org/content/30-cc0-sfx-loops) | rubberduck |
 | Nhạc và âm nền (nguồn từng file trong `Assets/Art/ThirdParty/OGA_Audio/LICENSE.txt`) | neonarkade, cynicmusic, tamesu, wolfgang, wipics, PWL |
 
-## Công cụ AI
-
-Dự án có dùng AI hỗ trợ: Claude (viết code và tài liệu), ChatGPT (ảnh tham khảo, hình 2D trong `Assets/_Project/Art/UI`), Meshy (mô hình 3D).
-
 Font: Lora, Nunito, Patrick Hand (SIL Open Font License, kèm file giấy phép trong `Assets/_Project/Art/Fonts`).
