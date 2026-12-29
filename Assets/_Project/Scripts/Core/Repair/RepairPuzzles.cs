@@ -130,16 +130,16 @@ namespace SevenDays.Core
         }
 
         /// <summary>
-        /// Bù vật liệu cho mọi việc chưa xong (chế độ thử). Thứ do việc khác làm ra (lõi mài từ đá) chỉ bù khi <paramref name="includeMade"/>.
+        /// Bù vật liệu cho mọi việc chưa xong (chế độ thử trong Unity), trừ thứ do việc khác làm ra (lõi mài từ đá).
         /// </summary>
-        public static void TopUp(MachineState machine, Inventory inv, bool includeMade = false)
+        public static void TopUp(MachineState machine, Inventory inv)
         {
             Ensure(inv, "MAT01", 2, "");   // đủ cho một mẻ gia công bất kỳ
             foreach (var t in machine.Tasks)
             {
                 if (t.items == null || machine.IsCompleted(t.id)) continue;
                 foreach (var need in t.items)
-                    if (need.consumed && (includeMade || !MadeByTask(machine, need.item)))
+                    if (need.consumed && !MadeByTask(machine, need.item))
                         Ensure(inv, need.item, System.Math.Max(1, need.amount), need.item == "MAT04" ? "B" : need.variant);   // mẫu đá B đạt máy đo
             }
         }
@@ -155,23 +155,6 @@ namespace SevenDays.Core
             var id = new SevenDays.Data.ItemId(item);
             int have = inv.Available(id, variant);
             if (have < amount) inv.Add(id, amount - have, variant);
-        }
-
-        /// <summary>Trạng thái máy để làm được ngay việc <paramref name="id"/>: mọi việc phải làm trước và các việc đã thử xong là hoàn tất, riêng việc này làm từ đầu.</summary>
-        public static System.Collections.Generic.List<SevenDays.Save.RepairTaskDto> ReadyFor(MachineState machine, string id, System.Collections.Generic.IEnumerable<string> done)
-        {
-            var finished = new System.Collections.Generic.HashSet<string>();
-            void Finish(string task)
-            {
-                if (!finished.Add(task) || !machine.TryGetTask(task, out var t) || t.prerequisites == null) return;
-                foreach (var p in t.prerequisites) Finish(p);
-            }
-            Finish(id);
-            if (done != null) foreach (var d in done) Finish(d);
-            finished.Remove(id);
-            var list = new System.Collections.Generic.List<SevenDays.Save.RepairTaskDto>();
-            foreach (var f in finished) list.Add(new SevenDays.Save.RepairTaskDto { Id = f, Status = (int)RepairStatus.Completed, EverCompleted = true, MaterialConsumed = true, PuzzleState = "" });
-            return list;
         }
 
         /// <summary>Mỗi thứ còn thiếu một dòng, kèm chỗ kiếm.</summary>

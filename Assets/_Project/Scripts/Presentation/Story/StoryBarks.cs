@@ -44,7 +44,6 @@ namespace SevenDays.Presentation.Story
 
         void OnTask(RepairTaskCompleted e)
         {
-            if (_world.IsSet(StoryFlags.Practice)) return;   // đang thử sửa chữa: không xen thoại cốt truyện
             if (System.Array.IndexOf(ActOne, e.TaskId) >= 0)
             {
                 var lines = _story.Line(StoryIds.ActOneCheer).Split('|');

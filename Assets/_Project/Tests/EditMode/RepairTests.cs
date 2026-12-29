@@ -80,28 +80,6 @@ namespace SevenDays.Tests.EditMode
         }
 
         [Test]
-        public void Practice_EveryTaskCanBeDoneRightAway_AndRedone()
-        {
-            var (m, _, inv, k) = Make();
-            foreach (var b in new[] { "BOOK01", "BOOK02", "BOOK03" }) k.UnlockBook(new BookId(b));
-            var ids = m.Tasks.Where(t => !t.preInstalled).Select(t => t.id).Reverse().ToArray();   // ngược thứ tự: việc khó trước
-            Assert.AreEqual(12, ids.Length);
-            foreach (var id in ids.Concat(ids))
-            {
-                m.Restore(RepairSupplies.ReadyFor(m, id, ids));
-                RepairSupplies.TopUp(m, inv, true);
-                Assert.IsFalse(m.IsCompleted(id), id);
-                Assert.IsEmpty(m.MissingToStart(id, inv, k), id);
-                Assert.IsTrue(m.Begin(id), id);
-                Assert.IsTrue(m.TryComplete(id, inv, k, out var miss, id == "R06" ? "B" : null), id + ": " + string.Join("; ", miss));
-            }
-            m.Restore(RepairSupplies.ReadyFor(m, "R05", null));
-            Assert.IsFalse(m.IsCompleted("R17"), "Chưa thử thì không tự hoàn tất việc không liên quan");
-            m.Restore(RepairSupplies.ReadyFor(m, "", ids));
-            Assert.IsTrue(m.Tasks.All(t => m.IsCompleted(t.id)), "Sửa xong hết thì khởi động được cỗ máy");
-        }
-
-        [Test]
         public void CalibrationHint_LeadsToPassingSettings()
         {
             // Làm đúng câu gợi ý bậc 2: quá nóng thì tăng K, nhiệt đạt mà ổn định thấp thì hạ K; từ P nào cũng phải tới đích.

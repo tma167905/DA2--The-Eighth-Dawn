@@ -46,14 +46,14 @@ namespace SevenDays.Presentation.Repair
         public string Prompt => Repaired ? MachineParts.Name(moduleId) : (_world != null && InspectRules.NeedsLook(_world, moduleId) ? "E — Kiểm tra " : "E — Sửa ") + MachineParts.Lower(moduleId);
 
         /// <summary>
-        /// Mọi việc của bộ phận đã xong thì khóa khoang. Hai ngoại lệ: chế độ thử sửa chữa, và lúc đồng hồ còn cắm trong khe
+        /// Mọi việc của bộ phận đã xong thì khóa khoang, trừ lúc đồng hồ còn cắm trong khe
         /// (phải vào rút được, nếu không cốt truyện bị kẹt).
         /// </summary>
         public bool Repaired
         {
             get
             {
-                if (_machine == null || (_world != null && _world.IsSet(StoryFlags.Practice))) return false;
+                if (_machine == null) return false;
                 if (moduleId == "M02" && Story.LocatorSlot.Enabled(this) && _watch.Location == WatchLocation.InSlot) return false;
                 bool any = false;
                 foreach (var t in _machine.Tasks)

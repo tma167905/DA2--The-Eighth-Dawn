@@ -98,8 +98,7 @@ namespace SevenDays.Presentation.SaveSystem
 
         // Có ván đang chơi, chưa kết thúc, không ở giữa chuyển khu hay đang nạp. Ở menu chính thì chưa có gì để lưu.
         bool Storable => _store != null && !_areas.IsTransitioning && _pendingLoad == null && _resumeEnding == EndingId.None && _time.Phase != DayPhase.Expired
-            && (_state == null || !_state.IsEnded) && (_menu == null || !_menu.Visible)
-            && !_world.IsSet(StoryFlags.Practice);   // chế độ thử sửa chữa không đụng tới bản lưu
+            && (_state == null || !_state.IsEnded) && (_menu == null || !_menu.Visible);
 
         // Không lưu khi đang sửa, đang thoại hay đang có hoạt cảnh (đề cương 5.3.3), để không khôi phục vào giữa một thao tác.
         bool Busy => _state != null && (_state.IsEnded || _state.Contains(GameState.Repair) || _state.Contains(GameState.Activation) || _state.Contains(GameState.Dialogue)
@@ -134,7 +133,7 @@ namespace SevenDays.Presentation.SaveSystem
         /// <summary>Ghi kết quả trước khi phát cảnh kết (đề cương 6.2.3): "Tiếp tục" đọc lại kết quả này, không quay về trước lúc chọn (BUG-12).</summary>
         public bool RecordEnding(EndingId id)
         {
-            if (_store == null || id == EndingId.None || _world.IsSet(StoryFlags.Practice)) return false;
+            if (_store == null || id == EndingId.None) return false;
             var data = Capture();
             data.Ending = (int)id;
             return Write(data);

@@ -9,12 +9,12 @@ namespace SevenDays.EditorTools
         const string Path = "SevenDays/Thử nghiệm/Luôn đủ vật liệu";
 
         [MenuItem(Path)]
-        static void Toggle() => EditorPrefs.SetBool(DevCheats.FreeMaterialsKey, !EditorPrefs.GetBool(DevCheats.FreeMaterialsKey, true));
+        static void Toggle() => EditorPrefs.SetBool(DevCheats.FreeMaterialsKey, !EditorPrefs.GetBool(DevCheats.FreeMaterialsKey, false));
 
         [MenuItem(Path, true)]
         static bool ShowTick()
         {
-            Menu.SetChecked(Path, EditorPrefs.GetBool(DevCheats.FreeMaterialsKey, true));
+            Menu.SetChecked(Path, EditorPrefs.GetBool(DevCheats.FreeMaterialsKey, false));
             return true;
         }
     }

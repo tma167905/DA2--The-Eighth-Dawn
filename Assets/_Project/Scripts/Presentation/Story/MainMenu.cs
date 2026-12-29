@@ -3,7 +3,6 @@ using SevenDays.Data;
 using SevenDays.Presentation.Menu;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 
 namespace SevenDays.Presentation.Story
 {
@@ -17,9 +16,6 @@ namespace SevenDays.Presentation.Story
         bool _opened, _open;
         bool _continueQueued, _saveChecked;   // đã bấm "Tiếp tục" nhưng khu còn đang nạp; đã đọc tình trạng bản lưu
         int _openedFrame;
-        RepairPractice _practice; string _practiceQueued;   // việc đã chọn để thử, chờ căn cứ nạp xong
-        bool _practiceLaunch;   // đang ở bảng khởi động của chế độ thử
-        System.IDisposable _subClosed, _subDone;
 
         void Start()
         {
@@ -27,12 +23,7 @@ namespace SevenDays.Presentation.Story
             if (s == null) { enabled = false; return; }
             s.TryGet(out _state); s.TryGet(out _ui); s.TryGet(out _settings);
             s.Register(this);
-            if (!s.TryGet(out EventBus bus)) return;
-            _subClosed = bus.Subscribe<RepairWorkspaceClosed>(_ => BackToPractice());
-            _subDone = bus.Subscribe<RepairTaskCompleted>(e => _practice?.OnTaskDone(e.TaskId));
         }
-
-        void OnDestroy() { _subClosed?.Dispose(); _subDone?.Dispose(); }
 
         public bool IsOpen => _open;
 
@@ -41,9 +32,6 @@ namespace SevenDays.Presentation.Story
             if (_state == null || _ui == null) return;
             // Mở ở khung hình đầu: GameRoot.Start đặt lại trạng thái nền nên không mở trong Start.
             if (!_opened) { _opened = true; Open(); return; }
-            _practice?.Tick();
-            // Bấm Esc ở bảng khởi động: trở lại danh sách việc. Đã chọn cách về thì trạng thái là Ended, không vào đây.
-            if (_practiceLaunch && !_open && _state.Current == GameState.Playing) { _practiceLaunch = false; BackToPractice(); return; }
             if (!_open || Time.frameCount == _openedFrame) return;
             // SaveService có thể sẵn sàng sau khi menu mở: đọc lại tình trạng bản lưu đúng một lần.
             if (!_saveChecked && GameContext.Services.TryGet(out SaveSystem.SaveService ready) && ready.IsReady) RefreshSave(ready);
@@ -53,7 +41,6 @@ namespace SevenDays.Presentation.Story
             if (kb == null) return;
 
             if (_settings != null && _settings.State.Visible) { _settings.Tick(kb); return; }
-            if (_ui.PracticeOpen) { TickPractice(kb); return; }
             if (_ui.ConfirmingNew)
             {
                 int answer = kb.escapeKey.wasPressedThisFrame ? 1 : MenuInput.Pick(kb, _ui.Buttons, 2, ref _ui.Selected);
@@ -65,83 +52,13 @@ namespace SevenDays.Presentation.Story
                 StartNew();
                 return;
             }
-            switch (MenuInput.Pick(kb, _ui.Buttons, 5, ref _ui.Selected))
+            switch (MenuInput.Pick(kb, _ui.Buttons, 4, ref _ui.Selected))
             {
                 case 0: AskNew(); break;
                 case 1: Continue(); break;
-                case 2: OpenPractice(); break;
-                case 3: _settings?.Open(); break;
-                case 4: Quit(); break;
+                case 2: _settings?.Open(); break;
+                case 3: Quit(); break;
             }
-        }
-
-        // ---------- thử sửa chữa ----------
-
-        void OpenPractice()
-        {
-            _continueQueued = false;
-            _practice ??= new RepairPractice(GameContext.Services);
-            _practice.Fill(_ui.Practice);
-            _ui.Note = string.Empty;
-            _ui.PracticeSelected = 0;
-            _ui.PracticeOpen = true;
-        }
-
-        void TickPractice(Keyboard kb)
-        {
-            if (_practiceQueued != null)
-            {
-                if (!_practice.Ready(_practiceQueued)) return;
-                string id = _practiceQueued;
-                _practiceQueued = null;
-                _practice.Prepare(id);
-                Close();
-                if (!_practice.Open()) BackToPractice();
-                return;
-            }
-            int back = _ui.Practice.Count;
-            if (kb.escapeKey.wasPressedThisFrame) { ClosePractice(); return; }
-            // Ba cột bốn việc: trái/phải nhảy sang cột bên.
-            if (kb.leftArrowKey.wasPressedThisFrame && _ui.PracticeSelected < back) _ui.PracticeSelected = Mathf.Max(0, _ui.PracticeSelected - 4);
-            if (kb.rightArrowKey.wasPressedThisFrame && _ui.PracticeSelected < back) _ui.PracticeSelected = Mathf.Min(back - 1, _ui.PracticeSelected + 4);
-            if (kb.rightArrowKey.wasPressedThisFrame && _ui.PracticeSelected == back) _ui.PracticeSelected = back + 1;
-            else if (kb.leftArrowKey.wasPressedThisFrame && _ui.PracticeSelected == back + 1) _ui.PracticeSelected = back;
-            int pick = MenuInput.Pick(kb, _ui.Buttons, back + 2, ref _ui.PracticeSelected);
-            if (pick < 0) return;
-            if (pick == back) { ClosePractice(); return; }
-            if (pick == back + 1) { LaunchPractice(); return; }
-            _practiceQueued = _ui.Practice[pick].Id;
-            _ui.Note = _practice.Ready(_practiceQueued) ? string.Empty : "Đang mở căn cứ…";
-        }
-
-        /// <summary>Sửa xong hết thì khởi động cỗ máy và xem cảnh trở về; hết cảnh thì về menu chính. Không ghi bản lưu hay Tri thức.</summary>
-        void LaunchPractice()
-        {
-            if (!_ui.PracticeComplete) { _ui.Note = $"Còn {_ui.Practice.Count - _ui.PracticeDone} việc chưa sửa. Sửa xong hết mới khởi động được cỗ máy."; return; }
-            if (!GameContext.Services.TryGet(out StoryDirector story)) return;
-            _practice.PrepareLaunch();
-            Close();
-            _practiceLaunch = true;
-            story.RequestLaunch();
-        }
-
-        /// <summary>Rời khoang sửa trong chế độ thử thì về lại danh sách việc.</summary>
-        void BackToPractice()
-        {
-            if (_practice == null || !_practice.Used || _open || !isActiveAndEnabled) return;
-            int selected = _ui.PracticeSelected;
-            Open();
-            OpenPractice();
-            _ui.PracticeSelected = _ui.PracticeComplete ? _ui.Practice.Count + 1 : selected;
-            if (_ui.PracticeComplete) _ui.Note = "Cỗ máy đã sửa xong. Hãy khởi động để trở về.";
-        }
-
-        void ClosePractice()
-        {
-            // Đã thử việc nào thì ván trong bộ nhớ là dữ liệu thử: nạp lại từ đầu, bản lưu thật vẫn nguyên.
-            if (_practice != null && _practice.Used) { enabled = false; SceneManager.LoadScene(gameObject.scene.name, LoadSceneMode.Single); return; }
-            _ui.PracticeOpen = false;
-            _ui.Note = string.Empty;
         }
 
         /// <summary>Lượt mới xóa bản lưu cũ (đề cương 5.3.3), nên có bản lưu thì phải hỏi lại; mặc định là giữ.</summary>
@@ -229,7 +146,7 @@ namespace SevenDays.Presentation.Story
             if (!_open) return;
             _open = false;
             _ui.Visible = false;
-            _ui.ConfirmingNew = _ui.PracticeOpen = false;
+            _ui.ConfirmingNew = false;
             _state.Remove(GameState.Paused);
         }
     }

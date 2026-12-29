@@ -14,7 +14,7 @@ namespace SevenDays.Presentation
     /// </summary>
     public sealed class DevCheats : MonoBehaviour
     {
-        // ---- Luôn đủ vật liệu: mặc định BẬT khi chơi trong Unity, tắt ở menu SevenDays/Thử nghiệm. Bản build không có. ----
+        // ---- Luôn đủ vật liệu: mặc định TẮT, bật ở menu SevenDays/Thử nghiệm khi cần (chỉ trong Unity). Bản build không có. ----
         public const string FreeMaterialsKey = "SevenDays.FreeMaterials";
         /// <summary>Test tự động chơi theo luật thật nên tắt chế độ này.</summary>
         public static bool SuppressFreeMaterials;
@@ -22,7 +22,7 @@ namespace SevenDays.Presentation
         public static bool FreeMaterials
         {
 #if UNITY_EDITOR
-            get => !SuppressFreeMaterials && UnityEditor.EditorPrefs.GetBool(FreeMaterialsKey, true);
+            get => !SuppressFreeMaterials && UnityEditor.EditorPrefs.GetBool(FreeMaterialsKey, false);
 #else
             get => false;
 #endif

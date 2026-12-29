@@ -16,7 +16,7 @@ namespace SevenDays.UI.Menu
         static float SW => Screen.width / K;
         static float SH => Screen.height / K;
 
-        GUIStyle _title, _item, _text, _small, _light, _item2;
+        GUIStyle _title, _item, _text, _small, _light;
 
         void Ensure()
         {
@@ -24,7 +24,6 @@ namespace SevenDays.UI.Menu
             GUIStyle S(int size, TextAnchor a, Color c, bool bold) => new GUIStyle(GUI.skin.label) { fontSize = size, alignment = a, wordWrap = true, fontStyle = bold ? FontStyle.Bold : FontStyle.Normal, normal = { textColor = c }, hover = { textColor = c } };   // không đặt hover thì rê chuột vào chữ hóa trắng
             _title = S(30, TextAnchor.MiddleCenter, Ink, true);
             _item = S(21, TextAnchor.MiddleCenter, Ink, true);
-            _item2 = S(21, TextAnchor.MiddleCenter, Ink, true);   // tiêu đề cột: không đổi màu theo nút
             _text = S(20, TextAnchor.MiddleLeft, Ink, true);
             _small = S(18, TextAnchor.MiddleCenter, Ink, false);
             _light = S(18, TextAnchor.MiddleCenter, Cream, true);
@@ -95,7 +94,6 @@ namespace SevenDays.UI.Menu
             if (back != null) GUI.DrawTexture(full, back, ScaleMode.ScaleAndCrop); else Dim(1f);
 
             if (settings != null && settings.Visible) { Dim(.35f); Settings(settings); }
-            else if (m.PracticeOpen) { Dim(.35f); Practice(m); }
             else
             {
                 var logo = HybridArt.Get("Logo");
@@ -104,7 +102,7 @@ namespace SevenDays.UI.Menu
                 if (logo != null) GUI.DrawTexture(new Rect((SW - 620f) * .5f, top, 620f, 220f), logo, ScaleMode.ScaleToFit);
                 else GUI.Label(new Rect(0f, top + 60f, SW, 80f), "The Eighth Dawn", _title);
                 float y = top + 236f;
-                string[] items = { "Chơi mới", m.HasSave ? "Tiếp tục" : m.SaveDamaged ? "Tiếp tục (bản lưu bị hỏng)" : "Tiếp tục (chưa có bản lưu)", "Thử sửa chữa", "Cài đặt", "Thoát" };
+                string[] items = { "Chơi mới", m.HasSave ? "Tiếp tục" : m.SaveDamaged ? "Tiếp tục (bản lưu bị hỏng)" : "Tiếp tục (chưa có bản lưu)", "Cài đặt", "Thoát" };
                 var box = new Rect((SW - w) * .5f - 26f, y - 18f, w + 52f, items.Length * step + 28f);
                 Round(box, new Color(1f, .95f, .83f, .82f), Gold, 18f, 2f);
                 for (int i = 0; i < items.Length; i++)
@@ -126,30 +124,6 @@ namespace SevenDays.UI.Menu
                 }
             }
             GUI.matrix = old;
-        }
-
-        /// <summary>Mỗi bộ phận của cỗ máy một cột, mỗi việc một nút; việc đã thử xong có dấu tích.</summary>
-        void Practice(MainMenuState m)
-        {
-            const float colW = 330f, gap = 22f, rowH = 62f;
-            float w = Mathf.Min(SW - 24f, 3f * colW + 2f * gap + 80f), col = (w - 80f - 2f * gap) / 3f;
-            var r = Panel(w, 520f, "Thử sửa chữa");
-            GUI.Label(new Rect(r.x + 40f, r.y + 70f, w - 80f, 30f), string.IsNullOrEmpty(m.Note) ? "Chọn một việc để làm ngay. Đủ vật liệu, không ảnh hưởng bản lưu." : m.Note, _small);
-            string module = null; int c = -1, row = 0;
-            for (int i = 0; i < m.Practice.Count; i++)
-            {
-                var p = m.Practice[i];
-                if (p.Module != module)
-                {
-                    module = p.Module; c++; row = 0;
-                    GUI.Label(new Rect(r.x + 40f + c * (col + gap), r.y + 112f, col, 34f), MachineParts.Name(module), _item2);
-                }
-                Button(m.Buttons, new Rect(r.x + 40f + c * (col + gap), r.y + 152f + row++ * rowH, col, 52f), p.Done ? "✓ " + p.Title : p.Title, i, i == m.PracticeSelected);
-            }
-            int back = m.Practice.Count;
-            Button(m.Buttons, new Rect(r.x + w * .5f - 330f, r.y + 430f, 240f, 48f), "Về menu chính", back, m.PracticeSelected == back);
-            Button(m.Buttons, new Rect(r.x + w * .5f - 70f, r.y + 430f, 400f, 48f), m.PracticeComplete ? "Khởi động cỗ máy" : $"Khởi động cỗ máy ({m.PracticeDone}/{back} việc)",
-                back + 1, m.PracticeSelected == back + 1, m.PracticeComplete);
         }
 
         void Settings(SettingsState s)

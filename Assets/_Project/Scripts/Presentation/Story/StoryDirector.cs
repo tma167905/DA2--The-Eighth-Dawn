@@ -211,8 +211,7 @@ namespace SevenDays.Presentation.Story
                 void ShowCard()
         {
             var progress = new KnowledgeProgress(PlayerPrefs.GetInt(KnowledgeKey, 0));
-            bool practice = _world.IsSet(StoryFlags.Practice);   // chế độ thử không mở Tri thức
-            bool isNew = !practice && progress.Unlock(_ending);
+            bool isNew = progress.Unlock(_ending);
             if (isNew) { PlayerPrefs.SetInt(KnowledgeKey, progress.Mask); PlayerPrefs.Save(); }
             _catalog.TryGetCard(EndingRules.Code(_ending), out var card);
 
@@ -220,7 +219,7 @@ namespace SevenDays.Presentation.Story
             _ui.Fullscreen = true; _ui.Dawn = true;
             _ui.Heading = (isNew ? "+1 Tri thức\n" : "Tri thức\n") + card.title;
             _ui.Body = card.body;
-            _ui.Footer = _catalog.Line(StoryIds.CardFooter) + (practice ? "" : $"\nTri thức {progress.Count}/{KnowledgeProgress.Total}");
+            _ui.Footer = _catalog.Line(StoryIds.CardFooter) + $"\nTri thức {progress.Count}/{KnowledgeProgress.Total}";
             _ui.Hint = "Bấm Enter để về màn hình chính";
             _ui.Visible = true;
             _openedFrame = Time.frameCount;

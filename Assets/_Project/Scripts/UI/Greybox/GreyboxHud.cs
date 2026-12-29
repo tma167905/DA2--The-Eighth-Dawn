@@ -81,7 +81,7 @@ namespace SevenDays.UI.Greybox
                 services.TryGet(out WatchTracker tWatch);
                 bool prologue = tw != null && PrologueRules.IsActive(tWatch != null && tWatch.TrapEnabled, time, tw);
                 bool tutorial = tw != null && (TutorialRules.IsActive(tut, time, tw) || prologue);
-                if (tw == null || !tw.IsSet(StoryFlags.Practice)) DrawClock(time, tutorial, services);   // thử sửa chữa không tính ngày giờ
+                DrawClock(time, tutorial, services);
                 if (Repairing(services)) { }   // màn sửa đã có tên việc và chỉ dẫn riêng
                 else if (prologue) { var hint = PrologueRules.Hint(tw); if (hint != null) GuideText(hint); }
                 else if (tutorial) DrawTutorial(tw);

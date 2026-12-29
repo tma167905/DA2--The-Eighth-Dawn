@@ -113,7 +113,7 @@ namespace SevenDays.Presentation.Story
 
         void FollowGoal()
         {
-            if (_world.IsSet(StoryFlags.Practice) || PrologueRules.IsActive(true, _time, _world) && !_world.IsSet(StoryFlags.DiaryRead)
+            if (PrologueRules.IsActive(true, _time, _world) && !_world.IsSet(StoryFlags.DiaryRead)
                 || !Resolve()) { Hide(0); return; }
 
             Vector3 me = Flat(_player.position), end = Flat(_goal.position);

@@ -31,9 +31,6 @@ namespace SevenDays.Core
         /// <summary>Nolan đã bảo Casper rời đi khi đồng hồ còn trong khe.</summary>
         public static readonly FlagId SlotBaited = new FlagId("Slot_Baited");
 
-        /// <summary>Đang ở chế độ "Thử sửa chữa": không ghi bản lưu, không có đoạn truyện xen ngang. Không bao giờ nằm trong bản lưu.</summary>
-        public static readonly FlagId Practice = new FlagId("RepairPractice");
-
         public static readonly FlagId R04Done = new FlagId("R04Completed");
         public static readonly FlagId R20Done = new FlagId("R20Completed");
     }
