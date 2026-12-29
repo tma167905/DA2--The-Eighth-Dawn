@@ -227,14 +227,28 @@ namespace SevenDays.UI.Greybox
                 float hw = _clock.CalcSize(new GUIContent(head)).x + 4f;
                 Paint(new Rect(SW - hw - 26f, 5f, hw + 18f, 35f), new Color(.05f, .11f, .13f, .62f));
                 GUI.Label(new Rect(SW - hw - 17f, 5f, hw, 35f), head, _clock);
+                if ((t.Phase == DayPhase.Day || t.Phase == DayPhase.Night) && WatchLost(services))
+                {
+                    var mark = new Rect(SW - hw - 61f, 5f, 35f, 35f);
+                    Paint(mark, new Color(1f, .82f, .35f, .95f));
+                    if (_warnMark == null) _warnMark = new GUIStyle(_clock) { alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold, normal = { textColor = new Color(.05f, .11f, .13f) } };
+                    GUI.Label(mark, "!", _warnMark);
+                }
             }
             if ((t.Phase == DayPhase.DayOpening && !tutorial) || t.Phase == DayPhase.DayEnd)
                 GUI.Box(new Rect((SW - 520f) * 0.5f, SH * 0.35f, 520f, 90f), t.Phase == DayPhase.DayOpening ? DayTitle(t.Day, services) : $"Kết ngày {t.Day}", _big);
         }
 
+        GUIStyle _warnMark;
+
+        // Báo lỗi từ lúc tháo đồng hồ ra bàn, không đổi khi Nolan lấy đi (đổi là lộ). Cắm trong khe thì không báo: người chơi biết nó ở đâu.
+        static bool WatchLost(ServiceRegistry services)
+            => services.TryGet(out WatchTracker watch) && (watch.Location == WatchLocation.OnTable || watch.Location == WatchLocation.NolanHas);
+
         // Số ngày nằm trên đồng hồ: đồng hồ không ở trên tay thì góc màn hình không còn số ngày (GDD v3.4 §9.1).
         static string DayLabel(TimeManager t, ServiceRegistry services)
         {
+            if (WatchLost(services)) return "Mất tín hiệu đồng hồ · ";
             if (services.TryGet(out WatchTracker watch) && !watch.OnWrist) return "";
             bool truth = services.TryGet(out WorldState w) && w.IsSet(StoryFlags.TruthKnown);
             return $"Ngày {t.Day} · {SignalRules.DaysLeft(t.Day, TimeManager.TotalDays, truth)} · ";
